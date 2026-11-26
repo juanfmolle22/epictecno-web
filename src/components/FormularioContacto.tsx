@@ -15,7 +15,7 @@ export function FormularioContacto() {
   if (estado.estado === "enviado") {
     return (
       <div role="status" className="rounded-3xl bg-white p-8 ring-1 ring-bruma md:p-10">
-        <h2 className="text-3xl font-semibold">Mensaje enviado.</h2>
+        <h3 className="text-3xl font-semibold">Mensaje enviado.</h3>
         <p className="mt-3 text-tinta-suave">
           Lo hemos recibido. Te responderemos al email que nos has dejado.
         </p>

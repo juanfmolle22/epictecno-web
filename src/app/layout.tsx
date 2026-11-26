@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { URL_SITIO } from "@/content/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "https://epictecno.com",
-  ),
+  metadataBase: new URL(URL_SITIO),
   title: {
     default: "Epictecno | Desarrollo web y programación a medida",
     template: "%s | Epictecno",
   },
   description:
-    "Tiendas online, webs corporativas, sistemas a medida e integraciones. Un equipo de desarrollo con soporte directo en América y Europa.",
+    "Desarrollo web a medida: tiendas online, webs corporativas, sistemas e integraciones. Un equipo de programadores con soporte directo en América y Europa.",
+  applicationName: "Epictecno",
   openGraph: {
     siteName: "Epictecno",
     locale: "es_ES",

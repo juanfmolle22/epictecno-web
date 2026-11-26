@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { TitularAnimado } from "@/components/TitularAnimado";
 import { Check } from "lucide-react";
 import { Cierre } from "@/components/Cierre";
 import { Esquema } from "@/components/Esquema";
-import { SERVICIOS, wa } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { SERVICIOS, URL_SITIO, wa } from "@/content/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/servicios" },
   title: "Servicios de desarrollo web y programación",
   description:
     "Tiendas online, webs corporativas, aplicaciones a medida, integraciones con APIs y mantenimiento. Qué incluye cada servicio y con qué tecnologías trabajamos.",
@@ -13,8 +16,22 @@ export const metadata: Metadata = {
 export default function ServiciosPage() {
   return (
     <>
+      <JsonLd
+        datos={{
+          "@context": "https://schema.org",
+          "@graph": SERVICIOS.map((s) => ({
+            "@type": "Service",
+            "@id": `${URL_SITIO}/servicios#${s.id}`,
+            name: s.titulo,
+            description: s.detalle,
+            serviceType: s.titulo,
+            provider: { "@type": "Organization", name: "Epictecno", url: URL_SITIO },
+            areaServed: ["España", "Europa", "América"],
+          })),
+        }}
+      />
       <section className="contenedor pb-10 pt-12 md:pt-20">
-        <h1 className="titular max-w-4xl">Servicios.</h1>
+        <TitularAnimado texto="Servicios de desarrollo web." className="titular max-w-4xl" />
         <p className="mt-6 max-w-2xl text-xl text-tinta-suave">
           Cinco formas de trabajar contigo. Si tu proyecto mezcla varias, lo
           tratamos como uno solo, con un único interlocutor.

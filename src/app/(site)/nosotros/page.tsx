@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { TitularAnimado } from "@/components/TitularAnimado";
 import { Cierre } from "@/components/Cierre";
 import { PROCESO, TECNOLOGIAS } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Quiénes somos",
+  alternates: { canonical: "/nosotros" },
+  title: "Quiénes somos: equipo de desarrollo web",
   description:
     "Epictecno es un equipo de desarrolladores y programadores que construye webs, tiendas y sistemas a medida para negocios de América y Europa.",
 };
@@ -35,9 +37,7 @@ export default function NosotrosPage() {
   return (
     <>
       <section className="contenedor pb-16 pt-12 md:pb-24 md:pt-20">
-        <h1 className="titular max-w-5xl">
-          Un equipo pequeño de desarrollo, cerca de tu negocio.
-        </h1>
+        <TitularAnimado texto="Un equipo pequeño de desarrollo, cerca de tu negocio." className="titular max-w-5xl" />
         <div className="mt-10 grid gap-8 text-lg md:grid-cols-2 md:gap-14">
           <p>
             Epictecno es un equipo de desarrolladores y programadores. Nos

@@ -1,7 +1,36 @@
 import type { NextConfig } from "next";
 
+const cabecerasSeguridad = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  experimental: {
+    // Portada + captura completa, ya reducidas a WebP en el navegador.
+    serverActions: { bodySizeLimit: "9mb" },
+  },
+  async headers() {
+    return [
+      { source: "/:path*", headers: cabecerasSeguridad },
+      {
+        source: "/(admin|login|forgot-password|reset-password)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        source: "/proyectos/:archivo(epictecno-.*\\.webp)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/proyectos", destination: "/portfolio", permanent: false },

@@ -2,6 +2,10 @@ export const WHATSAPP = "34604934086";
 export const WHATSAPP_VISIBLE = "+34 604 934 086";
 export const INSTAGRAM = "https://www.instagram.com/epic.tecno";
 
+export const URL_SITIO = (
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://epictecno.com"
+).replace(/\/$/, "");
+
 export function wa(texto = "Hola Epictecno, quiero contaros mi proyecto.") {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 }
@@ -20,6 +24,8 @@ export type Servicio = {
   /** Texto del selector de la home: completa la frase "Necesito…" */
   necesito: string;
   titulo: string;
+  /** Nombre en singular, para textos alternativos: "tienda online" */
+  singular: string;
   resumen: string;
   detalle: string;
   incluye: string[];
@@ -32,6 +38,7 @@ export const SERVICIOS: Servicio[] = [
     id: "tienda",
     necesito: "una tienda online",
     titulo: "Tiendas online",
+    singular: "tienda online",
     resumen:
       "Catálogo, pagos, envíos y un panel que tu equipo puede manejar sin llamarnos.",
     detalle:
@@ -50,6 +57,7 @@ export const SERVICIOS: Servicio[] = [
     id: "web",
     necesito: "una web para mi negocio",
     titulo: "Webs corporativas y landing pages",
+    singular: "sitio web corporativo",
     resumen:
       "Una web rápida que explica lo que haces y convierte visitas en contactos.",
     detalle:
@@ -68,6 +76,7 @@ export const SERVICIOS: Servicio[] = [
     id: "sistema",
     necesito: "un sistema a medida",
     titulo: "Aplicaciones y sistemas a medida",
+    singular: "desarrollo a medida",
     resumen:
       "Paneles, inventarios, reservas o la herramienta interna que hoy llevas en hojas de cálculo.",
     detalle:
@@ -86,6 +95,7 @@ export const SERVICIOS: Servicio[] = [
     id: "integracion",
     necesito: "conectar mis herramientas",
     titulo: "Integraciones y APIs",
+    singular: "integración",
     resumen:
       "Tu web, tu tienda, tu CRM y tu facturación compartiendo datos sin copiar y pegar.",
     detalle:
@@ -104,6 +114,7 @@ export const SERVICIOS: Servicio[] = [
     id: "mejora",
     necesito: "mejorar la web que ya tengo",
     titulo: "Mantenimiento, migraciones y mejoras",
+    singular: "proyecto de mejora web",
     resumen:
       "Tu web actual más rápida, segura y al día, sin tener que rehacerla.",
     detalle:

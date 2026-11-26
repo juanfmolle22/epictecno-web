@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
+import { TitularAnimado } from "@/components/TitularAnimado";
 import { FormularioContacto } from "@/components/FormularioContacto";
 import { INSTAGRAM, WHATSAPP_VISIBLE, wa } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Contacto",
+  alternates: { canonical: "/contacto" },
+  title: "Contacto y presupuesto de desarrollo web",
   description:
-    "Escríbenos por WhatsApp o por el formulario y recibe una propuesta con alcance, precio y fechas.",
+    "Pide presupuesto para tu web, tienda online o sistema a medida. Escríbenos por WhatsApp o por el formulario y recibe una propuesta con alcance, precio y fechas.",
 };
 
 export default function ContactoPage() {
   return (
     <section className="contenedor pb-20 pt-12 md:pb-28 md:pt-20">
-      <h1 className="titular max-w-4xl">Hablemos de tu proyecto.</h1>
+      <TitularAnimado texto="Hablemos de tu proyecto." className="titular max-w-4xl" />
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <div>
+          <h2 className="sr-only">Contacto directo</h2>
           <p className="text-xl text-tinta-suave">
             Lo más rápido es WhatsApp. Si prefieres dejarlo por escrito, usa el
             formulario y te respondemos por email.
@@ -42,7 +45,12 @@ export default function ContactoPage() {
             </span>
           </a>
         </div>
-        <FormularioContacto />
+        <section aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario" className="sr-only">
+            Formulario para pedir presupuesto
+          </h2>
+          <FormularioContacto />
+        </section>
       </div>
     </section>
   );

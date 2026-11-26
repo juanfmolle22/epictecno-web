@@ -11,7 +11,28 @@ if (!process.env.DATABASE_URL) {
   process.exit(0);
 }
 
-execSync("npx prisma migrate deploy", { stdio: "inherit", cwd: raiz });
+function migrar() {
+  execSync("npx prisma migrate deploy", { stdio: "pipe", cwd: raiz, encoding: "utf8" });
+}
+
+try {
+  migrar();
+} catch (e) {
+  const salida = `${e.stdout ?? ""}${e.stderr ?? ""}`;
+  // P3005: la base de datos ya tenía tablas pero no historial de migraciones
+  // (se creó con `prisma db push`). Se marcan como aplicadas las migraciones
+  // que ya reflejaba y se aplica el resto.
+  if (!salida.includes("P3005")) {
+    console.error(salida);
+    throw e;
+  }
+  console.warn("[preparar-bd] Base de datos sin historial de migraciones: se registra la línea base.");
+  for (const m of ["20260728123317_init", "20260729142102_add_reset_password"]) {
+    execSync(`npx prisma migrate resolve --applied ${m}`, { stdio: "inherit", cwd: raiz });
+  }
+  migrar();
+}
+console.log("[preparar-bd] Migraciones al día.");
 
 const { PrismaClient } = await import("@prisma/client");
 const prisma = new PrismaClient();

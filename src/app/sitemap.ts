@@ -1,12 +1,20 @@
 import type { MetadataRoute } from "next";
-import { PROYECTOS } from "@/content/proyectos";
+import { URL_SITIO } from "@/content/site";
+import { getProyectos } from "@/lib/proyectos";
 
-const BASE = process.env.NEXT_PUBLIC_APP_URL ?? "https://epictecno.com";
+export const revalidate = 3600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const rutas = ["", "/servicios", "/portfolio", "/nosotros", "/contacto"];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const rutas = [
+    { ruta: "", prioridad: 1 },
+    { ruta: "/servicios", prioridad: 0.9 },
+    { ruta: "/portfolio", prioridad: 0.9 },
+    { ruta: "/nosotros", prioridad: 0.6 },
+    { ruta: "/contacto", prioridad: 0.7 },
+  ];
+  const proyectos = await getProyectos();
   return [
-    ...rutas.map((r) => ({ url: `${BASE}${r}` })),
-    ...PROYECTOS.map((p) => ({ url: `${BASE}/proyectos/${p.slug}` })),
+    ...rutas.map((r) => ({ url: `${URL_SITIO}${r.ruta}`, priority: r.prioridad })),
+    ...proyectos.map((p) => ({ url: `${URL_SITIO}/proyectos/${p.slug}`, priority: 0.5 })),
   ];
 }

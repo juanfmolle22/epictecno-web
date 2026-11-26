@@ -9,7 +9,7 @@ export function Footer() {
         <div>
           <Image
             src="/epictecno-logo.png"
-            alt="Epictecno"
+            alt="Epictecno, desarrollo web"
             width={566}
             height={186}
             className="h-11 w-auto invert"
@@ -21,9 +21,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-body text-sm font-semibold tracking-normal text-white/60">
-            Servicios
-          </h2>
+          <p className="text-sm font-semibold text-white/60">Servicios</p>
           <ul className="mt-4 space-y-2.5">
             {SERVICIOS.map((s) => (
               <li key={s.id}>
@@ -36,9 +34,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-body text-sm font-semibold tracking-normal text-white/60">
-            Epictecno
-          </h2>
+          <p className="text-sm font-semibold text-white/60">Epictecno</p>
           <ul className="mt-4 space-y-2.5">
             {NAV.map((l) => (
               <li key={l.href}>
@@ -51,9 +47,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="font-body text-sm font-semibold tracking-normal text-white/60">
-            Contacto
-          </h2>
+          <p className="text-sm font-semibold text-white/60">Contacto</p>
           <ul className="mt-4 space-y-2.5">
             <li>
               <a

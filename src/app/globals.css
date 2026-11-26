@@ -149,3 +149,43 @@
     transform: translateY(1px);
   }
 }
+
+/* Cinta de tecnologías */
+@keyframes cinta {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.cinta-fila {
+  animation: cinta 38s linear infinite;
+}
+.cinta:hover .cinta-fila {
+  animation-play-state: paused;
+}
+
+/* La captura completa se desliza dentro de la tarjeta al pasar el cursor */
+.captura-recorrido {
+  transition: object-position 6s cubic-bezier(0.3, 0, 0.3, 1);
+  object-position: top;
+}
+a:hover .captura-recorrido,
+a:focus-visible .captura-recorrido {
+  object-position: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta {
+    flex-wrap: wrap;
+  }
+  .cinta-fila {
+    animation: none;
+    flex-wrap: wrap;
+    flex-shrink: 1;
+  }
+  .cinta-fila[aria-hidden] {
+    display: none;
+  }
+  .captura-recorrido {
+    transition: none;
+  }
+}
