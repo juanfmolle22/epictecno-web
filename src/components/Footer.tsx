@@ -78,7 +78,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <p className="contenedor py-6 text-sm text-white/60">
+        <p className="contenedor py-6 pb-24 text-sm text-white/60 md:pb-6">
           © {new Date().getFullYear()} Epictecno. Todos los derechos reservados.
         </p>
       </div>

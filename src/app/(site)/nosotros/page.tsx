@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { TitularAnimado } from "@/components/TitularAnimado";
 import { Cierre } from "@/components/Cierre";
-import { PROCESO, TECNOLOGIAS } from "@/content/site";
+import { COMPROMISOS, PROCESO, TECNOLOGIAS } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/nosotros" },
@@ -10,28 +10,6 @@ export const metadata: Metadata = {
     "Epictecno es un equipo de desarrolladores y programadores que construye webs, tiendas y sistemas a medida para negocios de América y Europa.",
 };
 
-const COMPROMISOS = [
-  {
-    titulo: "Hablas con quien programa",
-    texto:
-      "No hay comerciales ni intermediarios. La persona que te atiende por WhatsApp es la que conoce tu proyecto por dentro.",
-  },
-  {
-    titulo: "Precio y fechas por escrito",
-    texto:
-      "Antes de empezar sabes qué entra, qué no, cuánto cuesta y cuándo lo recibes. Si algo cambia, lo acordamos antes de hacerlo.",
-  },
-  {
-    titulo: "El proyecto es tuyo",
-    texto:
-      "Código, dominios, cuentas y accesos quedan a tu nombre. Si un día quieres seguir con otro equipo, te lo llevas todo.",
-  },
-  {
-    titulo: "Seguimos ahí después de publicar",
-    texto:
-      "Una web necesita cuidados. Ofrecemos soporte y mantenimiento para que siga rápida, segura y actualizada.",
-  },
-];
 
 export default function NosotrosPage() {
   return (

@@ -169,3 +169,62 @@ export const TECNOLOGIAS = [
   "MySQL",
   "PostgreSQL",
 ];
+
+export const COMPROMISOS = [
+  {
+    titulo: "Hablas con quien programa",
+    texto:
+      "No hay comerciales ni intermediarios. La persona que te atiende por WhatsApp es la que conoce tu proyecto por dentro.",
+  },
+  {
+    titulo: "Precio y fechas por escrito",
+    texto:
+      "Antes de empezar sabes qué entra, qué no, cuánto cuesta y cuándo lo recibes. Si algo cambia, lo acordamos antes de hacerlo.",
+  },
+  {
+    titulo: "El proyecto es tuyo",
+    texto:
+      "Código, dominios, cuentas y accesos quedan a tu nombre. Si un día quieres seguir con otro equipo, te lo llevas todo.",
+  },
+  {
+    titulo: "Seguimos ahí después de publicar",
+    texto:
+      "Una web necesita cuidados. Ofrecemos soporte y mantenimiento para que siga rápida, segura y actualizada.",
+  },
+];
+
+/** Países de los clientes del portafolio. */
+export const PAISES = ["España", "Chile", "México", "Brasil"];
+
+export const PREGUNTAS = [
+  {
+    pregunta: "¿Cuánto cuesta una página web?",
+    respuesta:
+      "Depende de lo que necesites: no cuesta lo mismo una landing page que una tienda con cientos de productos o un sistema a medida. Tras una primera conversación te enviamos una propuesta cerrada por escrito, con el precio total, lo que incluye y lo que no.",
+  },
+  {
+    pregunta: "¿Cuánto tarda en estar lista mi web?",
+    respuesta:
+      "El plazo depende del alcance y de que tengamos a tiempo los textos y fotos. La fecha de entrega va escrita en la propuesta, y durante el desarrollo ves los avances en un enlace de pruebas.",
+  },
+  {
+    pregunta: "¿Trabajáis con clientes fuera de España?",
+    respuesta:
+      "Sí. Trabajamos en remoto con negocios de España, el resto de Europa y América, y hemos entregado proyectos en España, Chile, México y Brasil. Hablamos por WhatsApp, email o videollamada.",
+  },
+  {
+    pregunta: "¿Podré actualizar la web yo mismo?",
+    respuesta:
+      "Sí. Entregamos la web con un gestor de contenidos y te enseñamos a cambiar textos, fotos, productos y páginas sin depender de nosotros.",
+  },
+  {
+    pregunta: "¿La web y el dominio serán míos?",
+    respuesta:
+      "Sí. El código, el dominio, el hosting y todas las cuentas quedan a tu nombre desde el primer día.",
+  },
+  {
+    pregunta: "¿Ofrecéis mantenimiento después de publicar?",
+    respuesta:
+      "Sí. Podemos encargarnos de las actualizaciones, las copias de seguridad, la seguridad y los cambios que necesites. También nos hacemos cargo de webs hechas por otros.",
+  },
+];

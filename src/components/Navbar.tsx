@@ -17,7 +17,7 @@ export function Navbar() {
     (href === "/portfolio" && pathname.startsWith("/proyectos"));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-bruma bg-papel/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-tinta/95 text-white backdrop-blur-md">
       <nav
         aria-label="Principal"
         className="contenedor flex h-[4.5rem] items-center justify-between gap-6"
@@ -29,7 +29,7 @@ export function Navbar() {
             width={566}
             height={186}
             priority
-            className="h-11 w-auto"
+            className="h-11 w-auto invert"
           />
         </Link>
 
@@ -39,7 +39,7 @@ export function Navbar() {
               <Link
                 href={link.href}
                 aria-current={activo(link.href) ? "page" : undefined}
-                className="rounded-full px-4 py-2 font-medium text-tinta transition-colors hover:bg-bruma aria-[current=page]:bg-tinta aria-[current=page]:text-white"
+                className="rounded-full px-4 py-2 font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white aria-[current=page]:bg-white aria-[current=page]:text-tinta"
               >
                 {link.label}
               </Link>
@@ -52,16 +52,16 @@ export function Navbar() {
             href={wa()}
             target="_blank"
             rel="noopener noreferrer"
-            className="boton hidden bg-cobalto text-white hover:bg-cobalto-oscuro sm:inline-flex"
+            className="boton hidden bg-cobalto text-white shadow-[0_0_28px_-4px_rgba(43,75,255,0.9)] hover:bg-cobalto-oscuro sm:inline-flex"
           >
-            Hablar por WhatsApp
+            Pedir presupuesto
           </a>
           <button
             type="button"
             onClick={() => setAbierto((v) => !v)}
             aria-expanded={abierto}
             aria-controls="menu-movil"
-            className="grid size-12 place-items-center rounded-full border border-bruma bg-white lg:hidden"
+            className="grid size-12 place-items-center rounded-full border border-white/20 lg:hidden"
           >
             {abierto ? <X className="size-5" /> : <Menu className="size-5" />}
             <span className="sr-only">{abierto ? "Cerrar menú" : "Abrir menú"}</span>
@@ -70,7 +70,7 @@ export function Navbar() {
       </nav>
 
       {abierto && (
-        <div id="menu-movil" className="border-t border-bruma bg-papel lg:hidden">
+        <div id="menu-movil" className="border-t border-white/10 bg-tinta lg:hidden">
           <ul className="contenedor flex flex-col py-4">
             {NAV.map((link) => (
               <li key={link.href}>
@@ -78,7 +78,7 @@ export function Navbar() {
                   href={link.href}
                   onClick={() => setAbierto(false)}
                   aria-current={activo(link.href) ? "page" : undefined}
-                  className="block border-b border-bruma py-4 font-display text-2xl font-semibold aria-[current=page]:text-cobalto"
+                  className="block border-b border-white/10 py-4 font-display text-2xl font-semibold aria-[current=page]:text-[#8fa2ff]"
                 >
                   {link.label}
                 </Link>
@@ -91,7 +91,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 className="boton w-full bg-cobalto text-white"
               >
-                Hablar por WhatsApp
+                Pedir presupuesto por WhatsApp
               </a>
             </li>
           </ul>

@@ -39,9 +39,9 @@ export function Lanzador() {
           aria-live="polite"
           className="flex flex-col rounded-2xl bg-white p-6 ring-1 ring-bruma md:p-7"
         >
-          <h2 className="font-display text-2xl font-semibold md:text-[1.75rem]">
+          <h3 className="font-display text-2xl font-semibold md:text-[1.75rem]">
             {servicio.titulo}
-          </h2>
+          </h3>
           <p className="mt-2 text-tinta-suave">{servicio.resumen}</p>
           <ul className="mt-5 space-y-2.5">
             {servicio.incluye.slice(0, 4).map((item) => (

@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFlotante } from "@/components/WhatsAppFlotante";
 
 export default function SiteLayout({
   children,
@@ -15,6 +16,7 @@ export default function SiteLayout({
       <Navbar />
       <main id="contenido">{children}</main>
       <Footer />
+      <WhatsAppFlotante />
     </>
   );
 }
