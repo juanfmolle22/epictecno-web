@@ -25,7 +25,7 @@ export default function ServiciosPage() {
             name: s.titulo,
             description: s.detalle,
             serviceType: s.titulo,
-            provider: { "@type": "Organization", name: "Epictecno", url: URL_SITIO },
+            provider: { "@id": `${URL_SITIO}/#organizacion` },
             areaServed: ["España", "Europa", "América"],
           })),
         }}

@@ -12,14 +12,12 @@ import { Revelar } from "@/components/Revelar";
 import { TarjetasServicios } from "@/components/TarjetasServicios";
 import {
   COMPROMISOS,
-  INSTAGRAM,
   PAISES,
   PREGUNTAS,
   PROCESO,
   SERVICIOS,
   TECNOLOGIAS,
   URL_SITIO,
-  WHATSAPP_VISIBLE,
   wa,
 } from "@/content/site";
 import { getProyectos } from "@/lib/proyectos";
@@ -43,29 +41,18 @@ export default async function Home() {
           "@context": "https://schema.org",
           "@graph": [
             {
-              "@type": "ProfessionalService",
-              name: "Epictecno",
-              url: URL_SITIO,
-              logo: `${URL_SITIO}/epictecno-logo.png`,
-              image: `${URL_SITIO}/epictecno-logo.png`,
-              description:
-                "Desarrollo web y programación a medida: tiendas online, webs corporativas, sistemas e integraciones.",
-              telephone: WHATSAPP_VISIBLE,
-              areaServed: ["España", "Europa", "América"],
-              sameAs: [INSTAGRAM],
-              hasOfferCatalog: {
-                "@type": "OfferCatalog",
-                name: "Servicios de desarrollo web",
-                itemListElement: SERVICIOS.map((s) => ({
-                  "@type": "Offer",
-                  itemOffered: {
-                    "@type": "Service",
-                    name: s.titulo,
-                    description: s.resumen,
-                    url: `${URL_SITIO}/servicios#${s.id}`,
-                  },
-                })),
-              },
+              "@type": "OfferCatalog",
+              name: "Servicios de desarrollo web",
+              provider: { "@id": `${URL_SITIO}/#organizacion` },
+              itemListElement: SERVICIOS.map((s) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: s.titulo,
+                  description: s.resumen,
+                  url: `${URL_SITIO}/servicios#${s.id}`,
+                },
+              })),
             },
             {
               "@type": "FAQPage",

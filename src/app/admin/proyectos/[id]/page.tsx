@@ -26,6 +26,7 @@ export default async function EditarProyectoPage({
         valores={{
           titulo: p.titulo, slug: p.slug, categoria: p.categoria, sector: p.sector,
           resumen: p.resumen, descripcion: p.descripcion,
+          seoTitulo: p.seoTitulo ?? "", seoDescripcion: p.seoDescripcion ?? "",
           tecnologias: p.tecnologias.join(", "),
           urlDemo: p.urlDemo ?? "", urlRepo: p.urlRepo ?? "",
           destacado: p.destacado, publicado: p.publicado, orden: p.orden,

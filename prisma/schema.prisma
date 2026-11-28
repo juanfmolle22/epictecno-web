@@ -26,6 +26,8 @@ model Proyecto {
   categoria         String   @default("web") // tienda | web | sistema | integracion | mejora
   sector            String   @default("")
   resumen           String   @default("") // texto corto: tarjeta y meta description
+  seoTitulo         String? // título para Google; si falta se genera
+  seoDescripcion    String? // descripción para Google; si falta se usa el resumen
   descripcion       String
   imagenUrl         String? // portada 4:3
   imagenCompletaUrl String? // captura de página completa

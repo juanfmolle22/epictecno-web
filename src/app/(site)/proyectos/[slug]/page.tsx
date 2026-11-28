@@ -27,14 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const proyecto = await getProyecto(slug);
   if (!proyecto) return {};
   const servicio = SERVICIOS.find((s) => s.id === proyecto.categoria)!;
+  const descripcion = proyecto.seoDescripcion || proyecto.resumen;
   return {
-    title: `${proyecto.titulo}: ${servicio.singular}${proyecto.sector ? ` de ${proyecto.sector.toLowerCase()}` : ""}`,
-    description: proyecto.resumen,
+    title:
+      proyecto.seoTitulo ||
+      `${proyecto.titulo}: ${servicio.singular}${proyecto.sector ? ` de ${proyecto.sector.toLowerCase()}` : ""}`,
+    description: descripcion,
     alternates: { canonical: `/proyectos/${proyecto.slug}` },
     openGraph: {
       type: "article",
       title: `${proyecto.titulo} | Proyecto de Epictecno`,
-      description: proyecto.resumen,
+      description: descripcion,
       ...(proyecto.imagenUrl
         ? { images: [{ url: absoluta(proyecto.imagenUrl), width: 1200, height: 900, alt: altProyecto(proyecto) }] }
         : {}),
@@ -70,7 +73,7 @@ export default async function ProyectoPage({ params }: Props) {
               genre: servicio.titulo,
               ...(proyecto.imagenUrl ? { image: absoluta(proyecto.imagenUrl) } : {}),
               ...(proyecto.tecnologias.length ? { keywords: proyecto.tecnologias.join(", ") } : {}),
-              creator: { "@type": "Organization", name: "Epictecno", url: URL_SITIO },
+              creator: { "@id": `${URL_SITIO}/#organizacion` },
             },
             {
               "@type": "BreadcrumbList",

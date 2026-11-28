@@ -9,6 +9,8 @@ export type ProyectoVista = {
   categoria: TipoId;
   sector: string;
   resumen: string;
+  seoTitulo: string | null;
+  seoDescripcion: string | null;
   descripcion: string;
   imagenUrl: string | null;
   imagenCompletaUrl: string | null;

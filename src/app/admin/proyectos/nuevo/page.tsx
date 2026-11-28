@@ -14,7 +14,7 @@ export default async function NuevoProyectoPage() {
         accion={guardarProyecto.bind(null, null)}
         subidaActiva={!!process.env.BLOB_READ_WRITE_TOKEN}
         valores={{
-          titulo: "", slug: "", categoria: "web", sector: "", resumen: "",
+          titulo: "", slug: "", categoria: "web", sector: "", resumen: "", seoTitulo: "", seoDescripcion: "", 
           descripcion: "", tecnologias: "", urlDemo: "", urlRepo: "",
           destacado: false, publicado: true, orden: 0, imagenUrl: null,
         }}

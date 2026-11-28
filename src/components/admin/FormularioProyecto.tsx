@@ -11,6 +11,8 @@ export type ValoresProyecto = {
   categoria: string;
   sector: string;
   resumen: string;
+  seoTitulo: string;
+  seoDescripcion: string;
   descripcion: string;
   tecnologias: string;
   urlDemo: string;
@@ -165,6 +167,21 @@ export function FormularioProyecto({
             placeholder="WordPress, WooCommerce, PHP" className={campo} />
           <p className="mt-2 text-sm text-tinta-suave">Separadas por comas.</p>
         </div>
+
+        <fieldset className="rounded-2xl border border-bruma p-5">
+          <legend className="px-2 font-semibold">Cómo aparece en Google</legend>
+          <p className="text-sm text-tinta-suave">
+            Opcional. Si lo dejas vacío se usa el título del proyecto y el resumen.
+          </p>
+          <label htmlFor="seoTitulo" className="mt-4 block font-semibold">Título SEO</label>
+          <input id="seoTitulo" name="seoTitulo" maxLength={70} defaultValue={valores.seoTitulo}
+            placeholder="Tienda online de cerámica en WooCommerce" className={campo} />
+          <p className="mt-2 text-sm text-tinta-suave">Hasta 60 caracteres se ven completos en Google.</p>
+          <label htmlFor="seoDescripcion" className="mt-4 block font-semibold">Descripción SEO</label>
+          <textarea id="seoDescripcion" name="seoDescripcion" rows={2} maxLength={170}
+            defaultValue={valores.seoDescripcion} className={campo} />
+          <p className="mt-2 text-sm text-tinta-suave">Entre 120 y 160 caracteres.</p>
+        </fieldset>
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div>

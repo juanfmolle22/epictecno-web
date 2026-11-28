@@ -18,6 +18,8 @@ const normalizar = (p: Fila): ProyectoVista => ({
   categoria: esCategoria(p.categoria) ? p.categoria : "web",
   sector: p.sector,
   resumen: p.resumen,
+  seoTitulo: p.seoTitulo,
+  seoDescripcion: p.seoDescripcion,
   descripcion: p.descripcion,
   imagenUrl: p.imagenUrl,
   imagenCompletaUrl: p.imagenCompletaUrl,
@@ -45,6 +47,8 @@ function deRespaldo(): ProyectoVista[] {
       imagenCompletaUrl: local(p.slug, "completa"),
       urlDemo: null,
       urlRepo: null,
+      seoTitulo: null,
+      seoDescripcion: null,
     }),
   );
 }

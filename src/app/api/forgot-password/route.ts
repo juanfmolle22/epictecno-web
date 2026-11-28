@@ -3,6 +3,19 @@ import { randomBytes } from "crypto";
 import { prisma } from "@/lib/prisma";
 import { resend } from "@/lib/resend";
 import { sha256 } from "@/lib/seguridad";
+import { URL_SITIO } from "@/content/site";
+
+/**
+ * Dirección a la que apunta el enlace del correo: la misma versión desde la
+ * que se pidió. En los previews de Vercel se usa la dirección de la rama, que
+ * Vercel define en el servidor; nunca la cabecera Host, que podría falsearse
+ * para robar el enlace.
+ */
+function urlBase() {
+  const rama = process.env.VERCEL_BRANCH_URL ?? process.env.VERCEL_URL;
+  if (process.env.VERCEL_ENV === "preview" && rama) return `https://${rama}`;
+  return URL_SITIO;
+}
 
 const MINUTOS_VALIDEZ = 30;
 const MINUTOS_ENTRE_ENVIOS = 2;
@@ -41,7 +54,7 @@ export async function POST(request: Request) {
     },
   });
 
-  const resetUrl = `${process.env.NEXT_PUBLIC_APP_URL}/reset-password/${token}`;
+  const resetUrl = `${urlBase()}/reset-password/${token}`;
 
   await resend.emails.send({
     from: "EpicTecno <noreply@epictecno.com>",

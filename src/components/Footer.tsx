@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { INSTAGRAM, NAV, SERVICIOS, WHATSAPP_VISIBLE, wa } from "@/content/site";
+import { NAV, SERVICIOS, wa } from "@/content/site";
+import { redes, type Ajustes } from "@/lib/ajustes";
 
-export function Footer() {
+export function Footer({ ajustes }: { ajustes: Ajustes }) {
   return (
     <footer className="bg-tinta text-white">
       <div className="contenedor grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -56,19 +57,23 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="hover:underline"
               >
-                WhatsApp {WHATSAPP_VISIBLE}
+                WhatsApp {ajustes["negocio.telefono"]}
               </a>
             </li>
-            <li>
-              <a
-                href={INSTAGRAM}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                Instagram @epic.tecno
-              </a>
-            </li>
+            {ajustes["negocio.email"] && (
+              <li>
+                <a href={`mailto:${ajustes["negocio.email"]}`} className="break-all hover:underline">
+                  {ajustes["negocio.email"]}
+                </a>
+              </li>
+            )}
+            {redes(ajustes).map(([nombre, url]) => (
+              <li key={nombre}>
+                <a href={url} target="_blank" rel="noopener noreferrer me" className="hover:underline">
+                  {nombre}
+                </a>
+              </li>
+            ))}
             <li>
               <Link href="/contacto" className="hover:underline">
                 Formulario de contacto
@@ -79,7 +84,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/15">
         <p className="contenedor py-6 pb-24 text-sm text-white/60 md:pb-6">
-          © {new Date().getFullYear()} Epictecno. Todos los derechos reservados.
+          © {new Date().getFullYear()} {ajustes["negocio.nombre"]}. Todos los derechos reservados.
         </p>
       </div>
     </footer>

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { signOut } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { CAMPOS_AJUSTES, type ClaveAjuste } from "@/lib/ajustes";
 import { crearSlug, esCategoria } from "@/lib/proyectos";
 import { exigirAdmin } from "@/lib/sesion";
 
@@ -81,6 +82,8 @@ export async function guardarProyecto(
   const categoriaBruta = texto(fd, "categoria", 20);
   const resumen = texto(fd, "resumen", 200);
   const descripcion = texto(fd, "descripcion", 5000);
+  const seoTitulo = texto(fd, "seoTitulo", 70);
+  const seoDescripcion = texto(fd, "seoDescripcion", 170);
   const urlDemo = texto(fd, "urlDemo", 300);
   const urlRepo = texto(fd, "urlRepo", 300);
   const orden = Number.parseInt(texto(fd, "orden", 6), 10);
@@ -122,6 +125,8 @@ export async function guardarProyecto(
       .map((t) => t.trim())
       .filter(Boolean)
       .slice(0, 12),
+    seoTitulo: seoTitulo || null,
+    seoDescripcion: seoDescripcion || null,
     urlDemo: urlDemo || null,
     urlRepo: urlRepo || null,
     destacado: fd.get("destacado") === "on",
@@ -180,4 +185,49 @@ export async function eliminarMensaje(id: string) {
 
 export async function cerrarSesion() {
   await signOut({ redirectTo: "/login" });
+}
+
+export type EstadoAjustes = {
+  guardado?: boolean;
+  errores?: Partial<Record<ClaveAjuste, string>>;
+};
+
+export async function guardarAjustes(
+  _prev: EstadoAjustes,
+  fd: FormData,
+): Promise<EstadoAjustes> {
+  await exigirAdmin();
+
+  const valores = Object.fromEntries(
+    (Object.keys(CAMPOS_AJUSTES) as ClaveAjuste[]).map((k) => [k, texto(fd, k, 300)]),
+  ) as Record<ClaveAjuste, string>;
+
+  const errores: EstadoAjustes["errores"] = {};
+  if (valores["negocio.nombre"].length < 2) errores["negocio.nombre"] = "Escribe el nombre del negocio.";
+  if (valores["seo.titulo"].length < 10) errores["seo.titulo"] = "El título debe tener al menos 10 caracteres.";
+  if (valores["seo.descripcion"].length < 50)
+    errores["seo.descripcion"] = "La descripción necesita al menos 50 caracteres.";
+  if (valores["negocio.email"] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores["negocio.email"]))
+    errores["negocio.email"] = "Escribe un email válido.";
+  for (const k of ["redes.instagram", "redes.facebook", "redes.linkedin", "redes.github"] as const) {
+    if (valores[k] && !urlValida(valores[k])) errores[k] = "Escribe la dirección completa, con https://";
+  }
+  // Search Console da una etiqueta <meta>; aceptamos la etiqueta entera o solo el código.
+  const meta = /content="([^"]+)"/.exec(valores["seo.google"]);
+  if (meta) valores["seo.google"] = meta[1];
+  if (valores["seo.google"] && !/^[\w-]{10,100}$/.test(valores["seo.google"]))
+    errores["seo.google"] = "Pega el código de verificación o la etiqueta meta completa.";
+  if (Object.keys(errores).length > 0) return { errores };
+
+  await prisma.$transaction(
+    (Object.keys(valores) as ClaveAjuste[]).map((clave) =>
+      prisma.ajuste.upsert({
+        where: { clave },
+        create: { clave, valor: valores[clave] },
+        update: { valor: valores[clave] },
+      }),
+    ),
+  );
+  revalidatePath("/", "layout");
+  return { guardado: true };
 }

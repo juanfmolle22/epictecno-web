@@ -6,6 +6,7 @@ import {
   MotionConfig,
   useMotionValue,
   useReducedMotion,
+  useSpring,
   useTransform,
   type MotionValue,
   type TargetAndTransition,
@@ -102,6 +103,8 @@ type Animables = {
   salto: MotionValue<number>;
   aplaste: MotionValue<number>;
   cabeceo: MotionValue<number>;
+  /** Giro extra hacia el cursor, ya suavizado con un muelle */
+  mira: MotionValue<number>;
   tiron: MotionValue<number>;
 };
 
@@ -111,13 +114,14 @@ function useTransformaciones(e: Escena, m: Animables) {
     ([s, a]: number[]) =>
       `translate(0 ${s}) translate(${e.base[0]} ${e.base[1]}) scale(${e.k * (2 - a)} ${e.k * a}) translate(${-e.base[0]} ${-e.base[1]})`,
   );
+  const giro = useTransform([m.cabeceo, m.mira], ([c, r]: number[]) => c + r);
   const pantalla = useTransform(
-    m.cabeceo,
-    (c) => `translate(${e.cabeza[0]} ${e.cabeza[1]}) rotate(${e.giro + c})`,
+    giro,
+    (g) => `translate(${e.cabeza[0]} ${e.cabeza[1]}) rotate(${e.giro + g})`,
   );
-  const cono = useTransform(m.cabeceo, (c) => `rotate(${c} ${e.cabeza[0]} ${e.cabeza[1]})`);
-  const cx = useTransform(m.cabeceo, (c) => enEscena(e, e.cordon.anclaje, c)[0]);
-  const cy = useTransform(m.cabeceo, (c) => enEscena(e, e.cordon.anclaje, c)[1]);
+  const cono = useTransform(giro, (g) => `rotate(${g} ${e.cabeza[0]} ${e.cabeza[1]})`);
+  const cx = useTransform(giro, (g) => enEscena(e, e.cordon.anclaje, g)[0]);
+  const cy = useTransform(giro, (g) => enEscena(e, e.cordon.anclaje, g)[1]);
   // El tirón se mide en píxeles de pantalla; se pasa a unidades del dibujo de forma aproximada.
   const fin = useTransform([cy, m.tiron], ([y, t]: number[]) => y + e.cordon.largo + t / e.k);
   return { grupo, pantalla, cono, cx, cy, fin };
@@ -277,9 +281,37 @@ export function Lampara() {
     salto: useMotionValue(0),
     aplaste: useMotionValue(1),
     cabeceo: useMotionValue(0),
+    mira: useSpring(0, { stiffness: 60, damping: 14, mass: 0.8 }),
     tiron: useMotionValue(0),
   };
-  const { salto, aplaste, cabeceo, tiron } = m;
+  const { salto, aplaste, cabeceo, mira, tiron } = m;
+  const escena = useRef<HTMLDivElement>(null);
+
+  // La pantalla se orienta un poco hacia el cursor, como si buscara la luz.
+  useEffect(() => {
+    if (reducido || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const e = ESCENAS.ancha;
+    const LIMITE = 14;
+    const mover = (ev: PointerEvent) => {
+      const caja = escena.current?.getBoundingClientRect();
+      if (!caja || caja.width === 0) return;
+      const [hx, hy] = escalar(e, e.cabeza);
+      const x = caja.left + (hx / e.vb[0]) * caja.width;
+      const y = caja.top + (hy / e.vb[1]) * caja.height;
+      const angulo = (Math.atan2(ev.clientY - y, ev.clientX - x) * 180) / Math.PI;
+      let delta = angulo - e.giro;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      mira.set(Math.max(-LIMITE, Math.min(LIMITE, delta * 0.35)));
+    };
+    const salir = () => mira.set(0);
+    window.addEventListener("pointermove", mover, { passive: true });
+    document.documentElement.addEventListener("pointerleave", salir);
+    return () => {
+      window.removeEventListener("pointermove", mover);
+      document.documentElement.removeEventListener("pointerleave", salir);
+    };
+  }, [reducido, mira]);
 
   // Se enciende sola al cargar.
   useEffect(() => {
@@ -370,7 +402,7 @@ export function Lampara() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative mx-auto aspect-[2/3] w-full max-w-[38rem] sm:aspect-[6/5]">
+      <div ref={escena} className="relative mx-auto aspect-[2/3] w-full max-w-[38rem] sm:aspect-[6/5]">
         <Dibujo e={ESCENAS.ancha} id="a" rgb={rgb} encendida={encendida} destello={destello} clave={clave} m={m} className="hidden sm:block" />
         <Dibujo e={ESCENAS.alta} id="b" rgb={rgb} encendida={encendida} destello={destello} clave={clave} m={m} className="sm:hidden" />
         {areaTirador(ESCENAS.ancha, "hidden sm:block")}
