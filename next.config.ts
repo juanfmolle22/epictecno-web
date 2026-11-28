@@ -46,6 +46,10 @@ const nextConfig: NextConfig = {
       { source: "/proyectos", destination: "/portfolio", permanent: false },
       { source: "/quienes-somos", destination: "/nosotros", permanent: true },
       { source: "/portafolio", destination: "/portfolio", permanent: true },
+      // Páginas del WordPress anterior
+      { source: "/tarjeta-de-presentacion", destination: "/contacto", permanent: false },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/page-sitemap.xml", destination: "/sitemap.xml", permanent: true },
     ];
   },
 };
