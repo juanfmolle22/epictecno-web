@@ -47,3 +47,10 @@ model Mensaje {
   leido     Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+
+/// Ajustes internos (por ejemplo, si la importación inicial ya se hizo).
+model Ajuste {
+  clave     String   @id
+  valor     String
+  updatedAt DateTime @updatedAt
+}

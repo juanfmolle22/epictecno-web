@@ -48,12 +48,45 @@ try {
       : null;
   };
 
-  // 1. Alta inicial: solo si la tabla está vacía, para no resucitar
-  //    proyectos que se hayan borrado desde el panel.
-  if ((await prisma.proyecto.count()) === 0) {
-    for (const p of iniciales) {
-      await prisma.proyecto.create({
-        data: {
+  // 0. Proyectos que ya existían antes del rediseño: sin dirección legible
+  //    (la migración les puso el id) ni resumen. Se completan una vez.
+  const slugDe = (t) =>
+    t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+  const antiguos = await prisma.proyecto.findMany({
+    where: { OR: [{ resumen: "" }] },
+    select: { id: true, slug: true, titulo: true, descripcion: true, resumen: true },
+  });
+  for (const p of antiguos) {
+    const datos = {};
+    if (p.slug === p.id) {
+      let candidato = slugDe(p.titulo) || p.id;
+      if (await prisma.proyecto.findUnique({ where: { slug: candidato } })) {
+        candidato = `${candidato}-${p.id.slice(-5)}`;
+      }
+      datos.slug = candidato;
+    }
+    if (!p.resumen) {
+      const texto = p.descripcion.replace(/\s+/g, " ").trim();
+      datos.resumen = texto.length > 160 ? `${texto.slice(0, 157).trimEnd()}...` : texto;
+    }
+    if (Object.keys(datos).length) await prisma.proyecto.update({ where: { id: p.id }, data: datos });
+  }
+  if (antiguos.length) console.log(`[preparar-bd] ${antiguos.length} proyectos anteriores completados.`);
+
+  // 1. Importación del portafolio: una sola vez. Añade los que falten aunque
+  //    ya hubiera proyectos, y deja una marca para no resucitar nunca los que
+  //    se borren después desde el panel.
+  const MARCA = "importacion-portafolio-v1";
+  if (!(await prisma.ajuste.findUnique({ where: { clave: MARCA } }))) {
+    const existentes = new Set(
+      (await prisma.proyecto.findMany({ select: { slug: true } })).map((p) => p.slug),
+    );
+    const nuevos = iniciales.filter((p) => !existentes.has(p.slug));
+    const desplazamiento = existentes.size; // los nuevos van después de los que ya había
+    if (nuevos.length) {
+      await prisma.proyecto.createMany({
+        data: nuevos.map((p) => ({
           slug: p.slug,
           titulo: p.titulo,
           categoria: p.categoria,
@@ -63,13 +96,15 @@ try {
           tecnologias: p.tecnologias,
           destacado: p.destacado,
           publicado: p.publicado,
-          orden: p.orden,
+          orden: p.orden + desplazamiento,
           imagenUrl: rutaLocal(p.slug, "portada"),
           imagenCompletaUrl: rutaLocal(p.slug, "completa"),
-        },
+        })),
+        skipDuplicates: true,
       });
     }
-    console.log(`[preparar-bd] ${iniciales.length} proyectos importados.`);
+    await prisma.ajuste.create({ data: { clave: MARCA, valor: new Date().toISOString() } });
+    console.log(`[preparar-bd] Portafolio importado: ${nuevos.length} proyectos nuevos (${existentes.size} ya existían).`);
   }
 
   // 2. Completa las imágenes de los proyectos importados que aún no tengan.
