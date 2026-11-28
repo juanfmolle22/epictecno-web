@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CarruselProyectos } from "@/components/CarruselProyectos";
@@ -32,17 +30,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Sube public/epictecno-equipo.webp y el hero mostrará la foto. */
-const FOTO_EQUIPO = "epictecno-equipo.webp";
-
 export default async function Home() {
   const proyectos = await getProyectos();
   const conImagen = proyectos.filter((p) => p.imagenUrl);
   const marcados = conImagen.filter((p) => p.destacado);
   const carrusel = [...marcados, ...conImagen.filter((p) => !p.destacado)].slice(0, 9);
-  const foto = existsSync(path.join(process.cwd(), "public", FOTO_EQUIPO))
-    ? `/${FOTO_EQUIPO}`
-    : null;
 
   return (
     <>
@@ -87,7 +79,7 @@ export default async function Home() {
         }}
       />
 
-      <HeroInicio proyectos={carrusel.slice(0, 3)} total={proyectos.length} foto={foto} />
+      <HeroInicio total={proyectos.length} />
 
       <section aria-labelledby="titulo-cifras" className="contenedor relative z-10 -mt-10 md:-mt-14">
         <h2 id="titulo-cifras" className="sr-only">Epictecno en cifras</h2>
