@@ -7,144 +7,228 @@ import {
   useMotionValue,
   useReducedMotion,
   useTransform,
+  type MotionValue,
   type TargetAndTransition,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { SERVICIOS, wa } from "@/content/site";
+import { SERVICIOS, wa, type TipoId } from "@/content/site";
 
-type Modo = "apagada" | "calida" | "azul";
-
-const LUZ: Record<Exclude<Modo, "apagada">, string> = {
-  calida: "255,207,122",
-  azul: "157,176,255",
-};
-const SIGUIENTE: Record<Modo, Modo> = { apagada: "calida", calida: "azul", azul: "apagada" };
-const NOMBRE: Record<Modo, string> = {
-  apagada: "apagada",
-  calida: "encendida con luz cálida",
-  azul: "encendida con luz azul",
+/** Color de la luz según lo que el visitante dice que necesita. */
+const LUZ: Record<TipoId | "", string> = {
+  "": "255,207,122", // cálida
+  tienda: "255,196,92", // ámbar
+  web: "140,165,255", // azul Epictecno
+  sistema: "110,231,183", // menta
+  integracion: "196,160,255", // violeta
+  mejora: "255,146,112", // coral
 };
 
-/**
- * Dos encuadres de la misma escena. Coordenadas en unidades del viewBox.
- * cabeza: articulación de la pantalla; giro: hacia dónde apunta la boca.
- * cono: polígono de luz; cordon: de dónde cuelga y hasta dónde llega.
- */
-const ESCENAS = {
+type Punto = readonly [number, number];
+type Escena = {
+  vb: Punto;
+  /** Escala de la lámpara alrededor de la base */
+  k: number;
+  base: Punto;
+  codo: Punto;
+  cabeza: Punto;
+  giro: number;
+  /** Polígono de luz, en coordenadas sin escalar */
+  cono: string;
+  /** Punto de la pantalla del que cuelga el cordón (local a la pantalla) y su largo */
+  cordon: { anclaje: Punto; largo: number };
+};
+
+const ANCLAJE: Punto = [30, 25];
+
+const ESCENAS: Record<"ancha" | "alta", Escena> = {
   ancha: {
     vb: [600, 500],
-    base: [110, 470],
-    codo: [80, 320],
-    cabeza: [190, 160],
-    giro: 27,
-    cono: "273,152 640,40 640,520 470,520 232,232",
-    cordon: [205, 196, 290],
-    clase: "hidden sm:block",
+    k: 1.18,
+    base: [95, 480],
+    codo: [60, 320],
+    cabeza: [165, 150],
+    giro: 30,
+    cono: "248,146 660,10 660,520 470,520 203,224",
+    cordon: { anclaje: ANCLAJE, largo: 100 },
   },
   alta: {
     vb: [600, 900],
-    base: [110, 270],
-    codo: [80, 170],
-    cabeza: [240, 110],
+    k: 1.18,
+    base: [100, 290],
+    codo: [70, 190],
+    cabeza: [220, 120],
     giro: 62,
-    cono: "312,151 660,620 660,940 -60,940 -60,820 233,193",
-    cordon: [232, 148, 240],
-    clase: "sm:hidden",
+    cono: "292,161 660,640 660,960 -60,960 -60,840 213,203",
+    cordon: { anclaje: ANCLAJE, largo: 92 },
   },
-} as const;
+};
 
-type Escena = (typeof ESCENAS)[keyof typeof ESCENAS];
+/**
+ * Grupo SVG cuya transformación sigue a un MotionValue de texto. Se escribe en
+ * el atributo `transform`, que es lo que entiende SVG (no la propiedad CSS).
+ */
+function GAnim({ t, children }: { t: MotionValue<string>; children: React.ReactNode }) {
+  const ref = useRef<SVGGElement>(null);
+  useEffect(() => {
+    const poner = (v: string) => ref.current?.setAttribute("transform", v);
+    poner(t.get());
+    return t.on("change", poner);
+  }, [t]);
+  return (
+    <g ref={ref} transform={t.get()}>
+      {children}
+    </g>
+  );
+}
+
+const rad = (g: number) => (g * Math.PI) / 180;
+
+/** Punto local de la pantalla → coordenadas de la escena, sin escalar. */
+function enEscena(e: Escena, local: Punto, giroExtra = 0): Punto {
+  const a = rad(e.giro + giroExtra);
+  return [
+    e.cabeza[0] + local[0] * Math.cos(a) - local[1] * Math.sin(a),
+    e.cabeza[1] + local[0] * Math.sin(a) + local[1] * Math.cos(a),
+  ];
+}
+
+/** Aplica la escala de la lámpara alrededor de su base. */
+const escalar = (e: Escena, p: Punto): Punto => [
+  e.base[0] + e.k * (p[0] - e.base[0]),
+  e.base[1] + e.k * (p[1] - e.base[1]),
+];
+
+type Animables = {
+  salto: MotionValue<number>;
+  aplaste: MotionValue<number>;
+  cabeceo: MotionValue<number>;
+  tiron: MotionValue<number>;
+};
+
+function useTransformaciones(e: Escena, m: Animables) {
+  const grupo = useTransform(
+    [m.salto, m.aplaste],
+    ([s, a]: number[]) =>
+      `translate(0 ${s}) translate(${e.base[0]} ${e.base[1]}) scale(${e.k * (2 - a)} ${e.k * a}) translate(${-e.base[0]} ${-e.base[1]})`,
+  );
+  const pantalla = useTransform(
+    m.cabeceo,
+    (c) => `translate(${e.cabeza[0]} ${e.cabeza[1]}) rotate(${e.giro + c})`,
+  );
+  const cono = useTransform(m.cabeceo, (c) => `rotate(${c} ${e.cabeza[0]} ${e.cabeza[1]})`);
+  const cx = useTransform(m.cabeceo, (c) => enEscena(e, e.cordon.anclaje, c)[0]);
+  const cy = useTransform(m.cabeceo, (c) => enEscena(e, e.cordon.anclaje, c)[1]);
+  // El tirón se mide en píxeles de pantalla; se pasa a unidades del dibujo de forma aproximada.
+  const fin = useTransform([cy, m.tiron], ([y, t]: number[]) => y + e.cordon.largo + t / e.k);
+  return { grupo, pantalla, cono, cx, cy, fin };
+}
 
 function Dibujo({
   e,
+  id,
   rgb,
   encendida,
   destello,
   clave,
-  largoCordon,
+  m,
+  className,
 }: {
   e: Escena;
+  id: string;
   rgb: string;
   encendida: boolean;
   destello: TargetAndTransition;
   clave: string;
-  largoCordon: ReturnType<typeof useTransform<number, number>>;
+  m: Animables;
+  className: string;
 }) {
+  const t = useTransformaciones(e, m);
   const [w, h] = e.vb;
-  const id = e.clase.includes("hidden sm") ? "a" : "b";
+
   return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      aria-hidden
-      className={`absolute inset-0 size-full overflow-visible ${e.clase}`}
-    >
-      <defs>
-        <linearGradient id={`metal-${id}`} x1="0" x2="1">
-          <stop offset="0" stopColor="#2a3150" />
-          <stop offset="0.5" stopColor="#56608a" />
-          <stop offset="1" stopColor="#1b2140" />
-        </linearGradient>
-        <radialGradient id={`bombilla-${id}`}>
-          <stop offset="0" stopColor="#fff" />
-          <stop offset="0.45" stopColor={`rgb(${rgb})`} />
-          <stop offset="1" stopColor={`rgb(${rgb})`} stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {/* base y brazos */}
-      <ellipse cx={e.base[0]} cy={e.base[1] + 8} rx="70" ry="10" fill="#070a1c" />
-      <path
-        d={`M${e.base[0] - 56} ${e.base[1] + 6} Q${e.base[0]} ${e.base[1] - 22} ${e.base[0] + 56} ${e.base[1] + 6} Z`}
-        fill={`url(#metal-${id})`}
-      />
-      <line x1={e.base[0]} y1={e.base[1] - 8} x2={e.codo[0]} y2={e.codo[1]} stroke={`url(#metal-${id})`} strokeWidth="10" strokeLinecap="round" />
-      <circle cx={e.codo[0]} cy={e.codo[1]} r="10" fill="#56608a" />
-      <line x1={e.codo[0]} y1={e.codo[1]} x2={e.cabeza[0]} y2={e.cabeza[1]} stroke={`url(#metal-${id})`} strokeWidth="9" strokeLinecap="round" />
-      <circle cx={e.cabeza[0]} cy={e.cabeza[1]} r="9" fill="#56608a" />
-      {/* pantalla, con la boca hacia la tarjeta */}
-      <g transform={`translate(${e.cabeza[0]} ${e.cabeza[1]}) rotate(${e.giro})`}>
-        <path d="M0 -12 L0 12 L70 45 L70 -45 Z" fill={`url(#metal-${id})`} />
-        <path d="M70 -45 L70 45" stroke="#6a75a3" strokeWidth="3" />
-        <motion.circle
-          key={clave}
-          cx="64"
-          cy="0"
-          r="34"
-          fill={`url(#bombilla-${id})`}
-          initial={{ opacity: 0 }}
-          animate={destello}
+    <>
+      <svg viewBox={`0 0 ${w} ${h}`} aria-hidden className={`absolute inset-0 size-full overflow-visible ${className}`}>
+        <defs>
+          <linearGradient id={`metal-${id}`} x1="0" x2="1">
+            <stop offset="0" stopColor="#2a3150" />
+            <stop offset="0.5" stopColor="#5a648f" />
+            <stop offset="1" stopColor="#1b2140" />
+          </linearGradient>
+          <radialGradient id={`bombilla-${id}`}>
+            <stop offset="0" stopColor="#fff" />
+            <stop offset="0.45" stopColor={`rgb(${rgb})`} />
+            <stop offset="1" stopColor={`rgb(${rgb})`} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* sombra en la mesa: se encoge cuando la lámpara salta */}
+        <motion.ellipse
+          cx={e.base[0]}
+          cy={e.base[1] + 9}
+          rx={useTransform(m.salto, (s) => 78 * e.k * (1 + s / 120))}
+          ry="11"
+          fill="#060918"
         />
-        <circle cx="62" cy="0" r="9" fill={encendida ? "#fffaf0" : "#3a4266"} />
-      </g>
-      {/* cordón */}
-      <motion.line
-        x1={e.cordon[0]}
-        y1={e.cordon[1]}
-        x2={e.cordon[0]}
-        y2={largoCordon}
-        stroke="#c9cfe6"
-        strokeWidth="1.8"
-      />
-    </svg>
+        <GAnim t={t.grupo}>
+          <path
+            d={`M${e.base[0] - 56} ${e.base[1] + 6} Q${e.base[0]} ${e.base[1] - 22} ${e.base[0] + 56} ${e.base[1] + 6} Z`}
+            fill={`url(#metal-${id})`}
+          />
+          <line x1={e.base[0]} y1={e.base[1] - 8} x2={e.codo[0]} y2={e.codo[1]} stroke={`url(#metal-${id})`} strokeWidth="10" strokeLinecap="round" />
+          <circle cx={e.codo[0]} cy={e.codo[1]} r="10" fill="#5a648f" />
+          <line x1={e.codo[0]} y1={e.codo[1]} x2={e.cabeza[0]} y2={e.cabeza[1]} stroke={`url(#metal-${id})`} strokeWidth="9" strokeLinecap="round" />
+          <circle cx={e.cabeza[0]} cy={e.cabeza[1]} r="9" fill="#5a648f" />
+          <GAnim t={t.pantalla}>
+            <path d="M0 -12 L0 12 L70 45 L70 -45 Z" fill={`url(#metal-${id})`} />
+            <path d="M70 -45 L70 45" stroke="#6e79a8" strokeWidth="3" />
+            <motion.circle key={clave} cx="64" cy="0" r="34" fill={`url(#bombilla-${id})`} initial={{ opacity: 0 }} animate={destello} />
+            <circle cx="62" cy="0" r="9" fill={encendida ? "#fffaf0" : "#3a4266"} />
+          </GAnim>
+          {/* cordón con su tirador */}
+          <motion.line x1={t.cx} y1={t.cy} x2={t.cx} y2={t.fin} stroke="#c9cfe6" strokeWidth="1.8" />
+          <motion.circle
+            cx={t.cx}
+            cy={t.fin}
+            r="7"
+            fill="#10162f"
+            stroke="#c9cfe6"
+            strokeWidth="2.5"
+            style={{ filter: encendida ? `drop-shadow(0 0 6px rgba(${rgb},0.9))` : "none" }}
+          />
+        </GAnim>
+      </svg>
+      <ConoLuz e={e} id={id} rgb={rgb} destello={destello} clave={clave} grupo={t.grupo} cono={t.cono} className={className} />
+    </>
   );
 }
 
-function Cono({ e, rgb, destello, clave }: { e: Escena; rgb: string; destello: TargetAndTransition; clave: string }) {
+function ConoLuz({
+  e,
+  id,
+  rgb,
+  destello,
+  clave,
+  grupo,
+  cono,
+  className,
+}: {
+  e: Escena;
+  id: string;
+  rgb: string;
+  destello: TargetAndTransition;
+  clave: string;
+  grupo: MotionValue<string>;
+  cono: MotionValue<string>;
+  className: string;
+}) {
   const [w, h] = e.vb;
-  const id = e.clase.includes("hidden sm") ? "a" : "b";
   return (
     <svg
       viewBox={`0 0 ${w} ${h}`}
       aria-hidden
-      className={`pointer-events-none absolute inset-0 z-20 size-full overflow-visible mix-blend-screen ${e.clase}`}
+      className={`pointer-events-none absolute inset-0 z-20 size-full overflow-visible mix-blend-screen ${className}`}
     >
       <defs>
-        <radialGradient
-          id={`haz-${id}`}
-          gradientUnits="userSpaceOnUse"
-          cx={e.cabeza[0]}
-          cy={e.cabeza[1]}
-          r={Math.max(w, h) * 0.85}
-        >
+        <radialGradient id={`haz-${id}`} gradientUnits="userSpaceOnUse" cx={e.cabeza[0]} cy={e.cabeza[1]} r={Math.max(w, h) * 0.8}>
           <stop offset="0" stopColor={`rgb(${rgb})`} stopOpacity="0.55" />
           <stop offset="0.45" stopColor={`rgb(${rgb})`} stopOpacity="0.2" />
           <stop offset="1" stopColor={`rgb(${rgb})`} stopOpacity="0" />
@@ -153,52 +237,103 @@ function Cono({ e, rgb, destello, clave }: { e: Escena; rgb: string; destello: T
           <feGaussianBlur stdDeviation="6" />
         </filter>
       </defs>
-      <motion.polygon
-        key={clave}
-        points={e.cono}
-        fill={`url(#haz-${id})`}
-        filter={`url(#suave-${id})`}
-        initial={{ opacity: 0 }}
-        animate={destello}
-      />
+      <GAnim t={grupo}>
+        <GAnim t={cono}>
+          <motion.polygon
+            key={clave}
+            points={e.cono}
+            fill={`url(#haz-${id})`}
+            filter={`url(#suave-${id})`}
+            initial={{ opacity: 0 }}
+            animate={destello}
+          />
+        </GAnim>
+      </GAnim>
     </svg>
   );
 }
 
+/** Posición del tirador en porcentajes del contenedor, para el área táctil. */
+function posTirador(e: Escena) {
+  const [x, y] = enEscena(e, e.cordon.anclaje);
+  const [px, py] = escalar(e, [x, y + e.cordon.largo]);
+  return { left: `${(px / e.vb[0]) * 100}%`, top: `${(py / e.vb[1]) * 100}%` };
+}
+
 /**
- * Lámpara de escritorio con cordón: al tirar se enciende con un parpadeo y su
- * luz descubre la tarjeta de presupuesto. Cada tirón cambia el tono.
+ * Lámpara de escritorio con cordón. Se enciende con un parpadeo, ilumina la
+ * tarjeta de presupuesto y su luz cambia de color con lo que el visitante
+ * elige. De vez en cuando salta, asiente o parpadea.
  */
 export function Lampara() {
   const reducido = useReducedMotion();
-  const [modo, setModo] = useState<Modo>("apagada");
+  const [encendida, setEncendida] = useState(false);
   const [vez, setVez] = useState(0);
-  const [tipo, setTipo] = useState("");
+  const [tipo, setTipo] = useState<TipoId | "">("");
   const [idea, setIdea] = useState("");
   const arrastrado = useRef(false);
 
+  const m: Animables = {
+    salto: useMotionValue(0),
+    aplaste: useMotionValue(1),
+    cabeceo: useMotionValue(0),
+    tiron: useMotionValue(0),
+  };
+  const { salto, aplaste, cabeceo, tiron } = m;
+
+  // Se enciende sola al cargar.
   useEffect(() => {
-    const t = setTimeout(() => setModo("calida"), reducido ? 0 : 700);
+    const t = setTimeout(() => setEncendida(true), reducido ? 0 : 700);
     return () => clearTimeout(t);
   }, [reducido]);
 
-  const tirar = () => {
-    setModo((m) => SIGUIENTE[m]);
-    setVez((n) => n + 1);
-  };
+  // Vida propia: cada pocos segundos hace algo.
+  useEffect(() => {
+    if (reducido || !encendida) return;
+    let temporizador: ReturnType<typeof setTimeout>;
+    let ultimo = -1;
+    const actuar = () => {
+      if (document.visibilityState === "visible") {
+        let gesto = Math.floor(Math.random() * 3);
+        if (gesto === ultimo) gesto = (gesto + 1) % 3;
+        ultimo = gesto;
+        if (gesto === 0) {
+          // Salto: se agacha, sale despedida y aterriza aplastándose.
+          animate(aplaste, [1, 0.82, 1.08, 0.9, 1], { duration: 0.9, times: [0, 0.18, 0.45, 0.75, 1] });
+          animate(salto, [0, 0, -38, 0, 0], { duration: 0.9, times: [0, 0.18, 0.45, 0.72, 1], ease: "easeInOut" });
+        } else if (gesto === 1) {
+          // Asiente mirando a la tarjeta.
+          animate(cabeceo, [0, -10, 6, -3, 0], { duration: 1.4, ease: "easeInOut" });
+        } else {
+          // Parpadeo de bombilla.
+          setVez((n) => n + 1);
+        }
+      }
+      temporizador = setTimeout(actuar, 5500 + Math.random() * 4000);
+    };
+    temporizador = setTimeout(actuar, 3500);
+    return () => clearTimeout(temporizador);
+  }, [reducido, encendida, aplaste, salto, cabeceo]);
 
-  const y = useMotionValue(0);
-  const cordonAncha = useTransform(y, (v) => ESCENAS.ancha.cordon[2] + v * 1.1);
-  const cordonAlta = useTransform(y, (v) => ESCENAS.alta.cordon[2] + v * 1.6);
+  const tirar = () => {
+    setEncendida((v) => !v);
+    setVez((n) => n + 1);
+    if (!reducido) animate(cabeceo, [0, 4, -2, 0], { duration: 0.5 });
+  };
 
   const soltar = () => {
-    if (y.get() > 20) tirar();
-    animate(y, 0, { type: "spring", stiffness: 520, damping: 13 });
+    if (tiron.get() > 18) tirar();
+    animate(tiron, 0, { type: "spring", stiffness: 520, damping: 12 });
   };
 
-  const encendida = modo !== "apagada";
-  const rgb = encendida ? LUZ[modo] : LUZ.calida;
-  const clave = `${vez}-${modo}`;
+  const elegir = (valor: TipoId | "") => {
+    setTipo(valor);
+    // Al cambiar de color la luz da un pequeño destello.
+    if (encendida) setVez((n) => n + 1);
+  };
+
+  const rgb = LUZ[tipo];
+  const clave = `${vez}-${encendida}`;
   const destello: TargetAndTransition =
     encendida && !reducido
       ? { opacity: [0, 0.9, 0.1, 1, 0.45, 1], transition: { duration: 0.9, times: [0, 0.1, 0.2, 0.4, 0.55, 1] } }
@@ -209,15 +344,13 @@ export function Lampara() {
     servicio ? `necesito ${servicio.necesito}` : "quiero contaros un proyecto"
   }.${idea.trim() ? ` ${idea.trim()}` : ""}`;
 
-  const tirador =
-    "absolute z-30 -ml-[22px] -mt-[22px] grid size-11 cursor-grab touch-none place-items-center active:cursor-grabbing";
-
-  const botonTirador = (posicion: string) => (
+  const areaTirador = (e: Escena, visible: string) => (
     <motion.button
       type="button"
       drag="y"
       dragConstraints={{ top: 0, bottom: 56 }}
       dragElastic={0.12}
+      dragMomentum={false}
       onDragStart={() => (arrastrado.current = true)}
       onDragEnd={soltar}
       onClick={() => {
@@ -228,27 +361,20 @@ export function Lampara() {
         }
         tirar();
       }}
-      style={{ y }}
+      style={{ ...posTirador(e), y: tiron }}
       aria-pressed={encendida}
-      aria-label={`Tirar del cordón de la lámpara. Ahora está ${NOMBRE[modo]}.`}
-      className={`${tirador} ${posicion}`}
-    >
-      <span
-        className="block size-4 rounded-full border-2 border-[#c9cfe6] bg-tinta"
-        style={{ boxShadow: encendida ? `0 0 16px 3px rgba(${rgb},0.85)` : "none" }}
-      />
-    </motion.button>
+      aria-label={encendida ? "Apagar la lámpara tirando del cordón" : "Encender la lámpara tirando del cordón"}
+      className={`absolute z-30 -ml-6 -mt-6 size-12 cursor-grab touch-none rounded-full active:cursor-grabbing ${visible}`}
+    />
   );
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative mx-auto aspect-[2/3] w-full max-w-[36rem] sm:aspect-[6/5]">
-        <Dibujo e={ESCENAS.ancha} rgb={rgb} encendida={encendida} destello={destello} clave={clave} largoCordon={cordonAncha} />
-        <Dibujo e={ESCENAS.alta} rgb={rgb} encendida={encendida} destello={destello} clave={clave} largoCordon={cordonAlta} />
-
-        {/* El tirador cuelga del extremo del cordón de cada encuadre */}
-        <div className="hidden sm:contents">{botonTirador("left-[34.2%] top-[58%]")}</div>
-        <div className="contents sm:hidden">{botonTirador("left-[38.7%] top-[26.7%]")}</div>
+      <div className="relative mx-auto aspect-[2/3] w-full max-w-[38rem] sm:aspect-[6/5]">
+        <Dibujo e={ESCENAS.ancha} id="a" rgb={rgb} encendida={encendida} destello={destello} clave={clave} m={m} className="hidden sm:block" />
+        <Dibujo e={ESCENAS.alta} id="b" rgb={rgb} encendida={encendida} destello={destello} clave={clave} m={m} className="sm:hidden" />
+        {areaTirador(ESCENAS.ancha, "hidden sm:block")}
+        {areaTirador(ESCENAS.alta, "sm:hidden")}
 
         <motion.form
           onSubmit={(ev) => {
@@ -260,10 +386,10 @@ export function Lampara() {
             filter: encendida ? "brightness(1)" : "brightness(0.4)",
           }}
           transition={{ duration: encendida && !reducido ? 0.9 : 0.3 }}
-          className="absolute left-[4%] top-[34%] z-10 w-[92%] rounded-2xl bg-[#141a38] p-5 sm:left-auto sm:right-0 sm:top-[22%] sm:w-[54%] sm:p-6"
+          className="absolute left-[4%] top-[40%] z-10 w-[92%] rounded-2xl bg-[#141a38] p-5 transition-shadow duration-700 sm:left-auto sm:right-0 sm:top-[26%] sm:w-[50%] sm:p-6"
           style={{
             boxShadow: encendida
-              ? `0 0 0 1px rgba(${rgb},0.45), 0 0 80px -12px rgba(${rgb},0.6)`
+              ? `0 0 0 1px rgba(${rgb},0.5), 0 0 90px -12px rgba(${rgb},0.65)`
               : "0 0 0 1px rgba(255,255,255,0.08)",
           }}
         >
@@ -278,7 +404,7 @@ export function Lampara() {
           <select
             id="lampara-tipo"
             value={tipo}
-            onChange={(ev) => setTipo(ev.target.value)}
+            onChange={(ev) => elegir(ev.target.value as TipoId | "")}
             className="mt-1.5 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white [&>option]:text-tinta"
           >
             <option value="">Elige una opción</option>
@@ -310,10 +436,7 @@ export function Lampara() {
           </button>
         </motion.form>
 
-        <Cono e={ESCENAS.ancha} rgb={rgb} destello={destello} clave={clave} />
-        <Cono e={ESCENAS.alta} rgb={rgb} destello={destello} clave={clave} />
-
-        <p className="absolute left-[46%] top-[22%] text-xs text-white/50 sm:left-[28%] sm:top-[70%]" aria-hidden>
+        <p aria-hidden className="absolute left-[50%] top-[33%] text-xs text-white/50 sm:left-[24%] sm:top-[74%]">
           Tira del cordón
         </p>
       </div>
