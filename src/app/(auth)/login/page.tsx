@@ -1,0 +1,92 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
+
+const campo =
+  "mt-2 w-full rounded-xl border border-input bg-white px-4 py-3 text-tinta focus:border-cobalto";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    const result = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
+
+    setLoading(false);
+
+    if (result?.error) {
+      setError(
+        "Email o contraseña incorrectos. Tras 5 intentos fallidos la cuenta se bloquea 15 minutos.",
+      );
+      return;
+    }
+
+    router.push("/admin");
+    router.refresh();
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h1 className="text-3xl font-semibold">Acceso al panel</h1>
+
+      <label htmlFor="email" className="mt-7 block font-semibold">
+        Email
+      </label>
+      <input
+        id="email"
+        type="email"
+        autoComplete="username"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        className={campo}
+        required
+      />
+
+      <label htmlFor="password" className="mt-5 block font-semibold">
+        Contraseña
+      </label>
+      <input
+        id="password"
+        type="password"
+        autoComplete="current-password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        className={campo}
+        required
+      />
+
+      {error && (
+        <p role="alert" className="mt-5 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          {error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="boton mt-7 w-full bg-cobalto text-white hover:bg-cobalto-oscuro disabled:opacity-60"
+      >
+        {loading ? "Entrando" : "Entrar"}
+      </button>
+      <p className="mt-5 text-center">
+        <Link href="/forgot-password" className="font-medium text-cobalto hover:underline">
+          He olvidado mi contraseña
+        </Link>
+      </p>
+    </form>
+  );
+}

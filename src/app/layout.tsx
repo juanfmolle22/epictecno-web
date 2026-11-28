@@ -1,43 +1,31 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { URL_SITIO } from "@/content/site";
+import { getAjustes } from "@/lib/ajustes";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700"],
-    display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-    display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
-    display: "swap",
-});
-
-export const metadata: Metadata = {
-  title: "EpicTecno — Desarrollo Web y APIs",
-  description:
-    "Desarrollo web moderno, integración de APIs y tiendas virtuales para tu negocio.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const a = await getAjustes();
+  const nombre = a["negocio.nombre"];
+  return {
+    metadataBase: new URL(URL_SITIO),
+    title: { default: a["seo.titulo"], template: `%s | ${nombre}` },
+    description: a["seo.descripcion"],
+    applicationName: nombre,
+    openGraph: { siteName: nombre, locale: "es_ES", type: "website" },
+    twitter: { card: "summary_large_image" },
+    verification: {
+      ...(a["seo.google"] ? { google: a["seo.google"] } : {}),
+      ...(a["seo.bing"] ? { other: { "msvalidate.01": a["seo.bing"] } } : {}),
+    },
+  };
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className="dark">
-      <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} bg-[#0B0E14] text-[#E4E7EC] font-body antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="es">
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
