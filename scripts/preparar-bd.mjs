@@ -11,8 +11,41 @@ if (!process.env.DATABASE_URL) {
   process.exit(0);
 }
 
+/**
+ * Las migraciones necesitan una conexión directa: a través del pooler de Neon
+ * (host con "-pooler") Prisma no consigue el bloqueo y falla con P1002.
+ * Se usa la URL directa que crea la integración de Neon o, si no está, se
+ * deduce quitando "-pooler" del host.
+ */
+function urlDirecta() {
+  const explicita =
+    process.env.DATABASE_URL_UNPOOLED ||
+    process.env.POSTGRES_URL_NON_POOLING ||
+    process.env.DIRECT_URL;
+  if (explicita) return explicita;
+  return process.env.DATABASE_URL.replace(/-pooler(\.[^/@]*neon\.tech)/, "$1");
+}
+
+function cli(comando) {
+  return execSync(`npx prisma ${comando}`, {
+    stdio: "pipe",
+    cwd: raiz,
+    encoding: "utf8",
+    env: { ...process.env, DATABASE_URL: urlDirecta() },
+  });
+}
+
 function migrar() {
-  execSync("npx prisma migrate deploy", { stdio: "pipe", cwd: raiz, encoding: "utf8" });
+  try {
+    return cli("migrate deploy");
+  } catch (e) {
+    const salida = `${e.stdout ?? ""}${e.stderr ?? ""}`;
+    // P1002: tiempo agotado esperando el bloqueo (p. ej. otro despliegue migrando a la vez).
+    if (!salida.includes("P1002")) throw e;
+    console.warn("[preparar-bd] Bloqueo ocupado, se reintenta en 15 s.");
+    execSync("sleep 15");
+    return cli("migrate deploy");
+  }
 }
 
 try {
@@ -28,7 +61,7 @@ try {
   }
   console.warn("[preparar-bd] Base de datos sin historial de migraciones: se registra la línea base.");
   for (const m of ["20260728123317_init", "20260729142102_add_reset_password"]) {
-    execSync(`npx prisma migrate resolve --applied ${m}`, { stdio: "inherit", cwd: raiz });
+    cli(`migrate resolve --applied ${m}`);
   }
   migrar();
 }
