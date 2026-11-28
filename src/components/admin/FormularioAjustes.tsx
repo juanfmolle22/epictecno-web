@@ -23,6 +23,21 @@ const GRUPOS: {
         etiqueta: "Verificación de Google Search Console",
         ayuda: "En Search Console elige el método «Etiqueta HTML» y pega aquí la etiqueta o solo el código.",
       },
+      {
+        clave: "seo.bing",
+        etiqueta: "Verificación de Bing Webmaster Tools",
+        ayuda: "Pega la etiqueta meta msvalidate.01 o solo el código.",
+      },
+    ],
+  },
+  {
+    titulo: "Medición y publicidad",
+    texto:
+      "Solo se cargan cuando el visitante acepta las cookies. Si usas Tag Manager, configura Analytics dentro de él y deja vacío el campo de Analytics para no medir dos veces.",
+    campos: [
+      { clave: "analitica.gtm", etiqueta: "Google Tag Manager", ayuda: "Formato GTM-XXXXXXX." },
+      { clave: "analitica.ga", etiqueta: "Google Analytics 4", ayuda: "ID de medición, formato G-XXXXXXXXXX." },
+      { clave: "analitica.pixel", etiqueta: "Píxel de Meta (Facebook e Instagram)", ayuda: "Solo números." },
     ],
   },
   {
@@ -62,7 +77,7 @@ export function FormularioAjustes({ valores }: { valores: Ajustes }) {
           <p className="mt-1 text-sm text-tinta-suave">{g.texto}</p>
           <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
             {g.campos.map((c) => (
-              <div key={c.clave} className={`mt-4 ${c.largo || c.clave === "seo.titulo" || c.clave === "seo.google" ? "sm:col-span-2" : ""}`}>
+              <div key={c.clave} className={`mt-4 ${c.largo || c.clave === "seo.titulo" || c.clave === "seo.google" || c.clave === "seo.bing" ? "sm:col-span-2" : ""}`}>
                 <label htmlFor={c.clave} className="font-semibold">
                   {c.etiqueta}
                 </label>

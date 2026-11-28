@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { ruta: "/portfolio", prioridad: 0.9 },
     { ruta: "/nosotros", prioridad: 0.6 },
     { ruta: "/contacto", prioridad: 0.7 },
+    { ruta: "/politica-de-cookies", prioridad: 0.2 },
   ];
   const proyectos = await getProyectos();
   return [

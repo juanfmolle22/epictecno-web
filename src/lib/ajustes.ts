@@ -9,6 +9,10 @@ export const CAMPOS_AJUSTES = {
   "seo.descripcion":
     "Desarrollo web a medida: tiendas online, webs corporativas, sistemas e integraciones. Un equipo de programadores con soporte directo en América y Europa.",
   "seo.google": "",
+  "seo.bing": "",
+  "analitica.ga": "",
+  "analitica.gtm": "",
+  "analitica.pixel": "",
   "negocio.nombre": "Epictecno",
   "negocio.email": "",
   "negocio.telefono": WHATSAPP_VISIBLE,
@@ -48,3 +52,13 @@ export function redes(a: Ajustes) {
     ] as const
   ).filter(([, url]) => url);
 }
+
+/** Identificadores de medición que se cargan solo con consentimiento. */
+export function seguimiento(a: Ajustes) {
+  return {
+    ga: a["analitica.ga"],
+    gtm: a["analitica.gtm"],
+    pixel: a["analitica.pixel"],
+  };
+}
+export type Seguimiento = ReturnType<typeof seguimiento>;

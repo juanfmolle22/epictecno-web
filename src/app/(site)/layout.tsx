@@ -2,7 +2,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFlotante } from "@/components/WhatsAppFlotante";
-import { getAjustes } from "@/lib/ajustes";
+import { Consentimiento } from "@/components/Consentimiento";
+import { getAjustes, seguimiento } from "@/lib/ajustes";
 import { schemaOrganizacion } from "@/lib/schema";
 
 export default async function SiteLayout({
@@ -22,6 +23,7 @@ export default async function SiteLayout({
       <main id="contenido">{children}</main>
       <Footer ajustes={ajustes} />
       <WhatsAppFlotante />
+      <Consentimiento ids={seguimiento(ajustes)} />
     </>
   );
 }

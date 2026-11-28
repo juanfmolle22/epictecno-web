@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NAV, SERVICIOS, wa } from "@/content/site";
+import { CambiarCookies } from "@/components/Consentimiento";
 import { redes, type Ajustes } from "@/lib/ajustes";
 
 export function Footer({ ajustes }: { ajustes: Ajustes }) {
@@ -83,9 +84,13 @@ export function Footer({ ajustes }: { ajustes: Ajustes }) {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <p className="contenedor py-6 pb-24 text-sm text-white/60 md:pb-6">
-          © {new Date().getFullYear()} {ajustes["negocio.nombre"]}. Todos los derechos reservados.
-        </p>
+        <div className="contenedor flex flex-wrap items-center gap-x-6 gap-y-2 py-6 pb-24 text-sm text-white/60 md:pb-6">
+          <p>© {new Date().getFullYear()} {ajustes["negocio.nombre"]}. Todos los derechos reservados.</p>
+          <Link href="/politica-de-cookies" className="hover:underline">
+            Política de cookies
+          </Link>
+          <CambiarCookies />
+        </div>
       </div>
     </footer>
   );

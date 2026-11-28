@@ -217,6 +217,18 @@ export async function guardarAjustes(
   if (meta) valores["seo.google"] = meta[1];
   if (valores["seo.google"] && !/^[\w-]{10,100}$/.test(valores["seo.google"]))
     errores["seo.google"] = "Pega el código de verificación o la etiqueta meta completa.";
+  const metaBing = /content="([^"]+)"/.exec(valores["seo.bing"]);
+  if (metaBing) valores["seo.bing"] = metaBing[1];
+  if (valores["seo.bing"] && !/^[\w-]{10,100}$/.test(valores["seo.bing"]))
+    errores["seo.bing"] = "Pega el código de verificación o la etiqueta meta completa.";
+  valores["analitica.ga"] = valores["analitica.ga"].toUpperCase();
+  valores["analitica.gtm"] = valores["analitica.gtm"].toUpperCase();
+  if (valores["analitica.ga"] && !/^G-[A-Z0-9]{4,15}$/.test(valores["analitica.ga"]))
+    errores["analitica.ga"] = "El ID de Google Analytics empieza por G-, por ejemplo G-AB12CD34EF.";
+  if (valores["analitica.gtm"] && !/^GTM-[A-Z0-9]{4,12}$/.test(valores["analitica.gtm"]))
+    errores["analitica.gtm"] = "El ID de Tag Manager empieza por GTM-, por ejemplo GTM-AB12CD3.";
+  if (valores["analitica.pixel"] && !/^\d{10,20}$/.test(valores["analitica.pixel"]))
+    errores["analitica.pixel"] = "El ID del píxel de Meta son solo números.";
   if (Object.keys(errores).length > 0) return { errores };
 
   await prisma.$transaction(

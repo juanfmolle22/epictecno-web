@@ -13,7 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: nombre,
     openGraph: { siteName: nombre, locale: "es_ES", type: "website" },
     twitter: { card: "summary_large_image" },
-    ...(a["seo.google"] ? { verification: { google: a["seo.google"] } } : {}),
+    verification: {
+      ...(a["seo.google"] ? { google: a["seo.google"] } : {}),
+      ...(a["seo.bing"] ? { other: { "msvalidate.01": a["seo.bing"] } } : {}),
+    },
   };
 }
 
