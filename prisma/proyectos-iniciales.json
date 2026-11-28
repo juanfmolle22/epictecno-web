@@ -691,5 +691,23 @@
     "destacado": false,
     "publicado": false,
     "orden": 52
+  },
+  {
+    "slug": "seafar-yachting",
+    "titulo": "Seafar Yachting",
+    "categoria": "web",
+    "sector": "Náutica",
+    "resumen": "Landing page para Seafar Yachting, empresa del sector náutico, con una estructura de secciones pensada para presentar su oferta y captar contactos.",
+    "descripcion": "Landing page desarrollada para Seafar Yachting, del sector náutico. La construimos como un plugin propio de WordPress que genera la página completa en Elementor con su estructura base, lista para cargar contenidos y lanzar campañas.",
+    "tecnologias": [
+      "WordPress",
+      "Elementor",
+      "PHP"
+    ],
+    "origen": "",
+    "destacado": false,
+    "publicado": true,
+    "orden": 53,
+    "lote": 2
   }
 ]

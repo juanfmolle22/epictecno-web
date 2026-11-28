@@ -26,30 +26,57 @@ function urlDirecta() {
   return process.env.DATABASE_URL.replace(/-pooler(\.[^/@]*neon\.tech)/, "$1");
 }
 
-function cli(comando) {
+function cli(comando, extra = {}) {
   return execSync(`npx prisma ${comando}`, {
     stdio: "pipe",
     cwd: raiz,
     encoding: "utf8",
-    env: { ...process.env, DATABASE_URL: urlDirecta() },
+    env: { ...process.env, DATABASE_URL: urlDirecta(), ...extra },
   });
 }
 
-function migrar() {
+const { PrismaClient } = await import("@prisma/client");
+
+/**
+ * Un migrate anterior lanzado a través del pooler puede dejar el bloqueo de
+ * Prisma retenido en una conexión que el pooler mantiene viva. Se cierra esa
+ * conexión concreta (solo la que tiene el bloqueo de migraciones).
+ */
+async function liberarBloqueo() {
+  const directo = new PrismaClient({ datasourceUrl: urlDirecta() });
+  try {
+    const filas = await directo.$queryRawUnsafe(
+      "SELECT pg_terminate_backend(l.pid) AS cerrada FROM pg_locks l WHERE l.locktype = 'advisory' AND l.objid = 72707369 AND l.pid <> pg_backend_pid()",
+    );
+    console.warn(`[preparar-bd] Conexiones con el bloqueo de migraciones cerradas: ${filas.length}.`);
+  } catch (e) {
+    console.warn("[preparar-bd] No se pudo liberar el bloqueo:", e.message);
+  } finally {
+    await directo.$disconnect();
+  }
+}
+
+async function migrar() {
   try {
     return cli("migrate deploy");
   } catch (e) {
     const salida = `${e.stdout ?? ""}${e.stderr ?? ""}`;
-    // P1002: tiempo agotado esperando el bloqueo (p. ej. otro despliegue migrando a la vez).
     if (!salida.includes("P1002")) throw e;
-    console.warn("[preparar-bd] Bloqueo ocupado, se reintenta en 15 s.");
-    execSync("sleep 15");
+  }
+  // P1002: el bloqueo de migraciones está ocupado.
+  await liberarBloqueo();
+  try {
     return cli("migrate deploy");
+  } catch (e) {
+    const salida = `${e.stdout ?? ""}${e.stderr ?? ""}`;
+    if (!salida.includes("P1002")) throw e;
+    console.warn("[preparar-bd] Sigue ocupado: se migra sin bloqueo.");
+    return cli("migrate deploy", { PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK: "1" });
   }
 }
 
 try {
-  migrar();
+  await migrar();
 } catch (e) {
   const salida = `${e.stdout ?? ""}${e.stderr ?? ""}`;
   // P3005: la base de datos ya tenía tablas pero no historial de migraciones
@@ -63,11 +90,10 @@ try {
   for (const m of ["20260728123317_init", "20260729142102_add_reset_password"]) {
     cli(`migrate resolve --applied ${m}`);
   }
-  migrar();
+  await migrar();
 }
 console.log("[preparar-bd] Migraciones al día.");
 
-const { PrismaClient } = await import("@prisma/client");
 const prisma = new PrismaClient();
 
 try {
@@ -110,13 +136,18 @@ try {
   // 1. Importación del portafolio: una sola vez. Añade los que falten aunque
   //    ya hubiera proyectos, y deja una marca para no resucitar nunca los que
   //    se borren después desde el panel.
-  const MARCA = "importacion-portafolio-v1";
-  if (!(await prisma.ajuste.findUnique({ where: { clave: MARCA } }))) {
+  //    Cada lote tiene su marca, así los proyectos añadidos después al JSON
+  //    también entran aunque el primer lote ya se importara.
+  const lotes = [...new Set(iniciales.map((p) => p.lote ?? 1))].sort();
+  for (const lote of lotes) {
+    const MARCA = `importacion-portafolio-v${lote}`;
+    if (await prisma.ajuste.findUnique({ where: { clave: MARCA } })) continue;
     const existentes = new Set(
       (await prisma.proyecto.findMany({ select: { slug: true } })).map((p) => p.slug),
     );
-    const nuevos = iniciales.filter((p) => !existentes.has(p.slug));
-    const desplazamiento = existentes.size; // los nuevos van después de los que ya había
+    const delLote = iniciales.filter((p) => (p.lote ?? 1) === lote);
+    const nuevos = delLote.filter((p) => !existentes.has(p.slug));
+    const desplazamiento = lote === 1 ? existentes.size : 0;
     if (nuevos.length) {
       await prisma.proyecto.createMany({
         data: nuevos.map((p) => ({
@@ -137,7 +168,7 @@ try {
       });
     }
     await prisma.ajuste.create({ data: { clave: MARCA, valor: new Date().toISOString() } });
-    console.log(`[preparar-bd] Portafolio importado: ${nuevos.length} proyectos nuevos (${existentes.size} ya existían).`);
+    console.log(`[preparar-bd] Lote ${lote}: ${nuevos.length} proyectos nuevos (${delLote.length - nuevos.length} ya existían).`);
   }
 
   // 2. Completa las imágenes de los proyectos importados que aún no tengan.

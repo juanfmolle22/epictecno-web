@@ -10,7 +10,7 @@ export const CAMPOS_AJUSTES = {
     "Desarrollo web a medida: tiendas online, webs corporativas, sistemas e integraciones. Un equipo de programadores con soporte directo en América y Europa.",
   "seo.google": "",
   "seo.bing": "",
-  "analitica.ga": "",
+  "analitica.ga": "G-W16LWMXD3C", // el que usaba el WordPress anterior
   "analitica.gtm": "",
   "analitica.pixel": "",
   "negocio.nombre": "Epictecno",
