@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Esquema } from "@/components/Esquema";
 import { altProyecto, type ProyectoVista } from "@/lib/proyecto-vista";
@@ -26,14 +27,13 @@ export function TarjetaProyecto({
     >
       {imagen ? (
         <div className="overflow-hidden rounded-2xl ring-1 ring-bruma">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={imagen}
             alt={altProyecto(proyecto)}
             width={1200}
             height={900}
+            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 46vw, 400px"
             loading={prioridad ? "eager" : "lazy"}
-            decoding="async"
             className={`aspect-[4/3] w-full object-cover ${
               conRecorrido
                 ? "captura-recorrido"

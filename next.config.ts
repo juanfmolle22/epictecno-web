@@ -11,7 +11,17 @@ const cabecerasSeguridad = [
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75],
+    // Las capturas cambian poco: 30 días de caché para las versiones optimizadas.
+    minimumCacheTTL: 2592000,
+    // Imágenes subidas desde el panel a Vercel Blob.
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
   experimental: {
+    // CSS en línea: la primera visita no espera a descargar la hoja de estilos.
+    inlineCss: true,
     // Portada + captura completa, ya reducidas a WebP en el navegador.
     serverActions: { bodySizeLimit: "9mb" },
   },

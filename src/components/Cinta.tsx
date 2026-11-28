@@ -6,7 +6,7 @@ export function Cinta({ elementos }: { elementos: string[] }) {
       className="cinta-fila flex shrink-0 items-center gap-10 pr-10 font-display text-4xl font-semibold md:gap-14 md:pr-14 md:text-6xl"
     >
       {elementos.map((t, i) => (
-        <li key={t} className={i % 3 === 1 ? "text-cobalto" : "text-tinta/30"}>
+        <li key={t} className={i % 3 === 1 ? "text-cobalto" : "text-tinta/55"}>
           {t}
         </li>
       ))}

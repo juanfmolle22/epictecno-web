@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -129,13 +130,14 @@ export default async function ProyectoPage({ params }: Props) {
                   aria-label={`Captura completa de ${proyecto.titulo}. Desplázate para recorrerla.`}
                   className="max-h-[70svh] overflow-y-auto overscroll-contain"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={captura}
                     alt={altProyecto(proyecto)}
                     width={1200}
                     height={900}
+                    sizes="(max-width: 1024px) 100vw, 720px"
                     fetchPriority="high"
+                    loading="eager"
                     className="h-auto w-full"
                   />
                 </div>
