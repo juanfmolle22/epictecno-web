@@ -4,7 +4,8 @@ import { getAjustes } from "@/lib/ajustes";
 
 export const metadata: Metadata = {
   title: "Política de cookies",
-  description: "Qué cookies usa la web de Epictecno, para qué sirven y cómo cambiar tu elección.",
+  description:
+    "Qué cookies y tecnologías parecidas usa la web de Epictecno, para qué sirven, cómo funcionan el chat y el antispam, y cómo cambiar tu elección.",
   alternates: { canonical: "/politica-de-cookies" },
 };
 

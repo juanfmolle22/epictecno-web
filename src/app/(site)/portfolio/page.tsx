@@ -5,6 +5,7 @@ import { Portafolio } from "@/components/Portafolio";
 import { TitularAnimado } from "@/components/TitularAnimado";
 import { URL_SITIO } from "@/content/site";
 import { getProyectos } from "@/lib/proyectos";
+import { aTarjeta } from "@/lib/proyecto-vista";
 
 export const revalidate = 3600;
 
@@ -46,7 +47,7 @@ export default async function PortfolioPage() {
           completo.
         </p>
         <div className="mt-10">
-          <Portafolio proyectos={proyectos} />
+          <Portafolio proyectos={proyectos.map(aTarjeta)} />
         </div>
       </section>
       <Cierre titulo="El siguiente proyecto de esta página puede ser el tuyo." />

@@ -1,8 +1,10 @@
-"use client";
+import { Fragment } from "react";
 
-import { motion, MotionConfig } from "motion/react";
-
-/** H1 cuyas palabras suben una a una al cargar. El texto sigue siendo uno solo para lectores y buscadores. */
+/**
+ * H1 cuyas palabras suben una a una al cargar, solo con CSS: el texto está en
+ * el HTML desde el primer momento y no espera a que cargue JavaScript.
+ * Para lectores de pantalla y buscadores sigue siendo un único texto.
+ */
 export function TitularAnimado({
   texto,
   className,
@@ -12,26 +14,17 @@ export function TitularAnimado({
 }) {
   const palabras = texto.split(" ");
   return (
-    <MotionConfig reducedMotion="user">
-      <h1 className={className} aria-label={texto}>
-        {palabras.map((palabra, i) => (
-          <span
-            key={i}
-            aria-hidden
-            className="inline-block overflow-hidden pb-[0.12em] align-bottom"
-          >
-            <motion.span
-              className="inline-block"
-              initial={{ y: "110%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.8, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-            >
+    <h1 className={className} aria-label={texto}>
+      {palabras.map((palabra, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+            <span className="palabra-sube inline-block" style={{ animationDelay: `${i * 0.07}s` }}>
               {palabra}
-              {i < palabras.length - 1 ? " " : ""}
-            </motion.span>
+            </span>
           </span>
-        ))}
-      </h1>
-    </MotionConfig>
+        </Fragment>
+      ))}
+    </h1>
   );
 }

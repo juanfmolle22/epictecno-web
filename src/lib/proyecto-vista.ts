@@ -49,3 +49,20 @@ export function crearSlug(texto: string) {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
+
+/** Lo mínimo que necesita una tarjeta: es lo que viaja al navegador en carruseles y filtros. */
+export type TarjetaVista = Pick<
+  ProyectoVista,
+  "slug" | "titulo" | "categoria" | "sector" | "resumen" | "imagenUrl" | "imagenCompletaUrl" | "tecnologias"
+>;
+
+export const aTarjeta = (p: ProyectoVista): TarjetaVista => ({
+  slug: p.slug,
+  titulo: p.titulo,
+  categoria: p.categoria,
+  sector: p.sector,
+  resumen: p.resumen,
+  imagenUrl: p.imagenUrl,
+  imagenCompletaUrl: p.imagenCompletaUrl,
+  tecnologias: p.tecnologias,
+});

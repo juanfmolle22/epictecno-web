@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { URL_SITIO } from "@/content/site";
 import { getAjustes } from "@/lib/ajustes";
+import { bricolage, hanken } from "./fuentes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const a = await getAjustes();
@@ -24,7 +25,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${hanken.variable} ${bricolage.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

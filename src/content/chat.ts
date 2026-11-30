@@ -43,7 +43,14 @@ export const NODOS: Record<string, Nodo> = {
   presupuesto: {
     boton: "Quiero un presupuesto",
     mensajes: ["¿Qué tipo de proyecto tienes en mente?"],
-    opciones: [...SERVICIOS.map((s) => `servicio-${s.id}`), "humano"],
+    opciones: [...SERVICIOS.map((s) => `servicio-${s.id}`), "otro", "humano"],
+  },
+  otro: {
+    boton: "Otro servicio o proyecto a medida",
+    mensajes: [
+      "También hacemos proyectos que no encajan en ninguna categoría: cuéntanos la idea y te decimos cómo lo plantearíamos.",
+    ],
+    opciones: ["humano", "precio", "inicio"],
   },
   precio: {
     boton: "¿Cuánto cuesta?",

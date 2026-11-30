@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const proyectos = await getProyectos();
   return [
-    ...rutas.map((r) => ({ url: `${URL_SITIO}${r.ruta}`, priority: r.prioridad })),
+    ...rutas.map((r) => ({ url: `${URL_SITIO}${r.ruta || "/"}`, priority: r.prioridad })),
     ...proyectos.map((p) => ({ url: `${URL_SITIO}/proyectos/${p.slug}`, priority: 0.5 })),
   ];
 }

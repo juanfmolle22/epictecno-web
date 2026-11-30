@@ -22,6 +22,7 @@ import {
   wa,
 } from "@/content/site";
 import { getProyectos } from "@/lib/proyectos";
+import { aTarjeta } from "@/lib/proyecto-vista";
 
 export const revalidate = 3600;
 
@@ -119,7 +120,7 @@ export default async function Home() {
             </Link>
           </Revelar>
           <div className="mt-12">
-            <CarruselProyectos proyectos={carrusel} />
+            <CarruselProyectos proyectos={carrusel.map(aTarjeta)} />
           </div>
         </section>
       )}

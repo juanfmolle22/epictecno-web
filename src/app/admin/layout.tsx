@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cerrarSesion } from "./actions";
 import { exigirAdmin } from "@/lib/sesion";
 import { prisma } from "@/lib/prisma";
+import { EnlaceChat } from "@/components/admin/EnlaceChat";
 
 export const metadata: Metadata = {
   title: { default: "Panel", template: "%s | Panel Epictecno" },
@@ -36,15 +37,7 @@ export default async function AdminLayout({
             <Link href="/admin" className="rounded-full px-4 py-2 font-medium hover:bg-papel">
               Proyectos
             </Link>
-            <Link href="/admin/chat" className="flex items-center gap-2 rounded-full px-4 py-2 font-medium hover:bg-papel">
-              Chat
-              {sinLeer > 0 && (
-                <span className="grid min-w-6 place-items-center rounded-full bg-llama px-1.5 text-sm font-bold">
-                  {sinLeer}
-                  <span className="sr-only"> sin leer</span>
-                </span>
-              )}
-            </Link>
+            <EnlaceChat inicial={sinLeer} />
             <Link href="/admin/mensajes" className="rounded-full px-4 py-2 font-medium hover:bg-papel">
               Mensajes
             </Link>

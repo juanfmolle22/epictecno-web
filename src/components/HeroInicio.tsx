@@ -12,24 +12,16 @@ export function HeroInicio({ total }: Props) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden bg-tinta text-white">
+      <section className="relative mx-3 mt-3 overflow-hidden rounded-[2rem] bg-tinta text-white md:mx-5 md:rounded-[2.75rem]">
         {/* Resplandor de fondo */}
         <div
           aria-hidden
           className="pointer-events-none absolute -right-40 top-1/2 size-[56rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(43,75,255,0.22)_0%,rgba(43,75,255,0.06)_40%,transparent_70%)]"
         />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]"
-        />
 
         <div className="contenedor relative grid items-center gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
           <div>
-            <p className="flex items-center gap-2.5 font-medium text-white/75">
-              <span className="relative flex size-2.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#8fa2ff] opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2.5 rounded-full bg-[#8fa2ff]" />
-              </span>
+            <p className="font-medium text-white/75">
               Aceptando proyectos nuevos en España, Europa y América
             </p>
             <TitularAnimado

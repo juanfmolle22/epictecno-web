@@ -10,9 +10,9 @@ import { PAGINAS_SERVICIO } from "@/content/paginas-servicio";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/servicios" },
-  title: "Servicios de desarrollo web a medida, software e integraciones",
+  title: "Servicios de desarrollo web a medida",
   description:
-    "Desarrollo web a medida para empresas: tiendas online, webs corporativas, software a medida, integraciones con APIs, WordPress y mantenimiento. Qué incluye cada servicio.",
+    "Desarrollo web a medida para empresas: tiendas online, webs corporativas, software, integraciones con APIs, WordPress y mantenimiento. Qué incluye cada uno.",
 };
 
 export default function ServiciosPage() {

@@ -44,9 +44,8 @@ export async function enviarMensaje(
   }
 
   const servicio = SERVICIOS.find((s) => s.id === valores.tipo);
-  const texto = servicio
-    ? `[${servicio.titulo}] ${valores.mensaje}`
-    : valores.mensaje;
+  const etiqueta = servicio?.titulo ?? (valores.tipo === "otro" ? "Otro servicio o personalizado" : "");
+  const texto = etiqueta ? `[${etiqueta}] ${valores.mensaje}` : valores.mensaje;
 
   try {
     await prisma.mensaje.create({
@@ -72,7 +71,7 @@ export async function enviarMensaje(
         replyTo: valores.email,
         subject: `Nuevo contacto de ${valores.nombre}`,
         html: `<p><strong>${escapar(valores.nombre)}</strong> (${escapar(valores.email)})</p>
-<p>Servicio: ${escapar(servicio?.titulo ?? "Sin indicar")}</p>
+<p>Servicio: ${escapar(etiqueta || "Sin indicar")}</p>
 <p>${escapar(valores.mensaje).replace(/\n/g, "<br>")}</p>`,
       });
     } catch (e) {

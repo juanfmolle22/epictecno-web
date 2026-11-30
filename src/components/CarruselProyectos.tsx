@@ -3,9 +3,9 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
 import { TarjetaProyecto } from "@/components/TarjetaProyecto";
-import type { ProyectoVista } from "@/lib/proyecto-vista";
+import type { TarjetaVista } from "@/lib/proyecto-vista";
 
-export function CarruselProyectos({ proyectos }: { proyectos: ProyectoVista[] }) {
+export function CarruselProyectos({ proyectos }: { proyectos: TarjetaVista[] }) {
   const pista = useRef<HTMLUListElement>(null);
 
   const mover = (dir: 1 | -1) => {

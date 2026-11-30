@@ -1,13 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { AnimatePresence, m, MotionConfig } from "motion/react";
 import { useState } from "react";
 import { TarjetaProyecto } from "@/components/TarjetaProyecto";
 import { SERVICIOS, type TipoId } from "@/content/site";
 import { medir } from "@/lib/medir";
-import type { ProyectoVista } from "@/lib/proyecto-vista";
+import type { TarjetaVista } from "@/lib/proyecto-vista";
 
-export function Portafolio({ proyectos }: { proyectos: ProyectoVista[] }) {
+export function Portafolio({ proyectos }: { proyectos: TarjetaVista[] }) {
   const [filtro, setFiltro] = useState<TipoId | "todos">("todos");
   const tipos = SERVICIOS.filter((s) => proyectos.some((p) => p.categoria === s.id));
   const visibles =
@@ -59,7 +59,7 @@ export function Portafolio({ proyectos }: { proyectos: ProyectoVista[] }) {
       <ul className="mt-4 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {visibles.map((p, i) => (
-            <motion.li
+            <m.li
               key={p.slug}
               layout
               initial={{ opacity: 0, scale: 0.92 }}
@@ -68,7 +68,7 @@ export function Portafolio({ proyectos }: { proyectos: ProyectoVista[] }) {
               transition={{ type: "spring", stiffness: 260, damping: 30 }}
             >
               <TarjetaProyecto proyecto={p} nivel="h2" prioridad={i < 3} />
-            </motion.li>
+            </m.li>
           ))}
         </AnimatePresence>
       </ul>

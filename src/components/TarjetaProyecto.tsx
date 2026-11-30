@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Esquema } from "@/components/Esquema";
-import { altProyecto, type ProyectoVista } from "@/lib/proyecto-vista";
+import { altProyecto, type TarjetaVista } from "@/lib/proyecto-vista";
 
 export function TarjetaProyecto({
   proyecto,
@@ -9,7 +9,7 @@ export function TarjetaProyecto({
   recorrido = false,
   prioridad = false,
 }: {
-  proyecto: ProyectoVista;
+  proyecto: TarjetaVista;
   /** Nivel del encabezado según dónde se use la tarjeta. */
   nivel?: "h2" | "h3";
   /** Usa la captura completa y la desliza al pasar el cursor. */

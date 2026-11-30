@@ -1,8 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/bricolage-grotesque";
-@import "@fontsource-variable/hanken-grotesk";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -15,9 +11,9 @@
   --color-cobalto-oscuro: #1c33c4;
   --color-llama: #ff5a36;
   --color-bruma: #d5dcec;
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--fuente-titulos), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-display);
 
@@ -187,5 +183,35 @@ a:focus-visible .captura-recorrido {
   }
   .captura-recorrido {
     transition: none;
+  }
+}
+
+/* Titulares: cada palabra sube al cargar (sin JavaScript) */
+@keyframes palabra-sube {
+  from {
+    transform: translateY(110%);
+  }
+}
+.palabra-sube {
+  animation: palabra-sube 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bloques que aparecen al hacer scroll (sin JavaScript) */
+@keyframes revelar {
+  from {
+    transform: translateY(36px) scale(0.985);
+  }
+}
+@supports (animation-timeline: view()) {
+  .revelar {
+    animation: revelar linear both;
+    animation-timeline: view();
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palabra-sube,
+  .revelar {
+    animation: none;
   }
 }

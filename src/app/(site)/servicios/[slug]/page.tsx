@@ -29,7 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pagina.tituloSeo,
     description: pagina.descripcionSeo,
     alternates: { canonical: `/servicios/${pagina.slug}` },
-    openGraph: { title: `${pagina.h1} | Epictecno`, description: pagina.descripcionSeo, url: `/servicios/${pagina.slug}` },
+    openGraph: {
+      title: `${pagina.h1} | Epictecno`,
+      description: pagina.descripcionSeo,
+      url: `/servicios/${pagina.slug}`,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Epictecno, desarrollo web a medida" }],
+    },
   };
 }
 

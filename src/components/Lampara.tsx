@@ -2,7 +2,7 @@
 
 import {
   animate,
-  motion,
+  m as motion,
   MotionConfig,
   useMotionValue,
   useReducedMotion,
@@ -15,8 +15,9 @@ import { useEffect, useRef, useState } from "react";
 import { SERVICIOS, wa, type TipoId } from "@/content/site";
 
 /** Color de la luz según lo que el visitante dice que necesita. */
-const LUZ: Record<TipoId | "", string> = {
+const LUZ: Record<TipoId | "" | "otro", string> = {
   "": "255,207,122", // cálida
+  otro: "255,224,150", // dorada
   tienda: "255,196,92", // ámbar
   web: "140,165,255", // azul Epictecno
   sistema: "110,231,183", // menta
@@ -273,7 +274,7 @@ export function Lampara() {
   const reducido = useReducedMotion();
   const [encendida, setEncendida] = useState(false);
   const [vez, setVez] = useState(0);
-  const [tipo, setTipo] = useState<TipoId | "">("");
+  const [tipo, setTipo] = useState<TipoId | "" | "otro">("");
   const [idea, setIdea] = useState("");
   const arrastrado = useRef(false);
 
@@ -358,7 +359,7 @@ export function Lampara() {
     animate(tiron, 0, { type: "spring", stiffness: 520, damping: 12 });
   };
 
-  const elegir = (valor: TipoId | "") => {
+  const elegir = (valor: TipoId | "" | "otro") => {
     setTipo(valor);
     // Al cambiar de color la luz da un pequeño destello.
     if (encendida) setVez((n) => n + 1);
@@ -373,7 +374,11 @@ export function Lampara() {
 
   const servicio = SERVICIOS.find((s) => s.id === tipo);
   const mensaje = `Hola Epictecno, ${
-    servicio ? `necesito ${servicio.necesito}` : "quiero contaros un proyecto"
+    servicio
+      ? `necesito ${servicio.necesito}`
+      : tipo === "otro"
+        ? "necesito un proyecto a medida que no está en vuestra lista"
+        : "quiero contaros un proyecto"
   }.${idea.trim() ? ` ${idea.trim()}` : ""}`;
 
   const areaTirador = (e: Escena, visible: string) => (
@@ -436,7 +441,7 @@ export function Lampara() {
           <select
             id="lampara-tipo"
             value={tipo}
-            onChange={(ev) => elegir(ev.target.value as TipoId | "")}
+            onChange={(ev) => elegir(ev.target.value as TipoId | "" | "otro")}
             className="mt-1.5 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white [&>option]:text-tinta"
           >
             <option value="">Elige una opción</option>
@@ -445,6 +450,7 @@ export function Lampara() {
                 {s.titulo}
               </option>
             ))}
+            <option value="otro">Otro servicio o proyecto a medida</option>
           </select>
 
           <label htmlFor="lampara-idea" className="mt-3 block text-sm font-medium text-white/80">

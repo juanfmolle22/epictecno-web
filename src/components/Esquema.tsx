@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, MotionConfig } from "motion/react";
+import { m, MotionConfig } from "motion/react";
 import { ESQUEMAS, type Tono } from "@/content/esquemas";
 import type { TipoId } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -55,7 +55,7 @@ export function Esquema({
           style={{ gridTemplateRows: "repeat(10, minmax(0, 1fr))" }}
         >
           {bloques.map((b, i) => (
-            <motion.div
+            <m.div
               key={i}
               layout
               initial={entrada ? { opacity: 0, scale: 0.6 } : false}
@@ -81,14 +81,14 @@ export function Esquema({
               )}
             >
               {etiquetas && b.texto && (
-                <motion.span
+                <m.span
                   layout="position"
                   className="hidden truncate text-[0.7rem] font-semibold leading-none sm:block md:text-xs"
                 >
                   {b.texto}
-                </motion.span>
+                </m.span>
               )}
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

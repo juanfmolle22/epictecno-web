@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { CapturaProyecto } from "@/components/CapturaProyecto";
+import { dimensionesWebp } from "@/lib/dimensiones";
 import { Cierre } from "@/components/Cierre";
 import { Esquema } from "@/components/Esquema";
 import { JsonLd } from "@/components/JsonLd";
@@ -28,11 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const proyecto = await getProyecto(slug);
   if (!proyecto) return {};
   const servicio = SERVICIOS.find((s) => s.id === proyecto.categoria)!;
-  const descripcion = proyecto.seoDescripcion || proyecto.resumen;
+  const descripcion = descripcionProyecto(proyecto, servicio.singular);
   return {
-    title:
-      proyecto.seoTitulo ||
-      `${proyecto.titulo}: ${servicio.singular}${proyecto.sector ? ` de ${proyecto.sector.toLowerCase()}` : ""}`,
+    title: proyecto.seoTitulo || tituloProyecto(proyecto, servicio.singular),
     description: descripcion,
     alternates: { canonical: `/proyectos/${proyecto.slug}` },
     openGraph: {
@@ -41,9 +40,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: descripcion,
       ...(proyecto.imagenUrl
         ? { images: [{ url: absoluta(proyecto.imagenUrl), width: 1200, height: 900, alt: altProyecto(proyecto) }] }
-        : {}),
+        : { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Epictecno, desarrollo web a medida" }] }),
     },
   };
+}
+
+/** Título para Google: el más completo que quepa en ~60 caracteres con " | Epictecno". */
+function tituloProyecto(p: { titulo: string; sector: string }, tipo: string) {
+  const opciones = [
+    p.sector ? `${p.titulo}: ${tipo} de ${p.sector.toLowerCase()}` : "",
+    `${p.titulo}: ${tipo}`,
+    `Proyecto ${p.titulo}`,
+  ].filter(Boolean);
+  return opciones.find((t) => t.length <= 48) ?? p.titulo.slice(0, 48);
+}
+
+/** Descripción entre 110 y 160 caracteres: completa los resúmenes cortos. */
+function descripcionProyecto(p: { seoDescripcion: string | null; resumen: string }, tipo: string) {
+  let d = (p.seoDescripcion || p.resumen).trim();
+  if (d.length < 110) d = `${d.replace(/\.?$/, ".")} Proyecto de ${tipo} desarrollado por Epictecno.`;
+  return d.length > 160 ? `${d.slice(0, 157).replace(/\s+\S*$/, "")}...` : d;
 }
 
 export default async function ProyectoPage({ params }: Props) {
@@ -69,7 +85,7 @@ export default async function ProyectoPage({ params }: Props) {
             {
               "@type": "CreativeWork",
               name: proyecto.titulo,
-              description: proyecto.resumen,
+              description: descripcionProyecto(proyecto, servicio.singular),
               url: `${URL_SITIO}/proyectos/${proyecto.slug}`,
               genre: servicio.titulo,
               ...(proyecto.imagenUrl ? { image: absoluta(proyecto.imagenUrl) } : {}),
@@ -124,27 +140,19 @@ export default async function ProyectoPage({ params }: Props) {
                   <span className="size-2.5 rounded-full bg-bruma" />
                   <span className="ml-2 h-4 flex-1 rounded-full bg-papel" />
                 </div>
-                <div
-                  tabIndex={0}
-                  role="group"
-                  aria-label={`Captura completa de ${proyecto.titulo}. Desplázate para recorrerla.`}
-                  className="max-h-[70svh] overflow-y-auto overscroll-contain"
-                >
-                  <Image
-                    src={captura}
-                    alt={altProyecto(proyecto)}
-                    width={1200}
-                    height={900}
-                    sizes="(max-width: 1024px) 100vw, 720px"
-                    fetchPriority="high"
-                    loading="eager"
-                    className="h-auto w-full"
-                  />
-                </div>
+                <CapturaProyecto
+                  portada={(proyecto.imagenUrl ?? captura)!}
+                  completa={proyecto.imagenCompletaUrl}
+                  alt={altProyecto(proyecto)}
+                  titulo={proyecto.titulo}
+                  altoCompleta={dimensionesWebp(proyecto.imagenCompletaUrl)?.alto}
+                />
               </div>
-              <figcaption className="mt-3 text-sm text-tinta-suave">
-                Desplázate dentro del marco para recorrer la página completa.
-              </figcaption>
+              {proyecto.imagenCompletaUrl && (
+                <figcaption className="mt-3 text-sm text-tinta-suave">
+                  Desplázate dentro del marco para recorrer la página completa.
+                </figcaption>
+              )}
             </figure>
           ) : (
             <Esquema tipo={proyecto.categoria} className="self-start" />

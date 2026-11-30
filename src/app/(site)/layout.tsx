@@ -3,7 +3,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFlotante } from "@/components/WhatsAppFlotante";
 import { Consentimiento } from "@/components/Consentimiento";
-import { Chat } from "@/components/Chat";
+import { ChatDiferido } from "@/components/ChatDiferido";
+import { Movimiento } from "@/components/Movimiento";
 import { MedicionClics } from "@/components/MedicionClics";
 import { getAjustes, seguimiento } from "@/lib/ajustes";
 import { schemaOrganizacion } from "@/lib/schema";
@@ -21,11 +22,13 @@ export default async function SiteLayout({
       >
         Saltar al contenido
       </a>
-      <Navbar />
-      <main id="contenido">{children}</main>
-      <Footer ajustes={ajustes} />
+      <Movimiento>
+        <Navbar />
+        <main id="contenido">{children}</main>
+        <Footer ajustes={ajustes} />
+        <ChatDiferido />
+      </Movimiento>
       <WhatsAppFlotante />
-      <Chat />
       <MedicionClics />
       <Consentimiento ids={seguimiento(ajustes)} />
     </>

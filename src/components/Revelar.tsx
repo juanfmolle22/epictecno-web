@@ -1,8 +1,8 @@
-"use client";
-
-import { motion, MotionConfig } from "motion/react";
-
-/** Hace aparecer su contenido la primera vez que entra en pantalla. */
+/**
+ * Hace aparecer su contenido al entrar en pantalla con una animación ligada al
+ * scroll, solo con CSS. Donde el navegador no la admite (o con movimiento
+ * reducido) el contenido se muestra tal cual, sin esperar a JavaScript.
+ */
 export function Revelar({
   children,
   retraso = 0,
@@ -12,17 +12,13 @@ export function Revelar({
   retraso?: number;
   className?: string;
 }) {
+  const inicio = Math.min(40, Math.round(retraso * 60));
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        className={className}
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-        transition={{ duration: 0.7, delay: retraso, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {children}
-      </motion.div>
-    </MotionConfig>
+    <div
+      className={`revelar ${className ?? ""}`}
+      style={{ animationRange: `entry ${inicio}% entry ${inicio + 55}%` } as React.CSSProperties}
+    >
+      {children}
+    </div>
   );
 }

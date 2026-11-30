@@ -36,9 +36,9 @@ export const PAGINAS_SERVICIO: PaginaServicio[] = [
     slug: "tiendas-online",
     servicio: "tienda",
     nombre: "Tiendas online",
-    tituloSeo: "Desarrollo de tiendas online con WooCommerce, PrestaShop o Shopify",
+    tituloSeo: "Desarrollo de tiendas online y WooCommerce",
     descripcionSeo:
-      "Creamos tu tienda online lista para vender: catálogo, pagos, envíos, impuestos y un panel fácil de usar. Migramos tu tienda actual sin perder productos ni pedidos.",
+      "Creamos tu tienda online lista para vender: catálogo, pagos, envíos, impuestos y un panel fácil. Migramos tu tienda actual sin perder productos ni pedidos.",
     h1: "Desarrollo de tiendas online que tu equipo puede gestionar",
     entradilla:
       "Diseñamos y programamos tiendas online pensadas para vender desde el móvil y para que tú controles productos, pedidos y stock sin depender de nadie. Elegimos la plataforma según tu catálogo, tu volumen y cómo trabajas.",
@@ -94,9 +94,9 @@ export const PAGINAS_SERVICIO: PaginaServicio[] = [
     slug: "paginas-web-corporativas",
     servicio: "web",
     nombre: "Webs corporativas y landing pages",
-    tituloSeo: "Diseño y desarrollo de páginas web corporativas y landing pages",
+    tituloSeo: "Páginas web corporativas y landing pages",
     descripcionSeo:
-      "Webs corporativas y landing pages rápidas, con diseño propio, SEO técnico y formularios conectados. Te entregamos un gestor para que actualices los contenidos tú mismo.",
+      "Webs corporativas y landing pages rápidas, con diseño propio, SEO técnico y formularios conectados. Con un gestor para que actualices tú los contenidos.",
     h1: "Páginas web corporativas y landing pages que convierten visitas en contactos",
     entradilla:
       "Una web de empresa tiene que explicar en segundos qué haces, demostrar que lo haces bien y facilitar que te contacten. La diseñamos desde cero para tu negocio, rápida en móvil y preparada para posicionar en Google.",
@@ -148,9 +148,9 @@ export const PAGINAS_SERVICIO: PaginaServicio[] = [
     slug: "software-a-medida",
     servicio: "sistema",
     nombre: "Software a medida",
-    tituloSeo: "Desarrollo de software y aplicaciones web a medida para empresas",
+    tituloSeo: "Desarrollo de software a medida para empresas",
     descripcionSeo:
-      "Programamos aplicaciones web a medida: paneles de gestión, reservas, inventarios, CRM y herramientas internas. Analizamos tu proceso y construimos solo lo que vas a usar.",
+      "Aplicaciones web a medida: paneles de gestión, reservas, inventarios, CRM y herramientas internas. Analizamos tu proceso y construimos solo lo que usarás.",
     h1: "Desarrollo de software y aplicaciones web a medida",
     entradilla:
       "Cuando ningún programa del mercado encaja con tu forma de trabajar, lo programamos. Paneles de gestión, sistemas de reservas, inventarios o la herramienta interna que hoy llevas en hojas de cálculo, accesible desde cualquier navegador.",
@@ -202,9 +202,9 @@ export const PAGINAS_SERVICIO: PaginaServicio[] = [
     slug: "integraciones-api-automatizacion",
     servicio: "integracion",
     nombre: "Integraciones con APIs y automatización",
-    tituloSeo: "Integración de APIs y automatización de procesos para empresas",
+    tituloSeo: "Integración de APIs y automatización",
     descripcionSeo:
-      "Conectamos tu web, tienda, CRM, ERP, pasarelas de pago y WhatsApp para que los datos pasen solos de un sistema a otro. Automatización de procesos con registro de errores.",
+      "Conectamos tu web, tienda, CRM, ERP, pagos y WhatsApp para que los datos pasen solos de un sistema a otro. Automatización de procesos con control de errores.",
     h1: "Integración de APIs y automatización de procesos",
     entradilla:
       "Si en tu empresa alguien copia datos de un programa a otro, eso se puede automatizar. Conectamos las herramientas que ya usas mediante sus APIs para que pedidos, clientes, facturas y avisos fluyan sin intervención manual.",
@@ -256,9 +256,9 @@ export const PAGINAS_SERVICIO: PaginaServicio[] = [
     slug: "mantenimiento-web",
     servicio: "mejora",
     nombre: "Mantenimiento, optimización y migración web",
-    tituloSeo: "Mantenimiento web, optimización de velocidad y migraciones",
+    tituloSeo: "Mantenimiento web, optimización y migración",
     descripcionSeo:
-      "Nos hacemos cargo de tu web o tienda: actualizaciones, copias de seguridad, seguridad, mejora de velocidad, corrección de errores y migración de hosting o de plataforma.",
+      "Nos hacemos cargo de tu web o tienda: actualizaciones, copias de seguridad, seguridad, velocidad, corrección de errores y migración de hosting o plataforma.",
     h1: "Mantenimiento web, optimización y migraciones",
     entradilla:
       "Tu web ya existe pero va lenta, da errores o nadie la actualiza desde hace tiempo. Nos hacemos cargo de webs y tiendas hechas por otros: la revisamos, arreglamos lo urgente y la mantenemos rápida, segura y al día.",
@@ -310,7 +310,7 @@ export const PAGINAS_SERVICIO: PaginaServicio[] = [
     slug: "desarrollo-wordpress",
     servicio: "web",
     nombre: "Desarrollo WordPress",
-    tituloSeo: "Desarrollo WordPress a medida: plugins, temas y rendimiento",
+    tituloSeo: "Desarrollo WordPress a medida: plugins y temas",
     descripcionSeo:
       "Programadores de WordPress y WooCommerce: temas a medida, plugins propios, integraciones, mejoras de velocidad y soporte para webs existentes.",
     h1: "Desarrollo WordPress a medida",

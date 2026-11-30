@@ -89,6 +89,7 @@ export function FormularioContacto() {
               {s.titulo}
             </option>
           ))}
+          <option value="otro">Otro servicio o proyecto personalizado</option>
         </select>
       </div>
 

@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     // CSS en línea: la primera visita no espera a descargar la hoja de estilos.
-    inlineCss: true,
+    inlineCss: false,
     // Portada + captura completa, ya reducidas a WebP en el navegador.
     serverActions: { bodySizeLimit: "9mb" },
   },

@@ -15,6 +15,7 @@ export function Footer({ ajustes }: { ajustes: Ajustes }) {
             alt="Epictecno, desarrollo web"
             width={566}
             height={186}
+            sizes="134px"
             className="h-11 w-auto invert"
           />
           <p className="mt-5 max-w-xs text-white/70">

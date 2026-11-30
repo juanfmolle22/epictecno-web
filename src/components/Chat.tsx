@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, m } from "motion/react";
 import { ArrowUp, MessageCircle, X } from "lucide-react";
 import { Antispam } from "@/components/Antispam";
 import { HUMANO, NODOS, TEXTO_HUMANO } from "@/content/chat";
@@ -190,11 +190,35 @@ export function Chat() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Desplazar al último mensaje.
+  // Mantener la vista abajo del todo: con cada mensaje nuevo y mientras las
+  // burbujas terminan de crecer (animación, saltos de línea, fuentes...).
+  const pegado = useRef(true);
   useEffect(() => {
+    pegado.current = true;
     const el = lista.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    if (el) el.scrollTop = el.scrollHeight;
   }, [items, escribiendo, opciones, fase, abierto]);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const el = lista.current;
+    const contenido = el?.firstElementChild;
+    if (!el || !contenido) return;
+    const bajar = () => {
+      if (pegado.current) el.scrollTop = el.scrollHeight;
+    };
+    const alDesplazar = () => {
+      pegado.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+    };
+    const observador = new ResizeObserver(bajar);
+    observador.observe(contenido);
+    observador.observe(el);
+    el.addEventListener("scroll", alDesplazar, { passive: true });
+    return () => {
+      observador.disconnect();
+      el.removeEventListener("scroll", alDesplazar);
+    };
+  }, [abierto]);
 
   function abrir() {
     setAbierto(true);
@@ -367,7 +391,7 @@ export function Chat() {
       >
         <AnimatePresence>
           {invitacion && !abierto && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
@@ -384,13 +408,13 @@ export function Chat() {
                 <X className="size-4" aria-hidden />
                 <span className="sr-only">Cerrar invitación</span>
               </button>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         <AnimatePresence>
           {abierto && (
-            <motion.section
+            <m.section
               id="chat-epictecno"
               role="dialog"
               aria-labelledby={idTitulo}
@@ -442,15 +466,16 @@ export function Chat() {
                 role="log"
                 aria-live="polite"
                 aria-label="Mensajes"
-                className="flex-1 space-y-2 overflow-y-auto overscroll-contain px-4 py-5"
+                className="flex-1 overflow-y-auto overscroll-contain px-4 py-5"
               >
+                <div className="space-y-2">
                 {items.map((m, i) => (
                   <Burbuja key={m.id} item={m} agrupado={i > 0 && items[i - 1].autor === m.autor} />
                 ))}
                 {escribiendo && <Escribiendo />}
 
                 {opciones.length > 0 && !escribiendo && (
-                  <motion.ul
+                  <m.ul
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="flex flex-wrap justify-end gap-2 pt-2"
@@ -471,7 +496,7 @@ export function Chat() {
                         </button>
                       </li>
                     ))}
-                  </motion.ul>
+                  </m.ul>
                 )}
 
                 {fase === "datos" && !sesion && (
@@ -490,6 +515,7 @@ export function Chat() {
                     </button>
                   </div>
                 )}
+                </div>
               </div>
 
               {error && (
@@ -530,7 +556,7 @@ export function Chat() {
                   <span className="sr-only">Enviar</span>
                 </button>
               </form>
-            </motion.section>
+            </m.section>
           )}
         </AnimatePresence>
 
@@ -560,7 +586,7 @@ export function Chat() {
 function Burbuja({ item, agrupado }: { item: Item; agrupado: boolean }) {
   const mio = item.autor === "visitante";
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
@@ -593,7 +619,7 @@ function Burbuja({ item, agrupado }: { item: Item; agrupado: boolean }) {
           {hora.format(new Date(item.fecha))}
         </time>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -627,7 +653,7 @@ function FormularioDatos({
     "mt-1 w-full rounded-xl border border-input bg-white px-3 py-2.5 text-tinta focus:border-cobalto focus:outline-none";
 
   return (
-    <motion.form
+    <m.form
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       onSubmit={async (e) => {
@@ -666,6 +692,6 @@ function FormularioDatos({
           Privacidad
         </Link>
       </p>
-    </motion.form>
+    </m.form>
   );
 }
