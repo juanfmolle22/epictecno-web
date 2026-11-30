@@ -3,6 +3,7 @@
 import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
 import { SERVICIOS } from "@/content/site";
+import { MENSAJES_ANTISPAM, revisarFormulario } from "@/lib/antispam";
 
 export type EstadoContacto = {
   estado: "inicial" | "enviado" | "error";
@@ -25,11 +26,6 @@ export async function enviarMensaje(
     mensaje: String(formData.get("mensaje") ?? "").trim().slice(0, 5000),
   };
 
-  // Campo trampa: los bots lo rellenan, las personas no lo ven.
-  if (String(formData.get("empresa_web") ?? "") !== "") {
-    return { estado: "enviado" };
-  }
-
   const errores: EstadoContacto["errores"] = {};
   if (valores.nombre.length < 2) errores.nombre = "Escribe tu nombre.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email))
@@ -38,6 +34,13 @@ export async function enviarMensaje(
     errores.mensaje = "Cuéntanos un poco más sobre el proyecto (mínimo 10 caracteres).";
   if (Object.keys(errores).length > 0) {
     return { estado: "error", errores, valores };
+  }
+
+  // Campo trampa, tiempo mínimo, límite por IP y Turnstile.
+  const antispam = await revisarFormulario(formData, "contacto");
+  if (antispam === "bot") return { estado: "enviado" };
+  if (antispam !== "ok") {
+    return { estado: "error", mensaje: MENSAJES_ANTISPAM[antispam], valores };
   }
 
   const servicio = SERVICIOS.find((s) => s.id === valores.tipo);

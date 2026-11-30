@@ -18,6 +18,7 @@ import {
   SERVICIOS,
   TECNOLOGIAS,
   URL_SITIO,
+  rutaServicio,
   wa,
 } from "@/content/site";
 import { getProyectos } from "@/lib/proyectos";
@@ -50,7 +51,7 @@ export default async function Home() {
                   "@type": "Service",
                   name: s.titulo,
                   description: s.resumen,
-                  url: `${URL_SITIO}/servicios#${s.id}`,
+                  url: `${URL_SITIO}${rutaServicio(s)}`,
                 },
               })),
             },

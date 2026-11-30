@@ -20,7 +20,7 @@ export function Consentimiento({ ids }: { ids: Seguimiento }) {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-tinta p-5 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/15 sm:inset-x-auto sm:left-5 sm:bottom-5 sm:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-tinta p-5 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/15 sm:inset-x-auto sm:left-5 sm:bottom-24 sm:max-w-md md:left-7 md:bottom-28"
     >
       <p className="font-semibold">¿Nos dejas medir las visitas?</p>
       <p className="mt-2 text-sm text-white/75">
@@ -50,20 +50,28 @@ export function Consentimiento({ ids }: { ids: Seguimiento }) {
   );
 }
 
+/** Señales de Consent Mode v2: solo se llega aquí tras pulsar «Aceptar». */
+const CONSENTIMIENTO = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});`;
+
 function Etiquetas({ ids }: { ids: Seguimiento }) {
   // Los identificadores se validan al guardarlos en el panel (solo letras, números y guiones).
+  // Con Tag Manager, Analytics se configura dentro del contenedor: no se carga dos veces.
+  const gaDirecto = ids.ga && !ids.gtm;
   return (
     <>
+      <Script id="consentimiento" strategy="afterInteractive">
+        {CONSENTIMIENTO}
+      </Script>
       {ids.gtm && (
         <Script id="gtm" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${ids.gtm}');`}
+          {`window.__gtmCargado=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${ids.gtm}');`}
         </Script>
       )}
-      {ids.ga && (
+      {gaDirecto && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${ids.ga}`} strategy="afterInteractive" />
           <Script id="ga" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ids.ga}');`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${ids.ga}');`}
           </Script>
         </>
       )}

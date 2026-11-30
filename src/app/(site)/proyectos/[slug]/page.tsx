@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Revelar } from "@/components/Revelar";
 import { TarjetaProyecto } from "@/components/TarjetaProyecto";
 import { TitularAnimado } from "@/components/TitularAnimado";
-import { SERVICIOS, URL_SITIO } from "@/content/site";
+import { SERVICIOS, URL_SITIO, rutaServicio } from "@/content/site";
 import { altProyecto, getProyecto, getProyectos } from "@/lib/proyectos";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -99,7 +99,7 @@ export default async function ProyectoPage({ params }: Props) {
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <Link
-            href={`/servicios#${servicio.id}`}
+            href={rutaServicio(servicio)}
             className="rounded-full bg-tinta px-3 py-1 text-sm font-semibold text-white"
           >
             {servicio.titulo}
@@ -158,6 +158,28 @@ export default async function ProyectoPage({ params }: Props) {
               ))}
             </section>
 
+            {(proyecto.reto || proyecto.solucion || proyecto.resultado) && (
+              <section>
+                <h2 className="text-2xl font-semibold">El caso</h2>
+                <dl className="mt-4 space-y-5">
+                  {(
+                    [
+                      ["Punto de partida", proyecto.reto],
+                      ["Qué hicimos", proyecto.solucion],
+                      ["Resultado", proyecto.resultado],
+                    ] as const
+                  )
+                    .filter(([, v]) => v)
+                    .map(([t, v]) => (
+                      <div key={t} className="border-l-4 border-cobalto pl-4">
+                        <dt className="font-semibold">{t}</dt>
+                        <dd className="mt-1 whitespace-pre-line text-tinta-suave">{v}</dd>
+                      </div>
+                    ))}
+                </dl>
+              </section>
+            )}
+
             <section>
               <h2 className="text-2xl font-semibold">Ficha</h2>
               <dl className="mt-4 divide-y divide-bruma border-y border-bruma">
@@ -193,6 +215,16 @@ export default async function ProyectoPage({ params }: Props) {
             </section>
           </div>
         </div>
+
+        <aside className="mt-16 flex flex-col gap-5 rounded-3xl bg-tinta p-7 text-white md:flex-row md:items-center md:justify-between md:p-10">
+          <div>
+            <p className="text-white/70">Este proyecto es de nuestro servicio de</p>
+            <p className="mt-1 font-display text-3xl font-semibold">{servicio.titulo}</p>
+          </div>
+          <Link href={rutaServicio(servicio)} className="boton shrink-0 bg-white text-tinta hover:bg-papel">
+            Ver cómo trabajamos en {servicio.titulo.toLowerCase()}
+          </Link>
+        </aside>
 
         {otros.length > 0 && (
           <section className="mt-20 border-t border-tinta pt-12">

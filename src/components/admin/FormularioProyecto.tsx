@@ -14,6 +14,9 @@ export type ValoresProyecto = {
   seoTitulo: string;
   seoDescripcion: string;
   descripcion: string;
+  reto: string;
+  solucion: string;
+  resultado: string;
   tecnologias: string;
   urlDemo: string;
   urlRepo: string;
@@ -160,6 +163,23 @@ export function FormularioProyecto({
           </p>
           {error("descripcion")}
         </div>
+
+        <fieldset className="rounded-2xl border border-bruma p-5">
+          <legend className="px-2 font-semibold">Caso de éxito (opcional)</legend>
+          <p className="text-sm text-tinta-suave">
+            Si los rellenas, la ficha del proyecto muestra el reto, la solución y el resultado.
+            Ayuda mucho al posicionamiento. Pon solo datos reales y comprobables.
+          </p>
+          <label htmlFor="reto" className="mt-4 block font-semibold">Punto de partida</label>
+          <textarea id="reto" name="reto" rows={3} maxLength={2000} defaultValue={valores.reto}
+            placeholder="Qué necesitaba el cliente o qué problema tenía." className={campo} />
+          <label htmlFor="solucion" className="mt-4 block font-semibold">Qué hicimos</label>
+          <textarea id="solucion" name="solucion" rows={3} maxLength={2000} defaultValue={valores.solucion}
+            placeholder="Funcionalidades, decisiones técnicas, integraciones." className={campo} />
+          <label htmlFor="resultado" className="mt-4 block font-semibold">Resultado</label>
+          <textarea id="resultado" name="resultado" rows={3} maxLength={2000} defaultValue={valores.resultado}
+            placeholder="Qué cambió para el cliente. Solo resultados comprobables." className={campo} />
+        </fieldset>
 
         <div>
           <label htmlFor="tecnologias" className="font-semibold">Tecnologías</label>

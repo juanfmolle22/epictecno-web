@@ -21,6 +21,9 @@ const normalizar = (p: Fila): ProyectoVista => ({
   seoTitulo: p.seoTitulo,
   seoDescripcion: p.seoDescripcion,
   descripcion: p.descripcion,
+  reto: p.reto,
+  solucion: p.solucion,
+  resultado: p.resultado,
   imagenUrl: p.imagenUrl,
   imagenCompletaUrl: p.imagenCompletaUrl,
   tecnologias: p.tecnologias,
@@ -49,6 +52,9 @@ function deRespaldo(): ProyectoVista[] {
       urlRepo: null,
       seoTitulo: null,
       seoDescripcion: null,
+      reto: null,
+      solucion: null,
+      resultado: null,
     }),
   );
 }

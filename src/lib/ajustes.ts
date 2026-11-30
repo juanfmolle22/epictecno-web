@@ -5,13 +5,13 @@ import { INSTAGRAM, WHATSAPP_VISIBLE } from "@/content/site";
 
 /** Ajustes del sitio editables desde /admin/ajustes. */
 export const CAMPOS_AJUSTES = {
-  "seo.titulo": "Epictecno | Desarrollo web y programación a medida",
+  "seo.titulo": "Desarrollo web a medida, sistemas e integraciones | Epictecno",
   "seo.descripcion":
-    "Desarrollo web a medida: tiendas online, webs corporativas, sistemas e integraciones. Un equipo de programadores con soporte directo en América y Europa.",
+    "Desarrollamos webs, tiendas online, aplicaciones y sistemas a medida. Integramos APIs y automatizamos procesos para empresas. Cuéntanos tu proyecto.",
   "seo.google": "",
   "seo.bing": "",
   "analitica.ga": "G-W16LWMXD3C", // el que usaba el WordPress anterior
-  "analitica.gtm": "",
+  "analitica.gtm": "GTM-NH86R4V8", // contenedor con GA4 y eventos de conversión
   "analitica.pixel": "",
   "negocio.nombre": "Epictecno",
   "negocio.email": "",

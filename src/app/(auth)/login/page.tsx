@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import { Antispam } from "@/components/Antispam";
 
 const campo =
   "mt-2 w-full rounded-xl border border-input bg-white px-4 py-3 text-tinta focus:border-cobalto";
@@ -14,6 +15,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [turnstile, setTurnstile] = useState("");
+  const [intento, setIntento] = useState(0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,12 +26,20 @@ export default function LoginPage() {
     const result = await signIn("credentials", {
       email,
       password,
+      turnstile,
       redirect: false,
     });
 
     setLoading(false);
 
     if (result?.error) {
+      setIntento((n) => n + 1); // el token del captcha solo vale una vez
+      if (result.code === "captcha") {
+        setError(
+          "No hemos podido comprobar que no eres un robot, o hay demasiados intentos desde tu conexión. Espera un momento y vuelve a probar.",
+        );
+        return;
+      }
       setError(
         "Email o contraseña incorrectos. Tras 5 intentos fallidos la cuenta se bloquea 15 minutos.",
       );
@@ -68,6 +79,8 @@ export default function LoginPage() {
         className={campo}
         required
       />
+
+      <Antispam onToken={setTurnstile} reinicio={intento} />
 
       {error && (
         <p role="alert" className="mt-5 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">

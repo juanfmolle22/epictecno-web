@@ -35,8 +35,18 @@ const GRUPOS: {
     texto:
       "Solo se cargan cuando el visitante acepta las cookies. Si usas Tag Manager, configura Analytics dentro de él y deja vacío el campo de Analytics para no medir dos veces.",
     campos: [
-      { clave: "analitica.gtm", etiqueta: "Google Tag Manager", ayuda: "Formato GTM-XXXXXXX." },
-      { clave: "analitica.ga", etiqueta: "Google Analytics 4", ayuda: "ID de medición, formato G-XXXXXXXXXX." },
+      {
+        clave: "analitica.gtm",
+        etiqueta: "Google Tag Manager",
+        ayuda:
+          "Formato GTM-XXXXXXX. Con Tag Manager puesto, Analytics se carga desde el contenedor y la web solo envía los eventos (formularios, chat, WhatsApp).",
+      },
+      {
+        clave: "analitica.ga",
+        etiqueta: "Google Analytics 4",
+        ayuda:
+          "ID de medición, formato G-XXXXXXXXXX. Se usa directamente solo si no hay Tag Manager; si lo hay, configúralo dentro del contenedor.",
+      },
       { clave: "analitica.pixel", etiqueta: "Píxel de Meta (Facebook e Instagram)", ayuda: "Solo números." },
     ],
   },

@@ -33,13 +33,13 @@ export function HeroInicio({ total }: Props) {
               Aceptando proyectos nuevos en España, Europa y América
             </p>
             <TitularAnimado
-              texto="Desarrollo web y programación a medida."
-              className="titular mt-6 max-w-3xl text-white"
+              texto="Desarrollo web, sistemas e integraciones a medida para empresas."
+              className="titular mt-6 max-w-3xl text-[clamp(2.4rem,4.6vw,4.1rem)]! text-white"
             />
             <p className="mt-6 max-w-xl text-xl text-white/75">
-              Tiendas online, webs corporativas y sistemas hechos por un equipo
-              que te responde directamente. Rápidos, pensados para móvil y
-              listos para vender.
+              Webs corporativas, tiendas online, software a medida y conexiones
+              entre tus herramientas, hechos por un equipo que te responde
+              directamente.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a

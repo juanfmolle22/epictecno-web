@@ -4,6 +4,7 @@ import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useState } from "react";
 import { TarjetaProyecto } from "@/components/TarjetaProyecto";
 import { SERVICIOS, type TipoId } from "@/content/site";
+import { medir } from "@/lib/medir";
 import type { ProyectoVista } from "@/lib/proyecto-vista";
 
 export function Portafolio({ proyectos }: { proyectos: ProyectoVista[] }) {
@@ -40,7 +41,10 @@ export function Portafolio({ proyectos }: { proyectos: ProyectoVista[] }) {
             key={s.id}
             type="button"
             aria-pressed={filtro === s.id}
-            onClick={() => setFiltro(s.id)}
+            onClick={() => {
+              setFiltro(s.id);
+              medir("filtro_portafolio", { categoria: s.id });
+            }}
             className={chip}
           >
             {s.titulo}

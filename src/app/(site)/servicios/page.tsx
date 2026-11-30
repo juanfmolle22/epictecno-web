@@ -4,13 +4,15 @@ import { Check } from "lucide-react";
 import { Cierre } from "@/components/Cierre";
 import { Esquema } from "@/components/Esquema";
 import { JsonLd } from "@/components/JsonLd";
-import { SERVICIOS, URL_SITIO, wa } from "@/content/site";
+import Link from "next/link";
+import { SERVICIOS, URL_SITIO, rutaServicio, wa } from "@/content/site";
+import { PAGINAS_SERVICIO } from "@/content/paginas-servicio";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/servicios" },
-  title: "Servicios de desarrollo web y programación",
+  title: "Servicios de desarrollo web a medida, software e integraciones",
   description:
-    "Tiendas online, webs corporativas, aplicaciones a medida, integraciones con APIs y mantenimiento. Qué incluye cada servicio y con qué tecnologías trabajamos.",
+    "Desarrollo web a medida para empresas: tiendas online, webs corporativas, software a medida, integraciones con APIs, WordPress y mantenimiento. Qué incluye cada servicio.",
 };
 
 export default function ServiciosPage() {
@@ -21,7 +23,8 @@ export default function ServiciosPage() {
           "@context": "https://schema.org",
           "@graph": SERVICIOS.map((s) => ({
             "@type": "Service",
-            "@id": `${URL_SITIO}/servicios#${s.id}`,
+            "@id": `${URL_SITIO}${rutaServicio(s)}#servicio`,
+            url: `${URL_SITIO}${rutaServicio(s)}`,
             name: s.titulo,
             description: s.detalle,
             serviceType: s.titulo,
@@ -31,20 +34,21 @@ export default function ServiciosPage() {
         }}
       />
       <section className="contenedor pb-10 pt-12 md:pt-20">
-        <TitularAnimado texto="Servicios de desarrollo web." className="titular max-w-4xl" />
+        <TitularAnimado texto="Servicios de desarrollo web a medida." className="titular max-w-4xl" />
         <p className="mt-6 max-w-2xl text-xl text-tinta-suave">
-          Cinco formas de trabajar contigo. Si tu proyecto mezcla varias, lo
-          tratamos como uno solo, con un único interlocutor.
+          Webs, tiendas, software e integraciones para empresas. Si tu proyecto
+          mezcla varias cosas, lo tratamos como uno solo, con un único
+          interlocutor.
         </p>
         <ul className="mt-8 flex flex-wrap gap-2">
-          {SERVICIOS.map((s) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
+          {PAGINAS_SERVICIO.map((p) => (
+            <li key={p.slug}>
+              <Link
+                href={`/servicios/${p.slug}`}
                 className="inline-flex min-h-11 items-center rounded-full border border-tinta/20 bg-white px-4 py-2 font-medium hover:border-tinta"
               >
-                {s.titulo}
-              </a>
+                {p.nombre}
+              </Link>
             </li>
           ))}
         </ul>
@@ -58,7 +62,9 @@ export default function ServiciosPage() {
             className="grid scroll-mt-28 gap-8 border-t border-tinta py-14 md:py-20 lg:grid-cols-2 lg:gap-16"
           >
             <div className={i % 2 === 1 ? "lg:order-2" : undefined}>
-              <h2 className="subtitular">{s.titulo}</h2>
+              <h2 className="subtitular">
+                <Link href={rutaServicio(s)} className="hover:text-cobalto">{s.titulo}</Link>
+              </h2>
               <p className="mt-5 text-lg">{s.detalle}</p>
               <h3 className="mt-8 font-body text-base font-semibold tracking-normal text-tinta-suave">
                 Qué incluye
@@ -81,14 +87,19 @@ export default function ServiciosPage() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={wa(s.mensaje)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="boton mt-8 bg-cobalto text-white hover:bg-cobalto-oscuro"
-              >
-                Pedir presupuesto
-              </a>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href={rutaServicio(s)} className="boton bg-tinta text-white hover:bg-cobalto">
+                  Ver el servicio completo
+                </Link>
+                <a
+                  href={wa(s.mensaje)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="boton border border-tinta/25 hover:bg-white"
+                >
+                  Pedir presupuesto
+                </a>
+              </div>
             </div>
             <Esquema tipo={s.id} className="self-start lg:sticky lg:top-28" />
           </section>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NAV, SERVICIOS, wa } from "@/content/site";
+import { NAV, wa } from "@/content/site";
+import { PAGINAS_SERVICIO } from "@/content/paginas-servicio";
 import { CambiarCookies } from "@/components/Consentimiento";
 import { redes, type Ajustes } from "@/lib/ajustes";
 
@@ -25,10 +26,10 @@ export function Footer({ ajustes }: { ajustes: Ajustes }) {
         <div>
           <p className="text-sm font-semibold text-white/60">Servicios</p>
           <ul className="mt-4 space-y-2.5">
-            {SERVICIOS.map((s) => (
-              <li key={s.id}>
-                <Link href={`/servicios#${s.id}`} className="hover:underline">
-                  {s.titulo}
+            {PAGINAS_SERVICIO.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/servicios/${s.slug}`} className="hover:underline">
+                  {s.nombre}
                 </Link>
               </li>
             ))}

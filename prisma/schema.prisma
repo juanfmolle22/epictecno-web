@@ -29,6 +29,9 @@ model Proyecto {
   seoTitulo         String? // título para Google; si falta se genera
   seoDescripcion    String? // descripción para Google; si falta se usa el resumen
   descripcion       String
+  reto              String? // caso de éxito: punto de partida del cliente
+  solucion          String? // caso de éxito: qué se hizo
+  resultado         String? // caso de éxito: resultados comprobables
   imagenUrl         String? // portada 4:3
   imagenCompletaUrl String? // captura de página completa
   tecnologias       String[] // ej: ["Next.js", "Prisma", "PostgreSQL"]
@@ -55,4 +58,35 @@ model Ajuste {
   clave     String   @id
   valor     String
   updatedAt DateTime @updatedAt
+}
+
+/// Conversaciones del chat de la web. El visitante se identifica con un
+/// token aleatorio que guarda su navegador; aquí solo se guarda su hash.
+model Conversacion {
+  id             String        @id @default(cuid())
+  tokenHash      String        @unique
+  nombre         String        @default("")
+  email          String        @default("")
+  tema           String        @default("")
+  pagina         String        @default("")
+  abierta        Boolean       @default(true)
+  noLeidas       Int           @default(0) // mensajes del visitante sin leer en el panel
+  vistoVisitante DateTime      @default(now()) // última vez que su navegador consultó el chat
+  avisoEquipo    DateTime? // último aviso por email al equipo
+  ultimoMensaje  DateTime      @default(now())
+  createdAt      DateTime      @default(now())
+  mensajes       MensajeChat[]
+
+  @@index([ultimoMensaje])
+}
+
+model MensajeChat {
+  id             String       @id @default(cuid())
+  conversacionId String
+  conversacion   Conversacion @relation(fields: [conversacionId], references: [id], onDelete: Cascade)
+  autor          String // visitante | equipo | bot
+  texto          String
+  createdAt      DateTime     @default(now())
+
+  @@index([conversacionId, createdAt])
 }

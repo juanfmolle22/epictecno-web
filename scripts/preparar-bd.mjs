@@ -187,6 +187,40 @@ try {
     completados++;
   }
   if (completados) console.log(`[preparar-bd] Imágenes asignadas a ${completados} proyectos.`);
+
+  // 3. Títulos y descripción de la auditoría SEO (nov. 2026): se cambian solo si
+  //    siguen los textos por defecto anteriores, nunca si se editaron a mano.
+  const ANTERIORES = {
+    "seo.titulo": "Epictecno | Desarrollo web y programación a medida",
+    "seo.descripcion":
+      "Desarrollo web a medida: tiendas online, webs corporativas, sistemas e integraciones. Un equipo de programadores con soporte directo en América y Europa.",
+  };
+  const NUEVOS = {
+    "seo.titulo": "Desarrollo web a medida, sistemas e integraciones | Epictecno",
+    "seo.descripcion":
+      "Desarrollamos webs, tiendas online, aplicaciones y sistemas a medida. Integramos APIs y automatizamos procesos para empresas. Cuéntanos tu proyecto.",
+  };
+  for (const [clave, anterior] of Object.entries(ANTERIORES)) {
+    const r = await prisma.ajuste.updateMany({ where: { clave, valor: anterior }, data: { valor: NUEVOS[clave] } });
+    if (r.count) console.log(`[preparar-bd] ${clave} actualizado.`);
+  }
+
+  // 4. Contenedor de Google Tag Manager: se rellena una vez si el campo está vacío.
+  //    El contenedor (publicado el 30/11/2026) ya incluye GA4 G-W16LWMXD3C.
+  const GTM = "GTM-NH86R4V8";
+  const MARCA_GTM = "configuracion-gtm-v1";
+  if (GTM.startsWith("GTM-") && !(await prisma.ajuste.findUnique({ where: { clave: MARCA_GTM } }))) {
+    const actual = await prisma.ajuste.findUnique({ where: { clave: "analitica.gtm" } });
+    if (!actual?.valor) {
+      await prisma.ajuste.upsert({
+        where: { clave: "analitica.gtm" },
+        update: { valor: GTM },
+        create: { clave: "analitica.gtm", valor: GTM },
+      });
+      console.log(`[preparar-bd] Tag Manager ${GTM} activado.`);
+    }
+    await prisma.ajuste.create({ data: { clave: MARCA_GTM, valor: new Date().toISOString() } });
+  }
 } finally {
   await prisma.$disconnect();
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { Esquema } from "@/components/Esquema";
-import { SERVICIOS, wa, type TipoId } from "@/content/site";
+import { SERVICIOS, rutaServicio, wa, type TipoId } from "@/content/site";
 
 /** Selector de la portada: eliges qué necesitas y el boceto se recoloca. */
 export function Lanzador() {
@@ -64,7 +64,7 @@ export function Lanzador() {
               Pedir presupuesto
             </a>
             <Link
-              href={`/servicios#${servicio.id}`}
+              href={rutaServicio(servicio)}
               className="boton border border-tinta/25 hover:bg-papel"
             >
               Ver el servicio

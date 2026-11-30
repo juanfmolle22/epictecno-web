@@ -21,6 +21,8 @@ export type TipoId = "tienda" | "web" | "sistema" | "integracion" | "mejora";
 
 export type Servicio = {
   id: TipoId;
+  /** URL de su página: /servicios/<slug> */
+  slug: string;
   /** Texto del selector de la home: completa la frase "Necesito…" */
   necesito: string;
   titulo: string;
@@ -36,6 +38,7 @@ export type Servicio = {
 export const SERVICIOS: Servicio[] = [
   {
     id: "tienda",
+    slug: "tiendas-online",
     necesito: "una tienda online",
     titulo: "Tiendas online",
     singular: "tienda online",
@@ -55,6 +58,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "web",
+    slug: "paginas-web-corporativas",
     necesito: "una web para mi negocio",
     titulo: "Webs corporativas y landing pages",
     singular: "sitio web corporativo",
@@ -74,6 +78,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "sistema",
+    slug: "software-a-medida",
     necesito: "un sistema a medida",
     titulo: "Aplicaciones y sistemas a medida",
     singular: "desarrollo a medida",
@@ -93,6 +98,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "integracion",
+    slug: "integraciones-api-automatizacion",
     necesito: "conectar mis herramientas",
     titulo: "Integraciones y APIs",
     singular: "integración",
@@ -112,6 +118,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "mejora",
+    slug: "mantenimiento-web",
     necesito: "mejorar la web que ya tengo",
     titulo: "Mantenimiento, migraciones y mejoras",
     singular: "proyecto de mejora web",
@@ -130,6 +137,9 @@ export const SERVICIOS: Servicio[] = [
     mensaje: "Hola Epictecno, quiero mejorar la web que ya tengo. Os cuento:",
   },
 ];
+
+/** Ruta de la página de un servicio. */
+export const rutaServicio = (s: Pick<Servicio, "slug">) => `/servicios/${s.slug}`;
 
 export const PROCESO = [
   {

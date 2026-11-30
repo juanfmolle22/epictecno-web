@@ -1,10 +1,14 @@
 import { Plus } from "lucide-react";
 import { PREGUNTAS } from "@/content/site";
 
-export function PreguntasFrecuentes() {
+export function PreguntasFrecuentes({
+  preguntas = PREGUNTAS,
+}: {
+  preguntas?: { pregunta: string; respuesta: string }[];
+}) {
   return (
     <div className="divide-y divide-bruma border-y border-tinta">
-      {PREGUNTAS.map((p) => (
+      {preguntas.map((p) => (
         <details key={p.pregunta} className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
             <h3 className="text-xl font-semibold md:text-2xl">{p.pregunta}</h3>

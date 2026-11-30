@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { URL_SITIO } from "@/content/site";
+import { PAGINAS_SERVICIO } from "@/content/paginas-servicio";
 import { getProyectos } from "@/lib/proyectos";
 
 export const revalidate = 3600;
@@ -8,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const rutas = [
     { ruta: "", prioridad: 1 },
     { ruta: "/servicios", prioridad: 0.9 },
+    ...PAGINAS_SERVICIO.map((p) => ({ ruta: `/servicios/${p.slug}`, prioridad: 0.8 })),
     { ruta: "/portfolio", prioridad: 0.9 },
     { ruta: "/nosotros", prioridad: 0.6 },
     { ruta: "/contacto", prioridad: 0.7 },

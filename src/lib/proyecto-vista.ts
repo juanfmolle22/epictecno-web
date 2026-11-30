@@ -12,6 +12,9 @@ export type ProyectoVista = {
   seoTitulo: string | null;
   seoDescripcion: string | null;
   descripcion: string;
+  reto: string | null;
+  solucion: string | null;
+  resultado: string | null;
   imagenUrl: string | null;
   imagenCompletaUrl: string | null;
   tecnologias: string[];

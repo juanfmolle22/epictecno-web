@@ -1,7 +1,13 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { dentroDelLimite, ipCliente, verificarTurnstile } from "@/lib/antispam";
+
+/** El login devuelve `code: "captcha"` para que la página muestre un aviso propio. */
+class CaptchaFallido extends CredentialsSignin {
+  code = "captcha";
+}
 
 const MAX_INTENTOS = 5;
 const MINUTOS_BLOQUEO = 15;
@@ -18,6 +24,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       credentials: {
         email: {},
         password: {},
+        turnstile: {},
       },
       authorize: async (credentials) => {
         const email = String(credentials?.email ?? "").trim().toLowerCase();
@@ -25,6 +32,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         if (!email || !password || email.length > 200 || password.length > 200) {
           return null;
+        }
+
+        // Antes de tocar la base de datos: límite por IP y captcha.
+        const ip = await ipCliente();
+        if (!dentroDelLimite(`login:${ip}`, 20, 15 * 60)) throw new CaptchaFallido();
+        if (!(await verificarTurnstile(String(credentials?.turnstile ?? ""), ip))) {
+          throw new CaptchaFallido();
         }
 
         const usuario = await prisma.usuario.findFirst({

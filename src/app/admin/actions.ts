@@ -84,6 +84,9 @@ export async function guardarProyecto(
   const descripcion = texto(fd, "descripcion", 5000);
   const seoTitulo = texto(fd, "seoTitulo", 70);
   const seoDescripcion = texto(fd, "seoDescripcion", 170);
+  const reto = texto(fd, "reto", 2000);
+  const solucion = texto(fd, "solucion", 2000);
+  const resultado = texto(fd, "resultado", 2000);
   const urlDemo = texto(fd, "urlDemo", 300);
   const urlRepo = texto(fd, "urlRepo", 300);
   const orden = Number.parseInt(texto(fd, "orden", 6), 10);
@@ -127,6 +130,9 @@ export async function guardarProyecto(
       .slice(0, 12),
     seoTitulo: seoTitulo || null,
     seoDescripcion: seoDescripcion || null,
+    reto: reto || null,
+    solucion: solucion || null,
+    resultado: resultado || null,
     urlDemo: urlDemo || null,
     urlRepo: urlRepo || null,
     destacado: fd.get("destacado") === "on",
@@ -242,4 +248,22 @@ export async function guardarAjustes(
   );
   revalidatePath("/", "layout");
   return { guardado: true };
+}
+
+// ---------- Chat ----------
+
+export async function alternarChatAbierto(id: string) {
+  await exigirAdmin();
+  const c = await prisma.conversacion.findUnique({ where: { id }, select: { abierta: true } });
+  if (!c) return;
+  await prisma.conversacion.update({ where: { id }, data: { abierta: !c.abierta } });
+  revalidatePath("/admin/chat");
+  revalidatePath(`/admin/chat/${id}`);
+}
+
+export async function eliminarChat(id: string) {
+  await exigirAdmin();
+  await prisma.conversacion.delete({ where: { id } }).catch(() => null);
+  revalidatePath("/admin/chat");
+  redirect("/admin/chat");
 }

@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Antispam } from "@/components/Antispam";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [turnstile, setTurnstile] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -14,7 +16,7 @@ export default function ForgotPasswordPage() {
     await fetch("/api/forgot-password", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, turnstile }),
     }).catch(() => null);
     setLoading(false);
     setEnviado(true);
@@ -44,6 +46,7 @@ export default function ForgotPasswordPage() {
             className="mt-2 w-full rounded-xl border border-input bg-white px-4 py-3 text-tinta focus:border-cobalto"
             required
           />
+          <Antispam onToken={setTurnstile} />
           <button
             type="submit"
             disabled={loading}

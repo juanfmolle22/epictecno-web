@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Boxes, Gauge, LayoutTemplate, Plug, ShoppingBag } from "lucide-react";
 import { Revelar } from "@/components/Revelar";
-import { SERVICIOS, type TipoId } from "@/content/site";
+import { SERVICIOS, rutaServicio, type TipoId } from "@/content/site";
 
 const ICONOS: Record<TipoId, React.ComponentType<{ className?: string }>> = {
   tienda: ShoppingBag,
@@ -21,7 +21,7 @@ export function TarjetasServicios() {
           <li key={s.id} className={grande ? "lg:col-span-3" : "lg:col-span-2"}>
             <Revelar retraso={i * 0.06} className="h-full">
               <Link
-                href={`/servicios#${s.id}`}
+                href={rutaServicio(s)}
                 className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-7 ring-1 ring-bruma transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px_rgba(43,75,255,0.55)] hover:ring-cobalto md:p-8"
               >
                 <span

@@ -32,6 +32,16 @@ export default async function PoliticaCookiesPage() {
         publicidad, y no necesitan tu consentimiento.
       </p>
 
+      <h2 className="mt-10 text-2xl font-semibold">Chat y protección contra spam</h2>
+      <p className="mt-3">
+        El chat guarda en tu navegador (almacenamiento local) un identificador aleatorio para
+        que puedas seguir tu conversación si vuelves. Los datos que escribes en el chat (tu
+        nombre, tu email si lo dejas y tus mensajes) solo se usan para responderte. Los
+        formularios y el chat usan Cloudflare Turnstile para comprobar que no eres un robot;
+        es un servicio técnico necesario para la seguridad, no se usa para publicidad y no
+        requiere consentimiento.
+      </p>
+
       <h2 className="mt-10 text-2xl font-semibold">Cookies de medición y publicidad</h2>
       {terceros.length > 0 ? (
         <>

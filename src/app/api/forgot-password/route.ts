@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { resend } from "@/lib/resend";
 import { sha256 } from "@/lib/seguridad";
 import { URL_SITIO } from "@/content/site";
+import { dentroDelLimite, ipCliente, verificarTurnstile } from "@/lib/antispam";
 
 /**
  * Dirección a la que apunta el enlace del correo: la misma versión desde la
@@ -27,6 +28,15 @@ export async function POST(request: Request) {
   // Por seguridad, respondemos "ok" siempre, exista o no el email
   // (así nadie puede usar este endpoint para adivinar qué emails están registrados)
   if (!email || email.length > 200) return NextResponse.json({ ok: true });
+
+  // Captcha y límite por IP antes de consultar la base de datos.
+  const ip = await ipCliente();
+  if (
+    !dentroDelLimite(`recuperar:${ip}`, 5, 15 * 60) ||
+    !(await verificarTurnstile(String(body?.turnstile ?? ""), ip))
+  ) {
+    return NextResponse.json({ ok: true });
+  }
 
   const usuario = await prisma.usuario.findFirst({
     where: { email: { equals: email, mode: "insensitive" } },

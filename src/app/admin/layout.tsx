@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cerrarSesion } from "./actions";
 import { exigirAdmin } from "@/lib/sesion";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
   title: { default: "Panel", template: "%s | Panel Epictecno" },
@@ -13,6 +14,10 @@ export default async function AdminLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const usuario = await exigirAdmin();
+  const sinLeer = await prisma.conversacion
+    .aggregate({ _sum: { noLeidas: true } })
+    .then((r) => r._sum.noLeidas ?? 0)
+    .catch(() => 0);
 
   return (
     <>
@@ -31,11 +36,20 @@ export default async function AdminLayout({
             <Link href="/admin" className="rounded-full px-4 py-2 font-medium hover:bg-papel">
               Proyectos
             </Link>
+            <Link href="/admin/chat" className="flex items-center gap-2 rounded-full px-4 py-2 font-medium hover:bg-papel">
+              Chat
+              {sinLeer > 0 && (
+                <span className="grid min-w-6 place-items-center rounded-full bg-llama px-1.5 text-sm font-bold">
+                  {sinLeer}
+                  <span className="sr-only"> sin leer</span>
+                </span>
+              )}
+            </Link>
             <Link href="/admin/mensajes" className="rounded-full px-4 py-2 font-medium hover:bg-papel">
               Mensajes
             </Link>
             <Link href="/admin/ajustes" className="rounded-full px-4 py-2 font-medium hover:bg-papel">
-              Ajustes SEO
+              Ajustes y medición
             </Link>
             <Link href="/" className="rounded-full px-4 py-2 font-medium hover:bg-papel">
               Ver la web

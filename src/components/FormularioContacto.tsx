@@ -1,8 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { enviarMensaje, type EstadoContacto } from "@/app/(site)/contacto/actions";
 import { SERVICIOS } from "@/content/site";
+import { Antispam } from "@/components/Antispam";
+import { medir } from "@/lib/medir";
 
 const inicial: EstadoContacto = { estado: "inicial" };
 
@@ -11,6 +13,10 @@ const campo =
 
 export function FormularioContacto() {
   const [estado, accion, enviando] = useActionState(enviarMensaje, inicial);
+
+  useEffect(() => {
+    if (estado.estado === "enviado") medir("generate_lead", { canal: "formulario_contacto" });
+  }, [estado]);
 
   if (estado.estado === "enviado") {
     return (
@@ -108,10 +114,7 @@ export function FormularioContacto() {
         )}
       </div>
 
-      <div aria-hidden className="absolute -left-[9999px]">
-        <label htmlFor="empresa_web">No rellenes este campo</label>
-        <input id="empresa_web" name="empresa_web" tabIndex={-1} autoComplete="off" />
-      </div>
+      <Antispam reinicio={estado} />
 
       {estado.mensaje && (
         <p role="alert" className="mt-6 rounded-xl bg-destructive/10 px-4 py-3 text-destructive">
