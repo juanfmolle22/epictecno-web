@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75],
+    qualities: [60, 75],
     // Las capturas cambian poco: 30 días de caché para las versiones optimizadas.
     minimumCacheTTL: 2592000,
     // Imágenes subidas desde el panel a Vercel Blob.

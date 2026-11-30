@@ -61,8 +61,10 @@ export function CapturaProyecto({
           alt={alt}
           width={1200}
           height={900}
-          sizes="(max-width: 1024px) 100vw, 720px"
+          sizes="(max-width: 1024px) calc(100vw - 2.5rem), 720px"
+          quality={60}
           preload
+          fetchPriority="high"
           className="h-auto w-full"
         />
       )}
