@@ -193,7 +193,7 @@ a:focus-visible .captura-recorrido {
   }
 }
 .palabra-sube {
-  animation: palabra-sube 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: palabra-sube 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Bloques que aparecen al hacer scroll (sin JavaScript) */
@@ -214,4 +214,9 @@ a:focus-visible .captura-recorrido {
   .revelar {
     animation: none;
   }
+}
+
+/* Aviso de cookies: viene en el HTML y se oculta si ya hay decisión guardada */
+html[data-cookies] .aviso-cookies {
+  display: none;
 }

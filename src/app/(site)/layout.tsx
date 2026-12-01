@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -15,7 +16,12 @@ export default async function SiteLayout({
   const ajustes = await getAjustes();
   return (
     <>
-      <JsonLd datos={{ "@context": "https://schema.org", "@graph": schemaOrganizacion(ajustes) }} />
+      <JsonLd
+        datos={{
+          "@context": "https://schema.org",
+          "@graph": schemaOrganizacion(ajustes),
+        }}
+      />
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-tinta focus:px-4 focus:py-2 focus:text-white"
@@ -23,14 +29,22 @@ export default async function SiteLayout({
         Saltar al contenido
       </a>
       <Movimiento>
-        <Navbar />
+        <Suspense>
+          <Navbar />
+        </Suspense>
         <main id="contenido">{children}</main>
         <Footer ajustes={ajustes} />
-        <ChatDiferido />
+        <Suspense>
+          <ChatDiferido />
+        </Suspense>
       </Movimiento>
-      <WhatsAppFlotante />
-      <MedicionClics />
-      <Consentimiento ids={seguimiento(ajustes)} />
+      <Suspense>
+        <WhatsAppFlotante />
+        <MedicionClics />
+      </Suspense>
+      <Suspense>
+        <Consentimiento ids={seguimiento(ajustes)} />
+      </Suspense>
     </>
   );
 }

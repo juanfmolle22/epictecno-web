@@ -37,5 +37,8 @@ export function decidir(valor: Decision) {
   } catch {
     // Sin almacenamiento la decisión dura lo que la visita.
   }
+  // El aviso se oculta por CSS con este atributo (ver SCRIPT_DECISION).
+  if (valor) document.documentElement.dataset.cookies = valor;
+  else delete document.documentElement.dataset.cookies;
   window.dispatchEvent(new Event(EVENTO));
 }

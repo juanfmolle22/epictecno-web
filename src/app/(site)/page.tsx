@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CarruselProyectos } from "@/components/CarruselProyectos";
@@ -34,7 +35,10 @@ export default async function Home() {
   const proyectos = await getProyectos();
   const conImagen = proyectos.filter((p) => p.imagenUrl);
   const marcados = conImagen.filter((p) => p.destacado);
-  const carrusel = [...marcados, ...conImagen.filter((p) => !p.destacado)].slice(0, 9);
+  const carrusel = [
+    ...marcados,
+    ...conImagen.filter((p) => !p.destacado),
+  ].slice(0, 9);
 
   return (
     <>
@@ -68,19 +72,41 @@ export default async function Home() {
         }}
       />
 
-      <HeroInicio total={proyectos.length} />
+      <Suspense>
+        <HeroInicio total={proyectos.length} />
+      </Suspense>
 
-      <section aria-labelledby="titulo-cifras" className="contenedor relative z-10 -mt-10 md:-mt-14">
-        <h2 id="titulo-cifras" className="sr-only">Epictecno en cifras</h2>
+      <section
+        aria-labelledby="titulo-cifras"
+        className="contenedor relative z-10 -mt-10 md:-mt-14"
+      >
+        <h2 id="titulo-cifras" className="sr-only">
+          Epictecno en cifras
+        </h2>
         <Revelar>
-          <Cifras
-            cifras={[
-              { valor: proyectos.length, texto: "proyectos publicados en el portafolio" },
-              { valor: PAISES.length, texto: `países con clientes: ${PAISES.join(", ")}` },
-              { valor: SERVICIOS.length, texto: "servicios, de la landing al sistema a medida" },
-              { valor: TECNOLOGIAS.length, sufijo: "+", texto: "plataformas y lenguajes que dominamos" },
-            ]}
-          />
+          <Suspense>
+            <Cifras
+              cifras={[
+                {
+                  valor: proyectos.length,
+                  texto: "proyectos publicados en el portafolio",
+                },
+                {
+                  valor: PAISES.length,
+                  texto: `países con clientes: ${PAISES.join(", ")}`,
+                },
+                {
+                  valor: SERVICIOS.length,
+                  texto: "servicios, de la landing al sistema a medida",
+                },
+                {
+                  valor: TECNOLOGIAS.length,
+                  sufijo: "+",
+                  texto: "plataformas y lenguajes que dominamos",
+                },
+              ]}
+            />
+          </Suspense>
         </Revelar>
       </section>
 
@@ -89,7 +115,10 @@ export default async function Home() {
           <h2 className="subtitular max-w-2xl">
             Servicios de desarrollo web, de la primera página al último pedido.
           </h2>
-          <Link href="/servicios" className="boton border border-tinta/25 hover:bg-white">
+          <Link
+            href="/servicios"
+            className="boton border border-tinta/25 hover:bg-white"
+          >
             Ver todos los servicios
           </Link>
         </Revelar>
@@ -106,7 +135,9 @@ export default async function Home() {
             </h2>
           </Revelar>
           <div className="mt-10">
-            <Lanzador />
+            <Suspense>
+              <Lanzador />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -114,13 +145,20 @@ export default async function Home() {
       {carrusel.length > 0 && (
         <section className="contenedor py-20 md:py-28">
           <Revelar className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="subtitular max-w-2xl">Proyectos web que hemos desarrollado.</h2>
-            <Link href="/portfolio" className="boton border border-tinta/25 hover:bg-white">
+            <h2 className="subtitular max-w-2xl">
+              Proyectos web que hemos desarrollado.
+            </h2>
+            <Link
+              href="/portfolio"
+              className="boton border border-tinta/25 hover:bg-white"
+            >
               Ver los {proyectos.length} proyectos
             </Link>
           </Revelar>
           <div className="mt-12">
-            <CarruselProyectos proyectos={carrusel.map(aTarjeta)} />
+            <Suspense>
+              <CarruselProyectos proyectos={carrusel.map(aTarjeta)} />
+            </Suspense>
           </div>
         </section>
       )}
@@ -139,8 +177,14 @@ export default async function Home() {
           <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {PROCESO.map((paso, i) => (
               <li key={paso.titulo}>
-                <Revelar retraso={i * 0.1} className="border-t border-white/25 pt-5">
-                  <span aria-hidden className="font-display text-5xl font-bold text-[#8fa2ff]">
+                <Revelar
+                  retraso={i * 0.1}
+                  className="border-t border-white/25 pt-5"
+                >
+                  <span
+                    aria-hidden
+                    className="font-display text-5xl font-bold text-[#8fa2ff]"
+                  >
                     {i + 1}
                   </span>
                   <h3 className="mt-4 text-2xl font-semibold">{paso.titulo}</h3>
@@ -154,12 +198,17 @@ export default async function Home() {
 
       <section className="contenedor py-20 md:py-28">
         <Revelar>
-          <h2 className="subtitular max-w-3xl">Por qué trabajar con Epictecno.</h2>
+          <h2 className="subtitular max-w-3xl">
+            Por qué trabajar con Epictecno.
+          </h2>
         </Revelar>
         <ul className="mt-12 grid gap-5 md:grid-cols-2">
           {COMPROMISOS.map((c, i) => (
             <li key={c.titulo}>
-              <Revelar retraso={i * 0.08} className="h-full rounded-3xl bg-white p-7 ring-1 ring-bruma md:p-9">
+              <Revelar
+                retraso={i * 0.08}
+                className="h-full rounded-3xl bg-white p-7 ring-1 ring-bruma md:p-9"
+              >
                 <h3 className="text-2xl font-semibold">{c.titulo}</h3>
                 <p className="mt-3 text-tinta-suave">{c.texto}</p>
               </Revelar>

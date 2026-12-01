@@ -18,7 +18,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 md:px-5">
-      <div className="overflow-hidden rounded-[1.75rem] bg-tinta/95 text-white shadow-[0_14px_40px_-18px_rgba(16,22,47,0.55)] ring-1 ring-white/10 backdrop-blur-md">
+      <div className="overflow-hidden rounded-[1.75rem] bg-tinta text-white shadow-[0_14px_40px_-18px_rgba(16,22,47,0.55)] ring-1 ring-white/10">
         <nav
           aria-label="Principal"
           className="contenedor flex h-[4.5rem] items-center justify-between gap-6"

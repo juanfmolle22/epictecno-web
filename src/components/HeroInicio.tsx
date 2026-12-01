@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { MotionConfig } from "motion/react";
+import { Suspense } from "react";
 import { TitularAnimado } from "@/components/TitularAnimado";
 import { wa } from "@/content/site";
 import { Lampara } from "@/components/Lampara";
@@ -11,7 +9,7 @@ type Props = { total: number };
 export function HeroInicio({ total }: Props) {
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <section className="relative mx-3 mt-3 overflow-hidden rounded-[2rem] bg-tinta text-white md:mx-5 md:rounded-[2.75rem]">
         {/* Resplandor de fondo */}
         <div
@@ -48,9 +46,11 @@ export function HeroInicio({ total }: Props) {
             </div>
           </div>
 
-          <Lampara />
+          <Suspense>
+            <Lampara />
+          </Suspense>
         </div>
       </section>
-    </MotionConfig>
+    </>
   );
 }

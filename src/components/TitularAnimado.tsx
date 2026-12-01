@@ -19,7 +19,7 @@ export function TitularAnimado({
         <Fragment key={i}>
           {i > 0 && " "}
           <span aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-            <span className="palabra-sube inline-block" style={{ animationDelay: `${i * 0.07}s` }}>
+            <span className="palabra-sube inline-block" style={{ animationDelay: `${i * 0.04}s` }}>
               {palabra}
             </span>
           </span>

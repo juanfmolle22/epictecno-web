@@ -227,9 +227,15 @@ function ConoLuz({
 }) {
   const [w, h] = e.vb;
   return (
-    <svg
+    // El parpadeo anima la opacidad del <svg> entero (una capa propia en la
+    // GPU), así el desenfoque del haz se pinta una vez y no en cada fotograma.
+    <motion.svg
+      key={clave}
       viewBox={`0 0 ${w} ${h}`}
       aria-hidden
+      initial={{ opacity: 0 }}
+      animate={destello}
+      style={{ willChange: "opacity" }}
       className={`pointer-events-none absolute inset-0 z-20 size-full overflow-visible mix-blend-screen ${className}`}
     >
       <defs>
@@ -244,17 +250,10 @@ function ConoLuz({
       </defs>
       <GAnim t={grupo}>
         <GAnim t={cono}>
-          <motion.polygon
-            key={clave}
-            points={e.cono}
-            fill={`url(#haz-${id})`}
-            filter={`url(#suave-${id})`}
-            initial={{ opacity: 0 }}
-            animate={destello}
-          />
+          <polygon points={e.cono} fill={`url(#haz-${id})`} filter={`url(#suave-${id})`} />
         </GAnim>
       </GAnim>
-    </svg>
+    </motion.svg>
   );
 }
 

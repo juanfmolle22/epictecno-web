@@ -25,8 +25,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${hanken.variable} ${bricolage.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="es" className={`${hanken.variable} ${bricolage.variable}`} suppressHydrationWarning>
+      <body className="antialiased">
+        {/* Marca la decisión de cookies antes de pintar para no mostrar el aviso de más. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var c=localStorage.getItem("epictecno-cookies");if(c==="aceptado"||c==="rechazado")document.documentElement.dataset.cookies=c}catch(e){}`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

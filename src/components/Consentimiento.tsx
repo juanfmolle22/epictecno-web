@@ -12,7 +12,9 @@ import type { Seguimiento } from "@/lib/ajustes";
 export function Consentimiento({ ids }: { ids: Seguimiento }) {
   const decision = useDecision();
   const hayMedicion = !!(ids.ga || ids.gtm || ids.pixel);
-  if (!hayMedicion || decision === "pendiente") return null;
+  if (!hayMedicion) return null;
+  // "pendiente" = servidor e hidratación: el aviso va en el HTML desde el
+  // principio y, si ya había decisión, el CSS lo oculta antes de pintarse.
 
   if (decision === "aceptado") return <Etiquetas ids={ids} />;
   if (decision === "rechazado") return null;
@@ -20,7 +22,7 @@ export function Consentimiento({ ids }: { ids: Seguimiento }) {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-tinta p-5 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/15 sm:inset-x-auto sm:left-5 sm:bottom-24 sm:max-w-md md:left-7 md:bottom-28"
+      className="aviso-cookies fixed inset-x-3 bottom-3 z-50 rounded-2xl bg-tinta p-5 text-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-1 ring-white/15 sm:inset-x-auto sm:left-5 sm:bottom-24 sm:max-w-md md:left-7 md:bottom-28"
     >
       <p className="font-semibold">¿Nos dejas medir las visitas?</p>
       <p className="mt-2 text-sm text-white/75">
