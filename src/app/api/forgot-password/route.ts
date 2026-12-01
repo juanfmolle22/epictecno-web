@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { resend } from "@/lib/resend";
 import { sha256 } from "@/lib/seguridad";
 import { URL_SITIO } from "@/content/site";
+import { correoRestablecer } from "@/lib/correo";
 import { dentroDelLimite, ipCliente, verificarTurnstile } from "@/lib/antispam";
 
 /**
@@ -66,17 +67,15 @@ export async function POST(request: Request) {
 
   const resetUrl = `${urlBase()}/reset-password/${token}`;
 
+  const correo = correoRestablecer({ nombre: usuario.nombre, url: resetUrl, minutos: MINUTOS_VALIDEZ });
   await resend.emails.send({
-    from: "EpicTecno <noreply@epictecno.com>",
+    from: "Epictecno <noreply@epictecno.com>",
     to: usuario.email,
-    subject: "Restablece tu contraseña",
-    html: `
-      <p>Hola ${usuario.nombre},</p>
-      <p>Recibimos una solicitud para restablecer tu contraseña. Este link expira en ${MINUTOS_VALIDEZ} minutos y solo se puede usar una vez:</p>
-      <p><a href="${resetUrl}">${resetUrl}</a></p>
-      <p>Si no fuiste tú, ignora este email.</p>
-    `,
+    subject: correo.asunto,
+    html: correo.html,
+    text: correo.texto,
   });
+
 
   return NextResponse.json({ ok: true });
 }

@@ -2,7 +2,8 @@
 
 import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
-import { SERVICIOS } from "@/content/site";
+import { PROCESO, SERVICIOS } from "@/content/site";
+import { correoContactoCliente, correoContactoEquipo } from "@/lib/correo";
 import { MENSAJES_ANTISPAM, revisarFormulario } from "@/lib/antispam";
 
 export type EstadoContacto = {
@@ -11,9 +12,6 @@ export type EstadoContacto = {
   errores?: Partial<Record<"nombre" | "email" | "mensaje", string>>;
   valores?: { nombre: string; email: string; tipo: string; mensaje: string };
 };
-
-const escapar = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function enviarMensaje(
   _prev: EstadoContacto,
@@ -61,21 +59,37 @@ export async function enviarMensaje(
     };
   }
 
-  // Aviso por email. Si falla, el mensaje ya está guardado.
+  // Correos: aviso al equipo y confirmación al cliente. Si fallan, el mensaje
+  // ya está guardado en el panel.
   const { RESEND_API_KEY, CONTACT_EMAIL } = process.env;
-  if (RESEND_API_KEY && CONTACT_EMAIL) {
-    try {
-      await new Resend(RESEND_API_KEY).emails.send({
-        from: "EpicTecno <noreply@epictecno.com>",
-        to: CONTACT_EMAIL,
-        replyTo: valores.email,
-        subject: `Nuevo contacto de ${valores.nombre}`,
-        html: `<p><strong>${escapar(valores.nombre)}</strong> (${escapar(valores.email)})</p>
-<p>Servicio: ${escapar(etiqueta || "Sin indicar")}</p>
-<p>${escapar(valores.mensaje).replace(/\n/g, "<br>")}</p>`,
-      });
-    } catch (e) {
-      console.error("No se pudo enviar el aviso de contacto", e);
+  if (RESEND_API_KEY) {
+    const resend = new Resend(RESEND_API_KEY);
+    const datos = { nombre: valores.nombre, email: valores.email, servicio: etiqueta, mensaje: valores.mensaje };
+    const equipo = correoContactoEquipo(datos);
+    const cliente = correoContactoCliente(datos, PROCESO);
+    const envios = [
+      CONTACT_EMAIL &&
+        resend.emails.send({
+          from: "Web de Epictecno <noreply@epictecno.com>",
+          to: CONTACT_EMAIL,
+          replyTo: valores.email,
+          subject: equipo.asunto,
+          html: equipo.html,
+          text: equipo.texto,
+        }),
+      resend.emails.send({
+        from: "Epictecno <noreply@epictecno.com>",
+        to: valores.email,
+        ...(CONTACT_EMAIL ? { replyTo: CONTACT_EMAIL } : {}),
+        subject: cliente.asunto,
+        html: cliente.html,
+        text: cliente.texto,
+      }),
+    ].filter(Boolean);
+    const resultados = await Promise.allSettled(envios);
+    for (const r of resultados) {
+      if (r.status === "rejected") console.error("No se pudo enviar un correo de contacto", r.reason);
+      else if (r.value && "error" in r.value && r.value.error) console.error("Resend rechazó un correo de contacto", r.value.error);
     }
   }
 

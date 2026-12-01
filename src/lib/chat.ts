@@ -3,7 +3,7 @@ import { randomBytes } from "crypto";
 import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
 import { sha256 } from "@/lib/seguridad";
-import { URL_SITIO } from "@/content/site";
+import { correoChatEquipo, correoChatVisitante } from "@/lib/correo";
 
 export const MAX_TEXTO = 2000;
 export const MAX_MENSAJES_CONVERSACION = 400;
@@ -47,8 +47,6 @@ export const limpiar = (texto: unknown, max = MAX_TEXTO) =>
     .trim()
     .slice(0, max);
 
-const escapar = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-
 function correo() {
   const { RESEND_API_KEY } = process.env;
   return RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
@@ -73,17 +71,20 @@ export async function avisarEquipo(
       where: { id: conversacion.id },
       data: { avisoEquipo: new Date() },
     });
-    const url = `${URL_SITIO}/admin/chat/${conversacion.id}`;
+    const c = correoChatEquipo({
+      id: conversacion.id,
+      nombre: conversacion.nombre,
+      email: conversacion.email,
+      texto,
+      nueva: !conversacion.avisoEquipo,
+    });
     await cliente.emails.send({
       from: "Chat de Epictecno <noreply@epictecno.com>",
       to: destino,
       ...(conversacion.email ? { replyTo: conversacion.email } : {}),
-      subject: `Chat: ${conversacion.nombre || "un visitante"} te ha escrito`,
-      html: `<p><strong>${escapar(conversacion.nombre || "Visitante")}</strong>${
-        conversacion.email ? ` (${escapar(conversacion.email)})` : ""
-      } ha escrito en el chat de la web:</p>
-<blockquote style="border-left:3px solid #2b4bff;margin:0;padding:4px 12px">${escapar(texto).replace(/\n/g, "<br>")}</blockquote>
-<p><a href="${url}">Responder desde el panel</a></p>`,
+      subject: c.asunto,
+      html: c.html,
+      text: c.texto,
     });
   } catch (e) {
     console.error("No se pudo avisar al equipo del chat", e);
@@ -99,16 +100,14 @@ export async function avisarVisitante(
   if (!cliente || !conversacion.email) return;
   if (Date.now() - conversacion.vistoVisitante.getTime() < SEGUNDOS_AUSENTE * 1000) return;
   try {
+    const c = correoChatVisitante({ nombre: conversacion.nombre, texto });
     await cliente.emails.send({
       from: "Epictecno <noreply@epictecno.com>",
       to: conversacion.email,
       ...(process.env.CONTACT_EMAIL ? { replyTo: process.env.CONTACT_EMAIL } : {}),
-      subject: "Te hemos respondido en el chat de Epictecno",
-      html: `<p>Hola${conversacion.nombre ? ` ${escapar(conversacion.nombre)}` : ""}:</p>
-<p>Te hemos respondido en el chat de nuestra web:</p>
-<blockquote style="border-left:3px solid #2b4bff;margin:0;padding:4px 12px">${escapar(texto).replace(/\n/g, "<br>")}</blockquote>
-<p><a href="${URL_SITIO}/?chat=abrir">Seguir la conversación en epictecno.com</a> o responde a este correo.</p>
-<p>Equipo Epictecno</p>`,
+      subject: c.asunto,
+      html: c.html,
+      text: c.texto,
     });
   } catch (e) {
     console.error("No se pudo avisar al visitante del chat", e);
