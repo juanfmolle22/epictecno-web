@@ -1,5 +1,5 @@
 import "server-only";
-import { URL_SITIO, wa } from "@/content/site";
+import { URL_SITIO, WHATSAPP_VISIBLE, wa } from "@/content/site";
 
 /**
  * Plantilla de los correos de la web, con los colores de epictecno.com.
@@ -31,6 +31,14 @@ export const fechaCorreo = (d = new Date()) =>
     timeZone: "Europe/Madrid",
   }).format(d);
 
+/** "1 de diciembre, 12:07" en hora de España. */
+const fechaCorta = (d = new Date()) => {
+  const z = { timeZone: "Europe/Madrid" } as const;
+  const dia = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", ...z }).format(d);
+  const hora = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", ...z }).format(d);
+  return `${dia}, ${hora}`;
+};
+
 export type Boton = { texto: string; url: string; secundario?: boolean };
 
 /** Fila de datos: etiqueta a la izquierda, valor (HTML ya seguro) a la derecha. */
@@ -49,28 +57,49 @@ ${filas
 /** Caja con un texto citado (el mensaje del cliente, una respuesta del chat...). */
 export const cita = (titulo: string, html: string) => `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px">
-<tr><td style="background:${C.papel};border-left:4px solid ${C.cobalto};border-radius:12px;padding:18px 20px">
+<tr><td style="background:${C.papel};border-left:4px solid ${C.cobalto};border-radius:12px;padding:18px 20px;box-shadow:0 10px 24px -16px rgba(16,22,47,0.35)">
   <p style="margin:0 0 8px;font:600 13px/1.4 ${FUENTE};color:${C.suave}">${escapar(titulo)}</p>
   <p style="margin:0;font:16px/1.6 ${FUENTE};color:${C.tinta}">${html}</p>
 </td></tr>
 </table>`;
 
 /** Lista de pasos numerados (solo para secuencias reales, como el proceso de trabajo). */
-export const pasos = (lista: { titulo: string; texto: string }[]) => `
+export const pasos = (lista: { titulo: string; texto: string }[], hechos = 0) => `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px">
 ${lista
   .map(
     (p, i) => `<tr>
   <td width="44" style="padding:0 0 18px;vertical-align:top">
-    <div style="width:32px;height:32px;border-radius:16px;background:${C.tinta};color:${C.blanco};font:700 14px/32px ${FUENTE};text-align:center">${i + 1}</div>
+    <div style="width:32px;height:32px;border-radius:16px;background:${i < hechos ? C.cobalto : C.tinta};color:${C.blanco};font:700 14px/32px ${FUENTE};text-align:center;box-shadow:0 6px 14px -6px ${i < hechos ? "rgba(43,75,255,0.8)" : "rgba(16,22,47,0.6)"}">${i + 1}</div>
   </td>
   <td style="padding:0 0 18px;vertical-align:top">
-    <p style="margin:4px 0 2px;font:600 15px/1.4 ${FUENTE};color:${C.tinta}">${escapar(p.titulo)}</p>
+    <p style="margin:4px 0 2px;font:600 15px/1.4 ${FUENTE};color:${C.tinta}">${escapar(p.titulo)}${
+      i < hechos
+        ? ` <span style="display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:#e6ebff;color:${C.cobalto};font:600 12px/1.3 ${FUENTE};vertical-align:1px">Hecho</span>`
+        : ""
+    }</p>
     <p style="margin:0;font:14px/1.55 ${FUENTE};color:${C.suave}">${escapar(p.texto)}</p>
   </td>
 </tr>`,
   )
   .join("")}
+</table>`;
+
+/** Marca de estado arriba del título, con un punto de color (sin iconos ni emojis). */
+export const estado = (texto: string) =>
+  `<p style="margin:0 0 14px"><span style="display:inline-block;padding:7px 14px 7px 12px;border-radius:999px;background:#e6ebff;color:${C.cobalto};font:600 13px/1.2 ${FUENTE}"><span style="display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:4px;background:${C.cobalto};vertical-align:1px"></span>${escapar(texto)}</span></p>`;
+
+/** Firma del equipo. */
+export const firma = (texto = "Hablamos pronto.") =>
+  `<p style="margin:4px 0 24px;font:16px/1.6 ${FUENTE};color:${C.tinta}">${escapar(texto)}<br><span style="font-weight:600">Equipo Epictecno</span></p>`;
+
+/** Bloque de contacto oscuro al final de los correos para clientes. */
+export const contacto = () => `
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 0">
+<tr><td style="background:${C.tinta};background-image:linear-gradient(120deg,${C.tinta} 60%,#1d2f8f 100%);border-radius:16px;padding:20px 22px;box-shadow:0 16px 32px -18px rgba(16,22,47,0.7)">
+  <p style="margin:0 0 4px;font:600 15px/1.4 ${FUENTE};color:${C.blanco}">¿Prefieres hablarlo directamente?</p>
+  <p style="margin:0;font:14px/1.7 ${FUENTE};color:#c9d0ea"><span style="white-space:nowrap">WhatsApp <a href="${wa()}" style="color:${C.blanco};font-weight:600;text-decoration:none">${WHATSAPP_VISIBLE}</a></span>&nbsp;&nbsp; <span style="white-space:nowrap">Web <a href="${WEB}" style="color:${C.blanco};font-weight:600;text-decoration:none">epictecno.com</a></span></p>
+</td></tr>
 </table>`;
 
 const boton = (b: Boton) =>
@@ -85,12 +114,15 @@ export function plantillaCorreo({
   titulo,
   intro,
   cuerpo = "",
+  antes = "",
   botones = [],
   despues = "",
   nota,
 }: {
   /** Texto que el cliente de correo muestra junto al asunto */
   resumen: string;
+  /** HTML seguro sobre el título (por ejemplo, `estado(...)`) */
+  antes?: string;
   titulo: string;
   /** HTML seguro */
   intro?: string;
@@ -123,12 +155,13 @@ export function plantillaCorreo({
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.papel}">
 <tr><td align="center" style="padding:32px 16px">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-    <tr><td class="cabecera" style="background:${C.tinta};border-radius:24px 24px 0 0;padding:26px 32px">
+    <tr><td class="cabecera" style="background:${C.tinta};background-image:linear-gradient(120deg,${C.tinta} 55%,#1d2f8f 100%);border-radius:24px 24px 0 0;padding:26px 32px">
       <a href="${WEB}" style="text-decoration:none">
         <img src="${WEB}/correo/epictecno-logo-blanco.png" width="134" height="44" alt="Epictecno" style="display:block;border:0;font:700 22px ${FUENTE};color:${C.blanco}">
       </a>
     </td></tr>
-    <tr><td class="tarjeta" style="background:${C.blanco};border-radius:0 0 24px 24px;padding:36px 32px 28px">
+    <tr><td class="tarjeta" style="background:${C.blanco};border-radius:0 0 24px 24px;padding:36px 32px 28px;box-shadow:0 24px 48px -24px rgba(16,22,47,0.35)">
+      ${antes}
       <h1 class="titulo" style="margin:0 0 16px;font:700 26px/1.25 ${FUENTE};color:${C.tinta};letter-spacing:-0.3px">${escapar(titulo)}</h1>
       ${intro ? `<p style="margin:0 0 24px;font:16px/1.6 ${FUENTE};color:${C.suave}">${intro}</p>` : ""}
       ${cuerpo}
@@ -218,17 +251,20 @@ export function correoContactoCliente(
     asunto: "Hemos recibido tu mensaje",
     html: plantillaCorreo({
       resumen: `Gracias, ${nombre}. Ya tenemos tu mensaje y te responderemos personalmente.`,
+      antes: estado(`Recibido el ${fechaCorta()}`),
       titulo: `Gracias, ${nombre}. Ya tenemos tu mensaje.`,
       intro:
         "Lo lee una persona del equipo, no un sistema automático, y te responde a este mismo email. Si te corre prisa, puedes escribirnos también por WhatsApp.",
       cuerpo:
         cita(d.servicio ? `Tu consulta sobre ${d.servicio.toLowerCase()}` : "Tu consulta", parrafos(extracto)) +
         `<h2 style="margin:8px 0 18px;font:700 19px/1.3 ${FUENTE};color:${C.tinta}">Cómo seguimos a partir de aquí</h2>` +
-        pasos(proceso),
+        pasos(proceso, 1) +
+        firma(),
       botones: [
         { texto: "Escribir por WhatsApp", url: wa(`Hola Epictecno, soy ${d.nombre}. Os acabo de escribir desde la web.`) },
         { texto: "Ver proyectos", url: `${WEB}/portfolio`, secundario: true },
       ],
+      despues: contacto(),
       nota: "Recibes este correo porque has enviado el formulario de contacto de epictecno.com. Si no has sido tú, puedes ignorarlo.",
     }),
     texto: textoPlano([
