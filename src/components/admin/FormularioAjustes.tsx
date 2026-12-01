@@ -28,6 +28,12 @@ const GRUPOS: {
         etiqueta: "Verificación de Bing Webmaster Tools",
         ayuda: "Pega la etiqueta meta msvalidate.01 o solo el código.",
       },
+      {
+        clave: "seo.facebook",
+        etiqueta: "Verificación del dominio en Meta (Facebook)",
+        ayuda:
+          "En Meta Business Suite > Seguridad > Dominios elige «Agregar una metaetiqueta» y pega aquí la etiqueta o solo el código.",
+      },
     ],
   },
   {
@@ -47,7 +53,11 @@ const GRUPOS: {
         ayuda:
           "ID de medición, formato G-XXXXXXXXXX. Se usa directamente solo si no hay Tag Manager; si lo hay, configúralo dentro del contenedor.",
       },
-      { clave: "analitica.pixel", etiqueta: "Píxel de Meta (Facebook e Instagram)", ayuda: "Solo números." },
+      {
+        clave: "analitica.pixel",
+        etiqueta: "Píxel de Meta (Facebook e Instagram)",
+        ayuda: "Identificador del conjunto de datos, solo números. Se carga tras aceptar las cookies.",
+      },
     ],
   },
   {
@@ -87,7 +97,7 @@ export function FormularioAjustes({ valores }: { valores: Ajustes }) {
           <p className="mt-1 text-sm text-tinta-suave">{g.texto}</p>
           <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
             {g.campos.map((c) => (
-              <div key={c.clave} className={`mt-4 ${c.largo || c.clave === "seo.titulo" || c.clave === "seo.google" || c.clave === "seo.bing" ? "sm:col-span-2" : ""}`}>
+              <div key={c.clave} className={`mt-4 ${c.largo || c.clave === "seo.titulo" || c.clave === "seo.google" || c.clave === "seo.bing" || c.clave === "seo.facebook" ? "sm:col-span-2" : ""}`}>
                 <label htmlFor={c.clave} className="font-semibold">
                   {c.etiqueta}
                 </label>

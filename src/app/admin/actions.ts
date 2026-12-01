@@ -227,6 +227,10 @@ export async function guardarAjustes(
   if (metaBing) valores["seo.bing"] = metaBing[1];
   if (valores["seo.bing"] && !/^[\w-]{10,100}$/.test(valores["seo.bing"]))
     errores["seo.bing"] = "Pega el código de verificación o la etiqueta meta completa.";
+  const metaFacebook = /content="([^"]+)"/.exec(valores["seo.facebook"]);
+  if (metaFacebook) valores["seo.facebook"] = metaFacebook[1];
+  if (valores["seo.facebook"] && !/^[a-z0-9]{10,60}$/.test(valores["seo.facebook"]))
+    errores["seo.facebook"] = "Pega el código de verificación o la etiqueta meta completa.";
   valores["analitica.ga"] = valores["analitica.ga"].toUpperCase();
   valores["analitica.gtm"] = valores["analitica.gtm"].toUpperCase();
   if (valores["analitica.ga"] && !/^G-[A-Z0-9]{4,15}$/.test(valores["analitica.ga"]))

@@ -221,6 +221,22 @@ try {
     }
     await prisma.ajuste.create({ data: { clave: MARCA_GTM, valor: new Date().toISOString() } });
   }
+
+  // 5. Píxel de Meta y verificación del dominio (1/12/2026): se rellenan una vez si están vacíos.
+  const MARCA_META = "configuracion-meta-v1";
+  if (!(await prisma.ajuste.findUnique({ where: { clave: MARCA_META } }))) {
+    for (const [clave, valor] of [
+      ["analitica.pixel", "1689326399457553"],
+      ["seo.facebook", "bt3tv939t4qliuq5ae5e393rdg0mm1"],
+    ]) {
+      const actual = await prisma.ajuste.findUnique({ where: { clave } });
+      if (!actual?.valor) {
+        await prisma.ajuste.upsert({ where: { clave }, update: { valor }, create: { clave, valor } });
+        console.log(`[preparar-bd] ${clave} configurado.`);
+      }
+    }
+    await prisma.ajuste.create({ data: { clave: MARCA_META, valor: new Date().toISOString() } });
+  }
 } finally {
   await prisma.$disconnect();
 }

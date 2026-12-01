@@ -16,7 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: "summary_large_image" },
     verification: {
       ...(a["seo.google"] ? { google: a["seo.google"] } : {}),
-      ...(a["seo.bing"] ? { other: { "msvalidate.01": a["seo.bing"] } } : {}),
+      other: {
+        ...(a["seo.bing"] ? { "msvalidate.01": a["seo.bing"] } : {}),
+        ...(a["seo.facebook"] ? { "facebook-domain-verification": a["seo.facebook"] } : {}),
+      },
     },
   };
 }

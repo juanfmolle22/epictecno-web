@@ -10,9 +10,10 @@ export const CAMPOS_AJUSTES = {
     "Desarrollamos webs, tiendas online, aplicaciones y sistemas a medida. Integramos APIs y automatizamos procesos para empresas. Cuéntanos tu proyecto.",
   "seo.google": "",
   "seo.bing": "",
+  "seo.facebook": "bt3tv939t4qliuq5ae5e393rdg0mm1", // verificación del dominio en Meta Business
   "analitica.ga": "G-W16LWMXD3C", // el que usaba el WordPress anterior
   "analitica.gtm": "GTM-NH86R4V8", // contenedor con GA4 y eventos de conversión
-  "analitica.pixel": "",
+  "analitica.pixel": "1689326399457553", // conjunto de datos "Epictecno web" (Meta Business EpicTecno)
   "negocio.nombre": "Epictecno",
   "negocio.email": "",
   "negocio.telefono": WHATSAPP_VISIBLE,
