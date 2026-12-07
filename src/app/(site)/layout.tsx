@@ -7,6 +7,7 @@ import { Consentimiento } from "@/components/Consentimiento";
 import { ChatDiferido } from "@/components/ChatDiferido";
 import { Movimiento } from "@/components/Movimiento";
 import { MedicionClics } from "@/components/MedicionClics";
+import { Traductor } from "@/components/SelectorIdioma";
 import { getAjustes, seguimiento } from "@/lib/ajustes";
 import { schemaOrganizacion } from "@/lib/schema";
 
@@ -41,6 +42,7 @@ export default async function SiteLayout({
       <Suspense>
         <WhatsAppFlotante />
         <MedicionClics />
+        <Traductor />
       </Suspense>
       <Suspense>
         <Consentimiento ids={seguimiento(ajustes)} />

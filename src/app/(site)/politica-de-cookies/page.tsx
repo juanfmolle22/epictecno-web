@@ -43,6 +43,13 @@ export default async function PoliticaCookiesPage() {
         requiere consentimiento.
       </p>
 
+      <h2 className="mt-10 text-2xl font-semibold">Traducción</h2>
+      <p className="mt-3">
+        Si eliges otro idioma en el selector, guardamos tu elección en la cookie técnica
+        «googtrans» y la página se traduce con el traductor automático de Google, que solo
+        se carga en ese momento. Para volver al español, elige «Español» en el selector.
+      </p>
+
       <h2 className="mt-10 text-2xl font-semibold">Cookies de medición y publicidad</h2>
       {terceros.length > 0 ? (
         <>

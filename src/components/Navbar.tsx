@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV, wa } from "@/content/site";
+import { SelectorIdioma } from "@/components/SelectorIdioma";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -18,7 +19,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 md:px-5">
-      <div className="overflow-hidden rounded-[1.75rem] bg-tinta text-white shadow-[0_14px_40px_-18px_rgba(16,22,47,0.55)] ring-1 ring-white/10">
+      <div className="rounded-[1.75rem] bg-tinta text-white shadow-[0_14px_40px_-18px_rgba(16,22,47,0.55)] ring-1 ring-white/10">
         <nav
           aria-label="Principal"
           className="contenedor flex h-[4.5rem] items-center justify-between gap-6"
@@ -50,6 +51,9 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <div className="hidden lg:block">
+              <SelectorIdioma />
+            </div>
             <a
               href={wa()}
               target="_blank"
@@ -76,7 +80,7 @@ export function Navbar() {
         {abierto && (
           <div
             id="menu-movil"
-            className="border-t border-white/10 bg-tinta lg:hidden"
+            className="rounded-b-[1.75rem] border-t border-white/10 bg-tinta lg:hidden"
           >
             <ul className="contenedor flex flex-col py-4">
               {NAV.map((link) => (
@@ -91,6 +95,10 @@ export function Navbar() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-5">
+                <p className="mb-3 font-medium text-white/70">Idioma</p>
+                <SelectorIdioma variante="lista" />
+              </li>
               <li className="pt-5">
                 <a
                   href={wa()}
