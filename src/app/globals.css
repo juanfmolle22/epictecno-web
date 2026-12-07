@@ -221,6 +221,30 @@ html[data-cookies] .aviso-cookies {
   display: none;
 }
 
+/* Titular animado: la frase entera solo la leen lectores de pantalla y buscadores;
+   con la página traducida se ve la frase (traducida entera) en lugar de las palabras. */
+.titular-frase {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html.translated-ltr .titular-frase,
+html.translated-rtl .titular-frase {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+html.translated-ltr .titular-palabras,
+html.translated-rtl .titular-palabras {
+  display: none;
+}
+
 /* Traductor de Google: se usa su traducción pero no su barra ni sus avisos */
 iframe.skiptranslate,
 .goog-te-banner-frame,
