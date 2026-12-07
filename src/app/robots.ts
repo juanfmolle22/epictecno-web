@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/api/", "/login", "/forgot-password", "/reset-password"],
+      // La ruta del login no se lista aquí: robots.txt es público y la delataría.
+      disallow: ["/admin", "/api/", "/acceso/"],
     },
     sitemap: `${URL_SITIO}/sitemap.xml`,
   };

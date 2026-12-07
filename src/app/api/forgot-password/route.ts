@@ -5,6 +5,7 @@ import { resend } from "@/lib/resend";
 import { sha256 } from "@/lib/seguridad";
 import { URL_SITIO } from "@/content/site";
 import { correoRestablecer } from "@/lib/correo";
+import { rutaPanel } from "@/lib/panel";
 import { dentroDelLimite, ipCliente, verificarTurnstile } from "@/lib/antispam";
 
 /**
@@ -65,7 +66,9 @@ export async function POST(request: Request) {
     },
   });
 
-  const resetUrl = `${urlBase()}/reset-password/${token}`;
+  const panel = rutaPanel();
+  if (!panel) return NextResponse.json({ ok: true });
+  const resetUrl = `${urlBase()}${panel}/restablecer/${token}`;
 
   const correo = correoRestablecer({ nombre: usuario.nombre, url: resetUrl, minutos: MINUTOS_VALIDEZ });
   await resend.emails.send({

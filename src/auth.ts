@@ -90,17 +90,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
     }),
   ],
+  // El login vive en una ruta secreta. Estas páginas apuntan a la portada para
+  // que NextAuth nunca redirija a ella ni muestre su formulario por defecto.
   pages: {
-    signIn: "/login",
+    signIn: "/",
+    error: "/",
   },
   session: {
     strategy: "jwt",
     maxAge: HORAS_SESION * 60 * 60,
     updateAge: 60 * 60,
   },
-  callbacks: {
-    authorized: async ({ auth }) => {
-      return !!auth?.user;
-    },
-  },
+  // El control de acceso al panel lo hace src/proxy.ts (404 sin sesión).
 });

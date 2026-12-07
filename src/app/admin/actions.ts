@@ -41,6 +41,12 @@ async function subirImagen(archivo: FormDataEntryValue | null, slug: string, tip
   if (!(archivo instanceof File) || archivo.size === 0) return undefined;
   if (archivo.type !== "image/webp") throw new Error("La imagen debe llegar en formato WebP.");
   if (archivo.size > MAX_IMAGEN) throw new Error("La imagen pesa más de 4 MB. Prueba con una captura más corta.");
+  // El tipo que declara el navegador se puede falsificar: se comprueba la
+  // firma real del archivo (un WebP empieza por "RIFF....WEBP").
+  const cabecera = Buffer.from(await archivo.slice(0, 12).arrayBuffer());
+  if (cabecera.toString("ascii", 0, 4) !== "RIFF" || cabecera.toString("ascii", 8, 12) !== "WEBP") {
+    throw new Error("El archivo no es una imagen WebP válida.");
+  }
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     throw new Error(
       "Falta activar el almacenamiento de imágenes (Vercel Blob) en el proyecto de Vercel.",
@@ -190,7 +196,7 @@ export async function eliminarMensaje(id: string) {
 }
 
 export async function cerrarSesion() {
-  await signOut({ redirectTo: "/login" });
+  await signOut({ redirectTo: "/" });
 }
 
 export type EstadoAjustes = {

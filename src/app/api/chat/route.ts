@@ -97,6 +97,11 @@ export async function POST(request: Request) {
 
 /** Mensajes nuevos de la conversación del visitante (sondeo cada pocos segundos). */
 export async function GET(request: Request) {
+  // El chat consulta cada 4 s con la ventana abierta (unas 15 veces por minuto);
+  // más de 90 por minuto desde la misma conexión no es una persona.
+  if (!dentroDelLimite(`chat-get:${await ipCliente()}`, 90, 60)) {
+    return NextResponse.json({ error: "Demasiadas peticiones." }, { status: 429 });
+  }
   const conversacion = await conversacionDe(request);
   if (!conversacion) return NextResponse.json({ error: "Conversación no encontrada." }, { status: 404 });
 

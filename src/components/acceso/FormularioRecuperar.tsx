@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Antispam } from "@/components/Antispam";
 
-export default function ForgotPasswordPage() {
+export function FormularioRecuperar({ base }: { base: string }) {
   const [email, setEmail] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
         </form>
       )}
       <p className="mt-5 text-center">
-        <Link href="/login" className="font-medium text-cobalto hover:underline">
+        <Link href={base} className="font-medium text-cobalto hover:underline">
           Volver al acceso
         </Link>
       </p>

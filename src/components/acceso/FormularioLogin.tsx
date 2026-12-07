@@ -9,7 +9,8 @@ import { Antispam } from "@/components/Antispam";
 const campo =
   "mt-2 w-full rounded-xl border border-input bg-white px-4 py-3 text-tinta focus:border-cobalto";
 
-export default function LoginPage() {
+/** `base` es la ruta secreta del panel (/acceso/<clave>), que nunca va en el código. */
+export function FormularioLogin({ base }: { base: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -96,7 +97,7 @@ export default function LoginPage() {
         {loading ? "Entrando" : "Entrar"}
       </button>
       <p className="mt-5 text-center">
-        <Link href="/forgot-password" className="font-medium text-cobalto hover:underline">
+        <Link href={`${base}/recuperar`} className="font-medium text-cobalto hover:underline">
           He olvidado mi contraseña
         </Link>
       </p>

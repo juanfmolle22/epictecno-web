@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter, useParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
-export default function ResetPasswordPage() {
+export function FormularioRestablecer({ base, token }: { base: string; token: string }) {
   const router = useRouter();
-  const params = useParams();
-  const token = params.token as string;
 
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -33,7 +31,7 @@ export default function ResetPasswordPage() {
     }
 
     setSuccess(true);
-    setTimeout(() => router.push("/login"), 2000);
+    setTimeout(() => router.push(base), 2000);
   };
 
   return (
