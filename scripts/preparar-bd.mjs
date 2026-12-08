@@ -158,6 +158,7 @@ try {
           resumen: p.resumen,
           descripcion: p.descripcion,
           tecnologias: p.tecnologias,
+          urlDemo: p.urlDemo ?? null,
           destacado: p.destacado,
           publicado: p.publicado,
           orden: p.orden + desplazamiento,

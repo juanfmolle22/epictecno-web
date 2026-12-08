@@ -264,3 +264,96 @@ font[style] {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* Página 404: el neandertal desenchufa el cable (Neandertal404.tsx).
+   Ciclo de 7 s: tira, el enchufe sale con una chispa, la pantalla se apaga,
+   se queda mirando el enchufe y la escena vuelve a empezar con un fundido. */
+.neandertal * {
+  transform-box: view-box;
+}
+.neandertal-escena {
+  animation: neandertal-escena 7s ease-in-out infinite;
+}
+.neandertal-cuerpo {
+  transform-origin: 342px 172px;
+  animation: neandertal-cuerpo 7s ease-in-out infinite;
+}
+.neandertal-enchufe {
+  animation: neandertal-enchufe 7s ease-in-out infinite;
+}
+.neandertal-cabeza {
+  transform-origin: 400px 130px;
+  animation: neandertal-cabeza 7s ease-in-out infinite;
+}
+.neandertal-chispa {
+  transform-origin: 310px 171px;
+  animation: neandertal-chispa 7s ease-out infinite;
+}
+.neandertal-apagado {
+  animation: neandertal-apagado 7s linear infinite;
+}
+.neandertal-duda {
+  animation: neandertal-duda 7s ease-in-out infinite;
+}
+@keyframes neandertal-escena {
+  0%, 88% { opacity: 1; }
+  93%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes neandertal-cuerpo {
+  0% { transform: translateX(0) rotate(0deg); }
+  8% { transform: translateX(0) rotate(5deg); }
+  12% { transform: translateX(0) rotate(3deg); }
+  18% { transform: translateX(0) rotate(8deg); }
+  21% { transform: translateX(0) rotate(9deg); }
+  25% { transform: translateX(62px) rotate(14deg); }
+  30% { transform: translateX(68px) rotate(-3deg); }
+  35%, 92% { transform: translateX(60px) rotate(0deg); }
+  94%, 100% { transform: translateX(0) rotate(0deg); }
+}
+@keyframes neandertal-enchufe {
+  0%, 21% { transform: translateX(0); }
+  10% { transform: translateX(2px); }
+  18% { transform: translateX(3px); }
+  25% { transform: translateX(62px); }
+  30% { transform: translateX(68px); }
+  35%, 92% { transform: translateX(60px); }
+  94%, 100% { transform: translateX(0); }
+}
+@keyframes neandertal-cabeza {
+  0%, 38% { transform: rotate(0deg); }
+  46%, 62% { transform: rotate(-12deg); }
+  70%, 78% { transform: rotate(6deg); }
+  86%, 100% { transform: rotate(0deg); }
+}
+@keyframes neandertal-chispa {
+  0%, 21% { transform: scale(0); opacity: 0; }
+  24% { transform: scale(1.1); opacity: 1; }
+  32% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(0); opacity: 0; }
+}
+@keyframes neandertal-apagado {
+  0%, 23% { opacity: 0; }
+  24% { opacity: 1; }
+  25.5% { opacity: 0.3; }
+  27%, 93% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes neandertal-duda {
+  0%, 38% { opacity: 0; transform: translateY(8px); }
+  44%, 84% { opacity: 1; transform: translateY(0); }
+  89%, 100% { opacity: 0; transform: translateY(0); }
+}
+/* Sin movimiento: se muestra el final de la historia, ya desenchufado. */
+@media (prefers-reduced-motion: reduce) {
+  .neandertal * {
+    animation: none !important;
+  }
+  .neandertal-cuerpo,
+  .neandertal-enchufe {
+    transform: translateX(60px);
+  }
+  .neandertal-chispa {
+    opacity: 0;
+  }
+}

@@ -709,5 +709,84 @@
     "publicado": true,
     "orden": 53,
     "lote": 2
+  },
+  {
+    "slug": "bellini-luxe",
+    "titulo": "Bellini Luxe",
+    "categoria": "tienda",
+    "sector": "Relojería de lujo",
+    "resumen": "Tienda online de relojes originales para México, Chile, Colombia, Argentina y Perú, con selector de moneda, pago a meses y un panel propio que conecta el inventario con Cubbo.",
+    "descripcion": "Comercio electrónico de relojes de marca para varios países de Latinoamérica. La tienda organiza el catálogo por línea, género y marca, destaca los productos con envío inmediato y permite elegir la moneda. Además desarrollamos un panel a medida que conecta la tienda con las APIs de Cubbo, el operador logístico, para mantener el inventario sincronizado.",
+    "tecnologias": [
+      "WordPress",
+      "WooCommerce",
+      "PHP",
+      "API de Cubbo"
+    ],
+    "origen": "",
+    "urlDemo": "https://belliniluxe.com/",
+    "destacado": true,
+    "publicado": true,
+    "orden": -4,
+    "lote": 3
+  },
+  {
+    "slug": "royal-airport-concierge",
+    "titulo": "Royal Airport Concierge",
+    "categoria": "web",
+    "sector": "Viajes y aeropuertos",
+    "resumen": "Web multilingüe de un servicio VIP de asistencia en más de 500 aeropuertos, con buscador de aeropuertos y formulario de reserva por pasos.",
+    "descripcion": "Sitio para un servicio de bienvenida y asistencia personal en aeropuertos de todo el mundo. Incluye páginas por servicio (llegadas, salidas y conexiones), un directorio de aeropuertos con buscador, un área para agencias de viajes y un formulario de reserva por pasos que recoge vuelos, pasajeros y equipaje para preparar el presupuesto. Está disponible en siete idiomas.",
+    "tecnologias": [
+      "WordPress",
+      "Elementor",
+      "TranslatePress",
+      "Google Tag Manager"
+    ],
+    "origen": "",
+    "urlDemo": "https://royalairportconcierge.com/es/",
+    "destacado": true,
+    "publicado": true,
+    "orden": -3,
+    "lote": 3
+  },
+  {
+    "slug": "panorama-acuicola",
+    "titulo": "Panorama Acuícola",
+    "categoria": "web",
+    "sector": "Medios y acuicultura",
+    "resumen": "Revista digital en español del sector acuícola: noticias, artículos técnicos, revista hojeable, eventos, boletín semanal y suscripciones de pago.",
+    "descripcion": "Portal editorial de una revista especializada en acuicultura con más de 30 años de trayectoria. Reúne noticias y artículos técnicos, un repositorio de revistas que se leen en la propia web, canal de vídeo, eventos y espacios publicitarios para patrocinadores. Las suscripciones y el boletín premium se pagan en línea con Stripe.",
+    "tecnologias": [
+      "WordPress",
+      "Elementor",
+      "Stripe",
+      "Google Tag Manager"
+    ],
+    "origen": "",
+    "urlDemo": "https://panoramaacuicola.com/",
+    "destacado": false,
+    "publicado": true,
+    "orden": -2,
+    "lote": 3
+  },
+  {
+    "slug": "aquaculture-magazine",
+    "titulo": "Aquaculture Magazine",
+    "categoria": "web",
+    "sector": "Medios y acuicultura",
+    "resumen": "Edición en inglés de la revista del sector acuícola: noticias diarias, columnas, revista digital, directorio de empresas y suscripción al boletín.",
+    "descripcion": "Portal en inglés de una publicación de referencia en acuicultura, con más de 50 años de historia. Organiza noticias por temas, columnas de expertos, un repositorio de la revista digital, eventos, un directorio de empresas del sector y suscripciones con pago en línea. Los espacios publicitarios están integrados en la portada y en la barra lateral.",
+    "tecnologias": [
+      "WordPress",
+      "Elementor",
+      "Stripe"
+    ],
+    "origen": "",
+    "urlDemo": "https://aquaculturemag.com/",
+    "destacado": false,
+    "publicado": true,
+    "orden": -1,
+    "lote": 3
   }
 ]
