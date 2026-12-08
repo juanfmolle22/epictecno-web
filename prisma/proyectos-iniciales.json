@@ -788,5 +788,24 @@
     "publicado": true,
     "orden": -1,
     "lote": 3
+  },
+  {
+    "slug": "maquinaria-gimeno",
+    "titulo": "Maquinaria Gimeno",
+    "categoria": "web",
+    "sector": "Maquinaria industrial",
+    "resumen": "Web trilingüe de un distribuidor de maquinaria para la madera en Valencia: catálogo de máquinas nuevas, usadas y outlet con referencia, servicios y visita virtual.",
+    "descripcion": "Sitio corporativo y catálogo para Maquinaria Gimeno, distribuidor oficial de maquinaria para la madera con una exposición de más de 40.000 m² en Silla (Valencia). El catálogo separa máquinas nuevas, de segunda mano y outlet, cada una con su referencia y ficha. Cada servicio tiene su propia página (compra y recompra, financiación, retrofit, tasación, repuestos y servicio técnico). La web incluye noticias, ofertas de empleo y una visita virtual a la exposición, en español, inglés y francés.",
+    "tecnologias": [
+      "WordPress",
+      "Elementor",
+      "WPML"
+    ],
+    "origen": "",
+    "urlDemo": "https://maqgimeno.com/",
+    "destacado": false,
+    "publicado": true,
+    "orden": -2,
+    "lote": 4
   }
 ]
