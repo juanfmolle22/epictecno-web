@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { cerrarSesion } from "./actions";
 import { exigirAdmin } from "@/lib/sesion";
+import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { limpiarDatosCaducados } from "@/lib/conservacion";
 import { EnlaceChat } from "@/components/admin/EnlaceChat";
 
 export const metadata: Metadata = {
@@ -15,6 +17,8 @@ export default async function AdminLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const usuario = await exigirAdmin();
+  // Borra mensajes y chats caducados (plazo de conservación) sin retrasar la página.
+  after(limpiarDatosCaducados);
   const sinLeer = await prisma.conversacion
     .aggregate({ _sum: { noLeidas: true } })
     .then((r) => r._sum.noLeidas ?? 0)

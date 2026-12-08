@@ -357,3 +357,49 @@ font[style] {
     opacity: 0;
   }
 }
+
+/* Páginas legales: aviso legal, privacidad y cookies */
+.legal h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.legal h3 {
+  margin-top: 1.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.legal p,
+.legal ul {
+  margin-top: 0.85rem;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.legal li + li {
+  margin-top: 0.4rem;
+}
+.legal p a,
+.legal li a,
+.legal td a {
+  color: var(--color-cobalto);
+  text-decoration: underline;
+}
+.legal table {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.legal th,
+.legal td {
+  border-bottom: 1px solid var(--color-bruma);
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.legal th {
+  font-weight: 600;
+}

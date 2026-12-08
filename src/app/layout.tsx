@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { URL_SITIO } from "@/content/site";
 import { getAjustes } from "@/lib/ajustes";
+import { SCRIPT_DECISION } from "@/lib/consentimiento-base";
 import { bricolage, hanken } from "./fuentes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default function RootLayout({
         {/* Marca la decisión de cookies antes de pintar para no mostrar el aviso de más. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var c=localStorage.getItem("epictecno-cookies");if(c==="aceptado"||c==="rechazado")document.documentElement.dataset.cookies=c}catch(e){}`,
+            __html: SCRIPT_DECISION,
           }}
         />
         {children}

@@ -88,8 +88,14 @@ export function Footer({ ajustes }: { ajustes: Ajustes }) {
       <div className="border-t border-white/15">
         <div className="contenedor flex flex-wrap items-center gap-x-6 gap-y-2 py-6 pb-24 text-sm text-white/60 md:pb-6">
           <p>© {new Date().getFullYear()} {ajustes["negocio.nombre"]}. Todos los derechos reservados.</p>
+          <Link href="/aviso-legal" className="hover:underline">
+            Aviso legal
+          </Link>
+          <Link href="/politica-de-privacidad" className="hover:underline">
+            Privacidad
+          </Link>
           <Link href="/politica-de-cookies" className="hover:underline">
-            Política de cookies
+            Cookies
           </Link>
           <CambiarCookies />
         </div>

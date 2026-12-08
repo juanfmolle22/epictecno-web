@@ -20,6 +20,12 @@ export const CAMPOS_AJUSTES = {
   "negocio.ciudad": "",
   "negocio.region": "",
   "negocio.pais": "",
+  // Titular de la web para el aviso legal y la privacidad (LSSI y RGPD).
+  // Los vacíos no se muestran en las páginas legales.
+  "legal.titular": "",
+  "legal.nif": "",
+  "legal.domicilio": "",
+  "legal.email": "hola@epictecno.com",
   "redes.instagram": INSTAGRAM,
   "redes.facebook": "",
   "redes.linkedin": "",

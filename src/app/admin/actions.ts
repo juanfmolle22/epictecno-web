@@ -221,6 +221,11 @@ export async function guardarAjustes(
     errores["seo.descripcion"] = "La descripción necesita al menos 50 caracteres.";
   if (valores["negocio.email"] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores["negocio.email"]))
     errores["negocio.email"] = "Escribe un email válido.";
+  if (valores["legal.email"] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores["legal.email"]))
+    errores["legal.email"] = "Escribe un email válido.";
+  valores["legal.nif"] = valores["legal.nif"].toUpperCase().replace(/[\s.-]/g, "");
+  if (valores["legal.nif"] && !/^[A-Z0-9]{8,12}$/.test(valores["legal.nif"]))
+    errores["legal.nif"] = "Escribe el NIF, NIE o CIF sin espacios, por ejemplo 12345678Z.";
   for (const k of ["redes.instagram", "redes.facebook", "redes.linkedin", "redes.github"] as const) {
     if (valores[k] && !urlValida(valores[k])) errores[k] = "Escribe la dirección completa, con https://";
   }

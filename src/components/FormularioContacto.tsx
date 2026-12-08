@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect } from "react";
+import { InfoPrivacidad } from "@/components/InfoPrivacidad";
 import { enviarMensaje, type EstadoContacto } from "@/app/(site)/contacto/actions";
 import { SERVICIOS } from "@/content/site";
 import { Antispam } from "@/components/Antispam";
@@ -115,6 +117,32 @@ export function FormularioContacto() {
         )}
       </div>
 
+      <div className="mt-6">
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            name="privacidad"
+            value="si"
+            required
+            aria-invalid={!!e.privacidad}
+            aria-describedby={e.privacidad ? "error-privacidad" : undefined}
+            className="mt-1 size-5 shrink-0 accent-cobalto"
+          />
+          <span>
+            He leído y acepto la{" "}
+            <Link href="/politica-de-privacidad" className="text-cobalto underline">
+              política de privacidad
+            </Link>
+            .
+          </span>
+        </label>
+        {e.privacidad && (
+          <p id="error-privacidad" className="mt-2 text-sm text-destructive">
+            {e.privacidad}
+          </p>
+        )}
+      </div>
+
       <Antispam reinicio={estado} />
 
       {estado.mensaje && (
@@ -130,6 +158,8 @@ export function FormularioContacto() {
       >
         {enviando ? "Enviando mensaje" : "Enviar mensaje"}
       </button>
+
+      <InfoPrivacidad finalidad="responder a tu consulta y, si nos lo pides, prepararte un presupuesto" />
     </form>
   );
 }

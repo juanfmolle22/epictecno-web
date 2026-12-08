@@ -8,6 +8,7 @@ import { Antispam } from "@/components/Antispam";
 import { HUMANO, NODOS, TEXTO_HUMANO } from "@/content/chat";
 import { wa } from "@/content/site";
 import { medir } from "@/lib/medir";
+import { InfoPrivacidad } from "@/components/InfoPrivacidad";
 
 type Autor = "visitante" | "equipo" | "bot";
 type Item = {
@@ -287,6 +288,7 @@ export function Chat() {
           turnstile: datos.turnstile,
           empresa_web: datos.trampa,
           t_inicio: datos.inicio,
+          privacidad: true, // el formulario no se envía sin marcar la casilla
           historial: items.map((m) => ({ autor: m.autor, texto: m.texto })),
         }),
       });
@@ -678,6 +680,16 @@ function FormularioDatos({
         Email <span className="font-normal text-tinta-suave">(opcional)</span>
         <input name="email" type="email" maxLength={200} autoComplete="email" className={campo} />
       </label>
+      <label className="mt-3 flex items-start gap-2 text-sm">
+        <input type="checkbox" name="privacidad" value="si" required className="mt-0.5 size-4 shrink-0 accent-cobalto" />
+        <span>
+          Acepto la{" "}
+          <Link href="/politica-de-privacidad" className="text-cobalto underline">
+            política de privacidad
+          </Link>
+          .
+        </span>
+      </label>
       <Antispam onToken={setTurnstile} reinicio={intento} />
       <button
         type="submit"
@@ -686,12 +698,7 @@ function FormularioDatos({
       >
         {enviando ? "Conectando" : "Hablar con el equipo"}
       </button>
-      <p className="mt-2 text-xs text-tinta-suave">
-        Usamos tus datos solo para responderte.{" "}
-        <Link href="/politica-de-cookies" className="underline">
-          Privacidad
-        </Link>
-      </p>
+      <InfoPrivacidad finalidad="atender tu consulta por el chat y avisarte por email de nuestras respuestas si nos lo dejas" />
     </m.form>
   );
 }

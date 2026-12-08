@@ -34,6 +34,9 @@ export async function POST(request: Request) {
   if (nombre.length < 2) {
     return NextResponse.json({ error: "Escribe tu nombre para que sepamos cómo llamarte." }, { status: 422 });
   }
+  if (body.privacidad !== true) {
+    return NextResponse.json({ error: "Para abrir el chat necesitamos que aceptes la política de privacidad." }, { status: 422 });
+  }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Ese email no parece válido. Revísalo o déjalo vacío." }, { status: 422 });
   }

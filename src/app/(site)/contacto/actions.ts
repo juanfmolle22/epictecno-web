@@ -9,7 +9,7 @@ import { MENSAJES_ANTISPAM, revisarFormulario } from "@/lib/antispam";
 export type EstadoContacto = {
   estado: "inicial" | "enviado" | "error";
   mensaje?: string;
-  errores?: Partial<Record<"nombre" | "email" | "mensaje", string>>;
+  errores?: Partial<Record<"nombre" | "email" | "mensaje" | "privacidad", string>>;
   valores?: { nombre: string; email: string; tipo: string; mensaje: string };
 };
 
@@ -30,6 +30,8 @@ export async function enviarMensaje(
     errores.email = "Escribe un email válido, por ejemplo nombre@empresa.com.";
   if (valores.mensaje.length < 10)
     errores.mensaje = "Cuéntanos un poco más sobre el proyecto (mínimo 10 caracteres).";
+  if (formData.get("privacidad") !== "si")
+    errores.privacidad = "Para responderte necesitamos que aceptes la política de privacidad.";
   if (Object.keys(errores).length > 0) {
     return { estado: "error", errores, valores };
   }

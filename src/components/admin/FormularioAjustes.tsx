@@ -73,6 +73,16 @@ const GRUPOS: {
     ],
   },
   {
+    titulo: "Datos legales",
+    texto: "Aparecen en el aviso legal y en la política de privacidad. La ley pide nombre o razón social, NIF y un domicilio; lo que dejes vacío no se muestra.",
+    campos: [
+      { clave: "legal.titular", etiqueta: "Titular", ayuda: "Tu nombre completo o la razón social, tal como figura en Hacienda." },
+      { clave: "legal.nif", etiqueta: "NIF, NIE o CIF" },
+      { clave: "legal.domicilio", etiqueta: "Domicilio", ayuda: "Puede ser profesional o fiscal: calle, número, código postal y ciudad.", largo: true },
+      { clave: "legal.email", etiqueta: "Email para temas de privacidad", tipo: "email", ayuda: "Donde la gente pide acceder a sus datos o borrarlos." },
+    ],
+  },
+  {
     titulo: "Redes sociales",
     texto: "Aparecen en el pie de la web y en la ficha de empresa.",
     campos: [
