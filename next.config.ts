@@ -13,7 +13,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://challenges.cloudflare.com https://translate.googleapis.com https://translate-pa.googleapis.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net https://challenges.cloudflare.com https://translate.googleapis.com https://translate-pa.googleapis.com",
   "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com https://translate.google.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
