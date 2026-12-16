@@ -189,6 +189,32 @@ try {
   }
   if (completados) console.log(`[preparar-bd] Imágenes asignadas a ${completados} proyectos.`);
 
+  // 2b. Etiquetas de tecnología y enfoque (dic. 2026). Una sola vez y sin pisar
+  //     lo editado en el panel: las tecnologías solo se ponen si el proyecto no
+  //     tiene ninguna, y la categoría solo cambia si sigue siendo la anterior.
+  const MARCA_ETIQUETAS = "etiquetas-portafolio-v1";
+  if (!(await prisma.ajuste.findUnique({ where: { clave: MARCA_ETIQUETAS } }))) {
+    let etiquetados = 0;
+    for (const p of iniciales) {
+      const actual = await prisma.proyecto.findUnique({
+        where: { slug: p.slug },
+        select: { id: true, categoria: true, tecnologias: true },
+      });
+      if (!actual) continue;
+      const data = {};
+      const sinTocar =
+        actual.tecnologias.length === 0 ||
+        (p.tecnologiasAnteriores && actual.tecnologias.join("|") === p.tecnologiasAnteriores.join("|"));
+      if (sinTocar && p.tecnologias?.length) data.tecnologias = p.tecnologias;
+      if (p.categoriaAnterior && actual.categoria === p.categoriaAnterior) data.categoria = p.categoria;
+      if (Object.keys(data).length === 0) continue;
+      await prisma.proyecto.update({ where: { id: actual.id }, data });
+      etiquetados++;
+    }
+    await prisma.ajuste.create({ data: { clave: MARCA_ETIQUETAS, valor: new Date().toISOString() } });
+    console.log(`[preparar-bd] Etiquetas añadidas a ${etiquetados} proyectos.`);
+  }
+
   // 3. Títulos y descripción de la auditoría SEO (nov. 2026): se cambian solo si
   //    siguen los textos por defecto anteriores, nunca si se editaron a mano.
   const ANTERIORES = {

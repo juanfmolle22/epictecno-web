@@ -7,11 +7,25 @@ import { SERVICIOS, type TipoId } from "@/content/site";
 import { medir } from "@/lib/medir";
 import type { TarjetaVista } from "@/lib/proyecto-vista";
 
+/** Etiquetas por las que se puede filtrar, en este orden; solo salen las que tenga algún proyecto. */
+const TECNOLOGIAS_FILTRO = [
+  "Frontend a medida",
+  "Backend Java",
+  "Next.js",
+  "WordPress",
+  "WooCommerce",
+  "Shopify",
+  "Elementor",
+];
+
 export function Portafolio({ proyectos }: { proyectos: TarjetaVista[] }) {
   const [filtro, setFiltro] = useState<TipoId | "todos">("todos");
+  const [tecnologia, setTecnologia] = useState<string | null>(null);
   const tipos = SERVICIOS.filter((s) => proyectos.some((p) => p.categoria === s.id));
-  const visibles =
-    filtro === "todos" ? proyectos : proyectos.filter((p) => p.categoria === filtro);
+  const tecnologias = TECNOLOGIAS_FILTRO.filter((t) => proyectos.some((p) => p.tecnologias.includes(t)));
+  const visibles = proyectos.filter(
+    (p) => (filtro === "todos" || p.categoria === filtro) && (!tecnologia || p.tecnologias.includes(tecnologia)),
+  );
 
   const chip =
     "min-h-11 rounded-full border border-tinta/20 bg-white px-4 py-2 font-medium transition-colors hover:border-tinta aria-pressed:border-tinta aria-pressed:bg-tinta aria-pressed:text-white";
@@ -51,6 +65,27 @@ export function Portafolio({ proyectos }: { proyectos: TarjetaVista[] }) {
           </button>
         ))}
       </div>
+
+      {tecnologias.length > 1 && (
+        <div role="group" aria-label="Filtrar por tecnología" className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-sm text-tinta-suave">Tecnología</span>
+          {tecnologias.map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={tecnologia === t}
+              onClick={() => {
+                const nueva = tecnologia === t ? null : t;
+                setTecnologia(nueva);
+                if (nueva) medir("filtro_portafolio", { tecnologia: nueva });
+              }}
+              className={`${chip} min-h-10 py-1.5 text-sm`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
 
       <p aria-live="polite" className="mt-6 text-tinta-suave">
         {visibles.length === 1 ? "1 proyecto" : `${visibles.length} proyectos`}
