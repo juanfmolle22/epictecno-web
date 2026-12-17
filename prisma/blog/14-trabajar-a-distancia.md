@@ -5,7 +5,7 @@ resumen: Tengo clientes en España, México, Chile y otros países a los que nun
 categoria: Oficio
 etiquetas: trabajo remoto, clientes internacionales, gestión de proyectos, comunicación
 seoTitulo: Cómo trabajo con clientes web a distancia
-fecha: 2027-01-09T09:00:00+01:00
+fecha: 2026-12-17T08:35:00+01:00
 ---
 Buena parte de mis proyectos son para clientes que viven a miles de kilómetros: en México, Chile, Brasil o en otras ciudades de España. Al principio me preguntaba si eso sería un problema. Con el tiempo he visto que lo que hace bien o mal un proyecto no es la distancia, sino la forma de trabajar.
 

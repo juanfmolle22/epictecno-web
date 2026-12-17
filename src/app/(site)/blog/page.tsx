@@ -3,8 +3,8 @@ import { Cierre } from "@/components/Cierre";
 import { JsonLd } from "@/components/JsonLd";
 import { ListadoBlog } from "@/components/blog/ListadoBlog";
 import { TitularAnimado } from "@/components/TitularAnimado";
-import { URL_SITIO } from "@/content/site";
-import { AUTOR_POR_DEFECTO, aTarjetaArticulo, getArticulos } from "@/lib/blog";
+import { AUTOR, URL_SITIO } from "@/content/site";
+import { aTarjetaArticulo, getArticulos } from "@/lib/blog";
 
 export const revalidate = 3600;
 
@@ -27,7 +27,7 @@ export default async function BlogPage() {
           name: "Blog de Epictecno",
           url: `${URL_SITIO}/blog`,
           inLanguage: "es",
-          author: { "@type": "Person", name: AUTOR_POR_DEFECTO, url: `${URL_SITIO}/nosotros` },
+          author: { "@id": `${URL_SITIO}/#${AUTOR.id}` },
           publisher: { "@id": `${URL_SITIO}/#organizacion` },
           blogPost: articulos.slice(0, 20).map((a) => ({
             "@type": "BlogPosting",

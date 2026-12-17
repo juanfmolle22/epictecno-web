@@ -6,7 +6,7 @@ categoria: Negocio
 etiquetas: contratar desarrollador, freelance, agencia, preguntas, proyecto web
 seoTitulo: Qué preguntar a un desarrollador web antes de contratarlo
 seoDescripcion: Diez preguntas para hacer a un desarrollador o agencia web antes de contratar: propiedad, plazos, mantenimiento, comunicación y señales de alarma.
-fecha: 2027-01-30T09:00:00+01:00
+fecha: 2026-12-17T08:11:00+01:00
 ---
 Contratar a alguien para hacer tu web es difícil si no eres técnico. Todos los portfolios se ven bien y todos los presupuestos prometen lo mismo. Estas son las preguntas que yo haría si estuviera en tu lugar, y lo que deberías escuchar.
 

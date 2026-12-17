@@ -6,7 +6,7 @@ categoria: Técnica
 etiquetas: java, spring boot, backend, apis, software a medida
 seoTitulo: Java y Spring Boot: cuándo elegirlos para un backend
 seoDescripcion: Por qué Java y Spring Boot siguen siendo una apuesta segura para backends y APIs de empresa, y en qué proyectos los elijo frente a otras tecnologías.
-fecha: 2027-01-05T09:00:00+01:00
+fecha: 2026-12-17T08:39:00+01:00
 ---
 Java fue mi primer lenguaje serio y sigue siendo uno de los que más uso para la parte de servidor. Cuando lo menciono, a veces hay quien pone cara de «eso es de otra época». Y sin embargo, gran parte del software que mueve dinero, viajes y datos sensibles cada día está escrito en Java.
 

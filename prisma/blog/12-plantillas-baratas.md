@@ -5,7 +5,7 @@ resumen: Una plantilla de 50 euros puede ser una gran decisión o el inicio de m
 categoria: Opinión
 etiquetas: plantillas, temas wordpress, diseño web, costes
 seoTitulo: Plantillas web baratas: cuándo sirven y cuándo no
-fecha: 2027-01-02T09:00:00+01:00
+fecha: 2026-12-17T08:43:00+01:00
 ---
 No tengo nada contra las plantillas. He usado muchas y las seguiré usando cuando encajan. Lo que sí he visto muchas veces es a negocios que compraron la plantilla más espectacular del catálogo y terminaron pagando más por arreglarla que lo que les habría costado una web bien planteada.
 

@@ -6,7 +6,7 @@ categoria: Negocio
 etiquetas: seo, posicionamiento, google, pymes, contenido
 seoTitulo: SEO para pequeñas empresas: lo que funciona
 seoDescripcion: Las acciones de SEO que más resultado dan a una pequeña empresa: ficha de Google, páginas por servicio, contenido útil, velocidad y enlaces locales.
-fecha: 2027-01-13T09:00:00+01:00
+fecha: 2026-12-17T08:31:00+01:00
 ---
 El SEO tiene fama de ser algo oscuro, lleno de trucos y de promesas de «primera posición en un mes». La realidad es menos misteriosa: Google intenta enseñar la página que mejor responde a lo que alguien busca. Tu trabajo es ser esa página.
 

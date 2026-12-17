@@ -5,7 +5,7 @@ resumen: Una web no es un folleto impreso. Si nadie la actualiza, envejece, se v
 categoria: Técnica
 etiquetas: mantenimiento web, seguridad, wordpress, copias de seguridad
 seoTitulo: Mantenimiento web: qué pasa si nadie lo hace
-fecha: 2026-12-29T09:00:00+01:00
+fecha: 2026-12-17T08:47:00+01:00
 ---
 Una de las llamadas más habituales que recibo empieza así: «la web ha dejado de funcionar y no hemos tocado nada». Y es verdad, no han tocado nada. Ese es precisamente el problema.
 

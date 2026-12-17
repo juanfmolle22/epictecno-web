@@ -239,6 +239,27 @@ try {
     if (nuevosArticulos) console.log(`[preparar-bd] ${nuevosArticulos} artículos del blog importados.`);
   }
 
+  // 2d. Publicar ya los artículos que estaban programados (17 dic. 2026). Se
+  //     les pone la fecha del archivo, que ahora es de hoy. Una sola vez.
+  const MARCA_PUBLICAR = "blog-publicar-programados-v1";
+  if (existsSync(carpetaBlog) && !(await prisma.ajuste.findUnique({ where: { clave: MARCA_PUBLICAR } }))) {
+    const ahora = new Date();
+    let adelantados = 0;
+    for (const archivo of readdirSync(carpetaBlog).filter((f) => f.endsWith(".md"))) {
+      const texto = readFileSync(path.join(carpetaBlog, archivo), "utf8");
+      const slug = /^slug:\s*(.+)$/m.exec(texto)?.[1]?.trim();
+      const fecha = /^fecha:\s*(.+)$/m.exec(texto)?.[1]?.trim();
+      if (!slug || !fecha) continue;
+      const r = await prisma.articulo.updateMany({
+        where: { slug, publicadoEn: { gt: ahora } },
+        data: { publicadoEn: new Date(fecha) },
+      });
+      adelantados += r.count;
+    }
+    await prisma.ajuste.create({ data: { clave: MARCA_PUBLICAR, valor: ahora.toISOString() } });
+    if (adelantados) console.log(`[preparar-bd] ${adelantados} artículos programados publicados ya.`);
+  }
+
   const MARCA_ETIQUETAS = "etiquetas-portafolio-v1";
   if (!(await prisma.ajuste.findUnique({ where: { clave: MARCA_ETIQUETAS } }))) {
     let etiquetados = 0;

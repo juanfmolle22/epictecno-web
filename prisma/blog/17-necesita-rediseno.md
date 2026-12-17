@@ -5,7 +5,7 @@ resumen: Rehacer una web es caro y no siempre necesario. Te ayudo a distinguir c
 categoria: Negocio
 etiquetas: rediseño web, renovar web, experiencia de usuario, conversión
 seoTitulo: Cuándo rediseñar tu web y cuándo no hace falta
-fecha: 2027-01-20T09:00:00+01:00
+fecha: 2026-12-17T08:23:00+01:00
 ---
 Me escriben muchas veces con un «quiero rehacer la web, está anticuada». Y a veces la respuesta honesta es que no hace falta rehacerla: basta con arreglar tres cosas concretas. Otras veces, sí, toca empezar de cero. Te dejo las señales que uso para diferenciarlo.
 

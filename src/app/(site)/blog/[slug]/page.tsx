@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Cierre } from "@/components/Cierre";
 import { JsonLd } from "@/components/JsonLd";
-import { URL_SITIO } from "@/content/site";
+import { AUTOR, URL_SITIO } from "@/content/site";
 import { fechaLarga, getArticulo, getArticulos } from "@/lib/blog";
 import { Markdown, indice, textoPlano } from "@/lib/markdown";
 
@@ -79,7 +79,7 @@ export default async function ArticuloPage({ params }: Props) {
               articleSection: a.categoria || undefined,
               keywords: a.etiquetas.join(", ") || undefined,
               wordCount: textoPlano(a.contenido).split(" ").length,
-              author: { "@type": "Person", name: a.autor, url: `${URL_SITIO}/nosotros`, jobTitle: "Desarrollador web" },
+              author: a.autor === AUTOR.nombre ? { "@id": `${URL_SITIO}/#${AUTOR.id}` } : { "@type": "Person", name: a.autor },
               publisher: { "@id": `${URL_SITIO}/#organizacion` },
               ...(a.imagenUrl ? { image: a.imagenUrl } : {}),
             },

@@ -10,6 +10,33 @@ export function wa(texto = "Hola Epictecno, quiero contaros mi proyecto.") {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 }
 
+/** Persona detrás de Epictecno: firma del blog y entidad para buscadores y asistentes de IA. */
+export const AUTOR = {
+  id: "juan-francisco-mollega",
+  nombre: "Juan Francisco Mollega",
+  cargo: "Desarrollador web full stack y fundador de Epictecno",
+  perfiles: [
+    "https://www.linkedin.com/in/juan-francisco-mollega-mendoza-863608126/",
+    "https://github.com/juanfmolle22",
+  ],
+  especialidades: [
+    "Desarrollo web a medida",
+    "Tiendas online",
+    "WordPress",
+    "WooCommerce",
+    "Java",
+    "Spring Boot",
+    "Laravel",
+    "PHP",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Integraciones con APIs",
+    "Automatización de procesos",
+  ],
+  idiomas: ["es", "ca", "en"],
+};
+
 export const NAV = [
   { href: "/servicios", label: "Servicios" },
   { href: "/portfolio", label: "Portafolio" },

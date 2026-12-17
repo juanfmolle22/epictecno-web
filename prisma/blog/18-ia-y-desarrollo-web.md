@@ -5,7 +5,7 @@ resumen: Uso herramientas de IA cada día para programar. Te cuento qué hacen b
 categoria: Opinión
 etiquetas: inteligencia artificial, ia, desarrollo web, productividad, futuro
 seoTitulo: Inteligencia artificial y desarrollo web: qué cambia
-fecha: 2027-01-23T09:00:00+01:00
+fecha: 2026-12-17T08:19:00+01:00
 ---
 Cada semana alguien me pregunta si la inteligencia artificial va a sustituir a los desarrolladores web. Mi respuesta corta es que ya ha cambiado mucho mi forma de trabajar, pero no en el sentido que la gente imagina.
 

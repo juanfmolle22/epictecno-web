@@ -6,7 +6,7 @@ categoria: Técnica
 etiquetas: api, integraciones, automatización, procesos
 seoTitulo: Qué es una API explicado sin tecnicismos
 seoDescripcion: Qué es una API, cómo conecta tus programas entre sí y ejemplos de tareas que puedes automatizar en tu negocio para dejar de copiar datos a mano.
-fecha: 2026-12-26T09:00:00+01:00
+fecha: 2026-12-17T08:51:00+01:00
 ---
 Pregunta rápida: ¿hay alguien en tu empresa que cada día copia pedidos de la tienda al programa de facturación? ¿O que pasa los contactos del formulario a una hoja de cálculo? Si la respuesta es sí, lo que necesitas probablemente tiene un nombre: una integración por API.
 

@@ -6,7 +6,7 @@ categoria: Negocio
 etiquetas: rgpd, cookies, privacidad, aviso legal, lssi
 seoTitulo: RGPD en tu web: lo mínimo que necesitas
 seoDescripcion: Qué necesita una web de empresa en España para cumplir el RGPD y la LSSI: aviso legal, política de privacidad, cookies con consentimiento y formularios.
-fecha: 2027-01-16T09:00:00+01:00
+fecha: 2026-12-17T08:27:00+01:00
 ---
 Antes de nada: no soy abogado. Soy el que lo implementa. Este artículo resume lo que suele pedirse a una web de empresa en España y cómo lo resuelvo técnicamente. Para tu caso concreto, consulta con un profesional del derecho o con tu gestoría.
 

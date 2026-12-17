@@ -5,7 +5,7 @@ resumen: Copiar pedidos, enviar recordatorios, preparar informes. Ejemplos senci
 categoria: Técnica
 etiquetas: automatización, procesos, productividad, integraciones, pymes
 seoTitulo: 5 tareas de tu negocio que puedes automatizar
-fecha: 2027-01-27T09:00:00+01:00
+fecha: 2026-12-17T08:15:00+01:00
 ---
 En casi todos los negocios con los que trabajo hay alguien que dedica parte de su día a tareas que un programa podría hacer solo. No porque nadie lo haya pensado, sino porque «siempre se ha hecho así» y nunca hay tiempo para pararse a cambiarlo.
 
