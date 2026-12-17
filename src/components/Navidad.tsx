@@ -175,6 +175,12 @@ export function RenoHero() {
           <circle cx="96" cy="50" r="6" fill="url(#reno-bola)" />
           </g>
         </g>
+        {/* pata delantera que saluda mientras mira al visitante */}
+        <g className="navidad-reno-pata">
+          <path d="M150 232 C 140 214, 124 196, 110 176 C 104 168, 98 160, 94 152 L 106 146 C 112 156, 120 166, 128 176 C 142 194, 156 210, 166 226 Z" fill="url(#reno-pelo)" />
+          <path d="M96 154 C 92 150, 90 146, 92 142 L 108 136 C 110 140, 110 144, 106 148 Z" fill="#cdb18c" />
+          <path d="M90 142 C 86 134, 88 126, 94 124 L 99 136 Z M99 136 L 94 124 C 100 120, 108 124, 110 132 Z" fill="#2a1c15" />
+        </g>
         {/* cabeza de frente: mira al visitante y saluda */}
         <g className="navidad-reno-frente">
           <g transform="translate(166 150) scale(1.18) translate(-166 -150) translate(-30 0)">

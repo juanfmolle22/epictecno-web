@@ -433,6 +433,7 @@ font[style] {
 }
 .navidad-reno-perfil,
 .navidad-reno-frente,
+.navidad-reno-pata,
 .navidad-reno-saludo,
 .navidad-reno-ojo,
 .navidad-reno-ojo-f {
@@ -458,6 +459,23 @@ font[style] {
 .navidad-reno-ojo-f {
   transform-origin: 166px 95px;
   animation: navidad-reno-parpadeo-f 18s linear 4s infinite;
+}
+.navidad-reno-pata {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 158px 228px;
+  animation: navidad-reno-pata 18s ease-in-out 4s infinite;
+}
+@keyframes navidad-reno-pata {
+  0%, 16% { opacity: 0; transform: rotate(18deg); }
+  18% { opacity: 1; transform: rotate(0deg); }
+  20.5% { transform: rotate(-14deg); }
+  23% { transform: rotate(4deg); }
+  25.5% { transform: rotate(-14deg); }
+  28% { transform: rotate(4deg); }
+  30.5% { transform: rotate(-10deg); }
+  33% { opacity: 1; transform: rotate(0deg); }
+  36%, 100% { opacity: 0; transform: rotate(18deg); }
 }
 @keyframes navidad-reno-asoma {
   0%, 2% { transform: translateX(110%); }
