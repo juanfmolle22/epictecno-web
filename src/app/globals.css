@@ -433,12 +433,12 @@ font[style] {
 }
 .navidad-reno-cabeza {
   transform-box: view-box;
-  transform-origin: 118px 118px;
+  transform-origin: 148px 140px;
   animation: navidad-reno-saludo 18s ease-in-out 4s infinite;
 }
 .navidad-reno-ojo {
   transform-box: view-box;
-  transform-origin: 96px 80px;
+  transform-origin: 97px 91px;
   animation: navidad-reno-parpadeo 18s linear 4s infinite;
 }
 @keyframes navidad-reno-asoma {

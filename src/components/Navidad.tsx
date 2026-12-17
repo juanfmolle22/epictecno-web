@@ -80,34 +80,94 @@ export function RenoHero() {
   const navidad = useNavidad();
   if (!navidad) return null;
   return (
-    <div aria-hidden className="navidad-reno pointer-events-none absolute -right-1 top-[60%] z-0 w-20 sm:top-[10%] sm:w-28 md:w-36">
-      <svg viewBox="0 0 150 170" className="h-auto w-full overflow-visible">
-        {/* cuello que sale del borde */}
-        <path d="M152 240 L152 92 C 132 86, 112 92, 104 108 C 100 138, 106 168, 122 190 C 132 204, 144 220, 152 240 Z" fill="#7a4e33" />
-        {/* bufanda */}
-        <path d="M100 128 C 116 120, 136 120, 152 126 L 152 142 C 136 136, 116 136, 98 144 Z" fill="#c8202f" />
-        <path d="M112 124 L 108 140 M126 121 L 124 137 M140 122 L 140 138" stroke="#f5f3ef" strokeWidth="3" opacity="0.8" />
+    <div aria-hidden className="navidad-reno pointer-events-none absolute -right-1 top-[58%] z-0 w-24 sm:top-[8%] sm:w-32 md:w-40">
+      <svg viewBox="0 0 200 240" className="h-auto w-full overflow-visible">
+        <defs>
+          <linearGradient id="reno-pelo" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#6e4a30" />
+            <stop offset="1" stopColor="#4a2f1e" />
+          </linearGradient>
+          <linearGradient id="reno-cara" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#5a3a25" />
+            <stop offset="0.55" stopColor="#87603f" />
+            <stop offset="1" stopColor="#b08760" />
+          </linearGradient>
+          <linearGradient id="reno-asta" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor="#5e4630" />
+            <stop offset="1" stopColor="#dcc6a0" />
+          </linearGradient>
+          <radialGradient id="reno-bola" cx="0.35" cy="0.35" r="0.7">
+            <stop offset="0" stopColor="#e85a5f" />
+            <stop offset="1" stopColor="#8e111c" />
+          </radialGradient>
+          <clipPath id="reno-bufanda">
+            <path d="M136 176 C 156 168, 182 166, 204 170 L 204 198 C 182 194, 160 196, 140 204 Z M150 198 L 144 234 L 162 234 L 163 198 Z" />
+          </clipPath>
+        </defs>
+
+        {/* cuello, con el pelo largo de la garganta */}
+        <path d="M202 250 L202 122 C 186 110, 164 110, 148 120 C 138 136, 136 160, 140 190 C 144 212, 152 232, 162 250 Z" fill="url(#reno-pelo)" />
+        <path d="M150 132 L138 150 L148 147 L140 166 L151 161 L144 180 L155 175 L151 194 L162 186 L163 168 L157 148 Z" fill="#c4a682" opacity="0.85" />
+        <g fill="none" stroke="#8d6644" strokeWidth="1.4" strokeLinecap="round" opacity="0.5">
+          <path d="M172 126 c 4 6, 6 12, 6 18 M186 128 c 3 7, 4 13, 3 19 M176 150 c 3 6, 4 12, 3 18" />
+        </g>
+
+        {/* bufanda de cuadros */}
+        <g clipPath="url(#reno-bufanda)">
+          <rect x="130" y="160" width="80" height="80" fill="#b3202b" />
+          <g fill="#7a1018" opacity="0.75">
+            <rect x="140" y="160" width="7" height="80" /><rect x="158" y="160" width="7" height="80" />
+            <rect x="176" y="160" width="7" height="80" /><rect x="194" y="160" width="7" height="80" />
+            <rect x="130" y="178" width="80" height="6" /><rect x="130" y="196" width="80" height="6" />
+            <rect x="130" y="214" width="80" height="6" />
+          </g>
+          <g stroke="#f1e6d2" strokeWidth="1" opacity="0.55">
+            <path d="M152 160 v80 M170 160 v80 M188 160 v80 M130 190 h80 M130 208 h80" />
+          </g>
+        </g>
+
         <g className="navidad-reno-cabeza">
-          {/* astas */}
-          <g fill="none" stroke="#d8b98a" strokeWidth="5" strokeLinecap="round">
-            <path d="M98 52 C 96 34, 104 20, 116 10 M104 32 C 112 30, 120 24, 124 16 M100 42 C 90 36, 86 26, 88 16" />
-            <path d="M118 56 C 124 40, 136 32, 148 30 M130 42 C 132 32, 140 24, 146 18" />
+          {/* asta del fondo */}
+          <g fill="none" stroke="#4e3a28" strokeWidth="4" strokeLinecap="round" transform="translate(132 66) scale(1.35) translate(-132 -66)">
+            <path d="M132 66 C 136 46, 144 30, 160 18 M139 44 C 149 42, 157 36, 163 28 M135 54 C 128 46, 126 36, 128 26" />
           </g>
-          {/* orejas */}
-          <ellipse cx="84" cy="62" rx="12" ry="6" transform="rotate(-25 84 62)" fill="#6a4129" />
-          <ellipse cx="128" cy="64" rx="12" ry="6" transform="rotate(30 128 64)" fill="#6a4129" />
-          {/* cabeza y hocico */}
-          <path d="M120 60 C 132 76, 128 104, 108 112 C 92 118, 70 116, 58 104 C 48 94, 54 80, 66 74 C 80 66, 104 52, 120 60 Z" fill="#8a5a3b" />
-          <path d="M66 86 C 54 90, 52 104, 62 110 C 72 116, 88 112, 92 102 C 94 92, 80 82, 66 86 Z" fill="#b98a62" />
-          {/* nariz */}
-          <ellipse cx="58" cy="98" rx="9" ry="7.5" fill="#3a2418" />
-          <circle cx="55" cy="95" r="2.2" fill="#fff" opacity="0.6" />
-          {/* ojo con parpadeo */}
+          {/* oreja */}
+          <path d="M124 78 C 134 61, 152 51, 172 50 C 166 62, 152 77, 133 86 Z" fill="#6a4630" />
+          <path d="M131 79 C 141 67, 153 59, 165 55 C 157 65, 147 75, 135 83 Z" fill="#c9a27e" opacity="0.55" />
+          {/* cabeza */}
+          <path
+            d="M150 118 C 150 96, 140 78, 122 72 C 108 68, 96 74, 86 84 C 74 96, 58 104, 44 108 C 34 111, 30 122, 38 128 C 46 134, 62 136, 76 138 C 96 142, 118 146, 134 146 C 144 145, 150 134, 150 118 Z"
+            fill="url(#reno-cara)"
+          />
+          <ellipse cx="62" cy="122" rx="23" ry="12" transform="rotate(-8 62 122)" fill="#caa47f" opacity="0.55" />
+          <g fill="none" stroke="#5a3a25" strokeWidth="1.2" strokeLinecap="round" opacity="0.45">
+            <path d="M112 84 c 6 4, 10 10, 12 16 M120 100 c 5 4, 8 9, 9 14 M104 108 c 4 4, 6 8, 6 12" />
+          </g>
+          {/* nariz y boca */}
+          <path d="M34 112 C 40 106, 52 108, 54 116 C 55 124, 48 129, 40 127 C 33 125, 30 118, 34 112 Z" fill="#2a1c15" />
+          <ellipse cx="42" cy="117" rx="3" ry="2" fill="#120b08" />
+          <ellipse cx="40" cy="111" rx="4" ry="1.6" fill="#fff" opacity="0.25" />
+          <path d="M44 130 C 54 134, 64 134, 72 131" fill="none" stroke="#3a261a" strokeWidth="1.5" strokeLinecap="round" />
+          {/* ojo */}
+          <ellipse cx="98" cy="92" rx="10" ry="7" fill="#4a3020" opacity="0.5" />
           <g className="navidad-reno-ojo">
-            <circle cx="96" cy="80" r="5" fill="#10162f" />
-            <circle cx="94.5" cy="78.5" r="1.6" fill="#fff" />
+            <ellipse cx="97" cy="91" rx="5.5" ry="4.5" fill="#120b08" />
+            <circle cx="95.4" cy="89.6" r="1.5" fill="#fff" />
           </g>
-          <path d="M90 72 C 94 69, 100 69, 103 72" fill="none" stroke="#5a3722" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M89 86 C 94 82, 102 82, 106 86" fill="none" stroke="#3e281a" strokeWidth="1.6" strokeLinecap="round" />
+          {/* asta del frente, con sus puntas y una bola colgada */}
+          <g transform="translate(118 74) scale(1.4) translate(-118 -74)">
+          <g fill="none" stroke="url(#reno-asta)" strokeLinecap="round">
+            <path d="M118 74 C 112 52, 114 32, 126 12" strokeWidth="7" />
+            <path d="M115 54 C 104 48, 98 38, 98 26" strokeWidth="4.5" />
+            <path d="M117 40 C 109 32, 105 24, 107 14" strokeWidth="4" />
+            <path d="M121 26 C 129 20, 135 12, 137 4" strokeWidth="4" />
+            <path d="M116 68 C 104 68, 96 62, 92 54" strokeWidth="4" />
+          </g>
+          <path d="M98 28 L 96 42" stroke="#d8c3a5" strokeWidth="0.8" />
+          <rect x="93.5" y="41" width="5" height="3.5" rx="1" fill="#c9a96a" />
+          <circle cx="96" cy="50" r="6" fill="url(#reno-bola)" />
+          </g>
         </g>
       </svg>
     </div>
