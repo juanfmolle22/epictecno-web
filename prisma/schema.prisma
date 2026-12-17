@@ -90,3 +90,24 @@ model MensajeChat {
 
   @@index([conversacionId, createdAt])
 }
+
+model Articulo {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  titulo         String
+  resumen        String   @default("") // entradilla: listado y meta description
+  contenido      String // Markdown sencillo: ##, ###, listas, **negrita**, *cursiva*, [enlaces](), > citas
+  categoria      String   @default("") // ej: "Oficio", "Negocio", "Técnica"
+  etiquetas      String[]
+  seoTitulo      String?
+  seoDescripcion String?
+  imagenUrl      String? // portada opcional
+  autor          String   @default("Juan Francisco Mollega")
+  publicado      Boolean  @default(true)
+  destacado      Boolean  @default(false)
+  publicadoEn    DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([publicado, publicadoEn])
+}

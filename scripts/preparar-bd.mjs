@@ -1,7 +1,7 @@
 // Se ejecuta antes de `next build`. Aplica las migraciones pendientes y carga
 // los proyectos iniciales. Sin DATABASE_URL no hace nada.
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const raiz = path.resolve(import.meta.dirname, "..");
@@ -192,6 +192,53 @@ try {
   // 2b. Etiquetas de tecnología y enfoque (dic. 2026). Una sola vez y sin pisar
   //     lo editado en el panel: las tecnologías solo se ponen si el proyecto no
   //     tiene ninguna, y la categoría solo cambia si sigue siendo la anterior.
+  // 2c. Artículos del blog escritos en prisma/blog/*.md. Cada uno se importa
+  //     una sola vez: si luego se borra o se cambia en el panel, no vuelve.
+  const MARCA_BLOG = "blog-importados";
+  const carpetaBlog = path.join(raiz, "prisma", "blog");
+  if (existsSync(carpetaBlog)) {
+    const marcaBlog = await prisma.ajuste.findUnique({ where: { clave: MARCA_BLOG } });
+    const yaImportados = new Set(marcaBlog ? JSON.parse(marcaBlog.valor) : []);
+    const leer = (texto) => {
+      const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(texto.replace(/\r\n?/g, "\n"));
+      if (!m) return null;
+      const meta = {};
+      for (const linea of m[1].split("\n")) {
+        const i = linea.indexOf(":");
+        if (i > 0) meta[linea.slice(0, i).trim()] = linea.slice(i + 1).trim();
+      }
+      return meta.slug && meta.titulo ? { meta, contenido: m[2].trim() } : null;
+    };
+    let nuevosArticulos = 0;
+    for (const archivo of readdirSync(carpetaBlog).filter((f) => f.endsWith(".md")).sort()) {
+      const a = leer(readFileSync(path.join(carpetaBlog, archivo), "utf8"));
+      if (!a || yaImportados.has(a.meta.slug)) continue;
+      yaImportados.add(a.meta.slug);
+      if (await prisma.articulo.findUnique({ where: { slug: a.meta.slug } })) continue;
+      await prisma.articulo.create({
+        data: {
+          slug: a.meta.slug,
+          titulo: a.meta.titulo,
+          resumen: a.meta.resumen ?? "",
+          contenido: a.contenido,
+          categoria: a.meta.categoria ?? "",
+          etiquetas: (a.meta.etiquetas ?? "").split(",").map((e) => e.trim()).filter(Boolean),
+          seoTitulo: a.meta.seoTitulo || null,
+          seoDescripcion: a.meta.seoDescripcion || null,
+          destacado: a.meta.destacado === "si",
+          publicadoEn: a.meta.fecha ? new Date(a.meta.fecha) : new Date(),
+        },
+      });
+      nuevosArticulos++;
+    }
+    await prisma.ajuste.upsert({
+      where: { clave: MARCA_BLOG },
+      create: { clave: MARCA_BLOG, valor: JSON.stringify([...yaImportados]) },
+      update: { valor: JSON.stringify([...yaImportados]) },
+    });
+    if (nuevosArticulos) console.log(`[preparar-bd] ${nuevosArticulos} artículos del blog importados.`);
+  }
+
   const MARCA_ETIQUETAS = "etiquetas-portafolio-v1";
   if (!(await prisma.ajuste.findUnique({ where: { clave: MARCA_ETIQUETAS } }))) {
     let etiquetados = 0;

@@ -14,6 +14,7 @@ export const NAV = [
   { href: "/servicios", label: "Servicios" },
   { href: "/portfolio", label: "Portafolio" },
   { href: "/nosotros", label: "Quiénes somos" },
+  { href: "/blog", label: "Blog" },
   { href: "/contacto", label: "Contacto" },
 ];
 
