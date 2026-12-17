@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV, wa } from "@/content/site";
 import { SelectorIdioma } from "@/components/SelectorIdioma";
+import { LucesNavidad } from "@/components/Navidad";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -19,7 +20,8 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3 md:px-5">
-      <div className="rounded-[1.75rem] bg-tinta text-white shadow-[0_14px_40px_-18px_rgba(16,22,47,0.55)] ring-1 ring-white/10">
+      <div className="relative rounded-[1.75rem] bg-tinta text-white shadow-[0_14px_40px_-18px_rgba(16,22,47,0.55)] ring-1 ring-white/10">
+        <LucesNavidad />
         <nav
           aria-label="Principal"
           className="contenedor flex h-[4.5rem] items-center justify-between gap-6"

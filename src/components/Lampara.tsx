@@ -13,6 +13,7 @@ import {
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { SERVICIOS, wa, type TipoId } from "@/content/site";
+import { useNavidad } from "@/lib/temporada";
 
 /** Color de la luz según lo que el visitante dice que necesita. */
 const LUZ: Record<TipoId | "" | "otro", string> = {
@@ -148,6 +149,7 @@ function Dibujo({
   className: string;
 }) {
   const t = useTransformaciones(e, m);
+  const navidad = useNavidad();
   const [w, h] = e.vb;
 
   return (
@@ -187,6 +189,7 @@ function Dibujo({
             <path d="M70 -45 L70 45" stroke="#6e79a8" strokeWidth="3" />
             <motion.circle key={clave} cx="64" cy="0" r="34" fill={`url(#bombilla-${id})`} initial={{ opacity: 0 }} animate={destello} />
             <circle cx="62" cy="0" r="9" fill={encendida ? "#fffaf0" : "#3a4266"} />
+            {navidad && <GorroNavidad />}
           </GAnim>
           {/* cordón con su tirador */}
           <motion.line x1={t.cx} y1={t.cy} x2={t.cx} y2={t.fin} stroke="#c9cfe6" strokeWidth="1.8" />
@@ -203,6 +206,24 @@ function Dibujo({
       </svg>
       <ConoLuz e={e} id={id} rgb={rgb} destello={destello} clave={clave} grupo={t.grupo} cono={t.cono} className={className} />
     </>
+  );
+}
+
+/**
+ * Gorro de Papá Noel apoyado en el borde superior de la pantalla (coordenadas
+ * locales de la pantalla: el borde va de (0,-12) a (70,-45)). Temporada: ver lib/temporada.
+ */
+function GorroNavidad() {
+  return (
+    <g transform="translate(30 -27) rotate(-25)">
+      {/* cuerpo rojo que cae hacia atrás */}
+      <path d="M-19 -4 C -20 -22, -30 -38, -45 -43 C -34 -51, -12 -47, -1 -34 C 8 -24, 15 -14, 20 -4 Z" fill="#c8202f" />
+      <path d="M-19 -4 C -20 -22, -30 -38, -45 -43 C -32 -36, -22 -22, -9 -4 Z" fill="#9e1420" opacity="0.6" />
+      {/* borde de pelo */}
+      <rect x="-23" y="-8" width="47" height="11" rx="5.5" fill="#f5f3ef" />
+      {/* pompón */}
+      <circle cx="-46" cy="-43" r="7" fill="#f5f3ef" />
+    </g>
   );
 }
 

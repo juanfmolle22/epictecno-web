@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NAV, wa } from "@/content/site";
+import { FelicitacionNavidad } from "@/components/Navidad";
 import { PAGINAS_SERVICIO } from "@/content/paginas-servicio";
 import { CambiarCookies } from "@/components/Consentimiento";
 import { redes, type Ajustes } from "@/lib/ajustes";
@@ -87,6 +88,7 @@ export function Footer({ ajustes }: { ajustes: Ajustes }) {
       </div>
       <div className="border-t border-white/15">
         <div className="contenedor flex flex-wrap items-center gap-x-6 gap-y-2 py-6 pb-24 text-sm text-white/60 md:pb-6">
+          <FelicitacionNavidad />
           <p>© {new Date().getFullYear()} {ajustes["negocio.nombre"]}. Todos los derechos reservados.</p>
           <Link href="/aviso-legal" className="hover:underline">
             Aviso legal

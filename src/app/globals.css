@@ -403,3 +403,30 @@ font[style] {
 .legal th {
   font-weight: 600;
 }
+
+/* Navidad (temporal, 1 dic. – 6 ene.): ver src/components/Navidad.tsx.
+   Borrar este bloque en enero junto con los componentes. */
+.navidad-bombilla {
+  opacity: 0.75;
+  animation: navidad-brillo 3s ease-in-out infinite;
+}
+@keyframes navidad-brillo {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.3; }
+}
+.navidad-copo {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0.22;
+  animation: navidad-nieve linear infinite;
+}
+@keyframes navidad-nieve {
+  from { transform: translate3d(0, -10px, 0); }
+  to { transform: translate3d(24px, 900px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navidad-bombilla { animation: none; }
+  .navidad-copo { display: none; }
+}
