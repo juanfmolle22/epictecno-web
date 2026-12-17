@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { TitularAnimado } from "@/components/TitularAnimado";
 import { wa } from "@/content/site";
 import { Lampara } from "@/components/Lampara";
-import { NieveHero } from "@/components/Navidad";
+import { NieveHero, RenoHero } from "@/components/Navidad";
 
 type Props = { total: number };
 
@@ -18,6 +18,7 @@ export function HeroInicio({ total }: Props) {
           className="pointer-events-none absolute -right-40 top-1/2 size-[56rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(43,75,255,0.22)_0%,rgba(43,75,255,0.06)_40%,transparent_70%)]"
         />
         <NieveHero />
+        <RenoHero />
 
         <div className="contenedor relative grid items-center gap-14 pb-20 pt-14 md:pb-28 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
           <div>

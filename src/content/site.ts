@@ -171,6 +171,8 @@ export const TECNOLOGIAS = [
   "Shopify",
   "Laravel",
   "PHP",
+  "Java",
+  "Spring Boot",
   "JavaScript",
   "TypeScript",
   "React",

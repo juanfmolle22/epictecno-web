@@ -71,6 +71,49 @@ export function NieveHero() {
   );
 }
 
+/**
+ * Reno que se asoma por el borde derecho del hero, saluda con la cabeza y se
+ * vuelve a esconder (ciclo de 18 s). El hero tiene overflow-hidden, así que
+ * entra y sale por su borde.
+ */
+export function RenoHero() {
+  const navidad = useNavidad();
+  if (!navidad) return null;
+  return (
+    <div aria-hidden className="navidad-reno pointer-events-none absolute -right-1 top-[60%] z-0 w-20 sm:top-[10%] sm:w-28 md:w-36">
+      <svg viewBox="0 0 150 170" className="h-auto w-full overflow-visible">
+        {/* cuello que sale del borde */}
+        <path d="M152 240 L152 92 C 132 86, 112 92, 104 108 C 100 138, 106 168, 122 190 C 132 204, 144 220, 152 240 Z" fill="#7a4e33" />
+        {/* bufanda */}
+        <path d="M100 128 C 116 120, 136 120, 152 126 L 152 142 C 136 136, 116 136, 98 144 Z" fill="#c8202f" />
+        <path d="M112 124 L 108 140 M126 121 L 124 137 M140 122 L 140 138" stroke="#f5f3ef" strokeWidth="3" opacity="0.8" />
+        <g className="navidad-reno-cabeza">
+          {/* astas */}
+          <g fill="none" stroke="#d8b98a" strokeWidth="5" strokeLinecap="round">
+            <path d="M98 52 C 96 34, 104 20, 116 10 M104 32 C 112 30, 120 24, 124 16 M100 42 C 90 36, 86 26, 88 16" />
+            <path d="M118 56 C 124 40, 136 32, 148 30 M130 42 C 132 32, 140 24, 146 18" />
+          </g>
+          {/* orejas */}
+          <ellipse cx="84" cy="62" rx="12" ry="6" transform="rotate(-25 84 62)" fill="#6a4129" />
+          <ellipse cx="128" cy="64" rx="12" ry="6" transform="rotate(30 128 64)" fill="#6a4129" />
+          {/* cabeza y hocico */}
+          <path d="M120 60 C 132 76, 128 104, 108 112 C 92 118, 70 116, 58 104 C 48 94, 54 80, 66 74 C 80 66, 104 52, 120 60 Z" fill="#8a5a3b" />
+          <path d="M66 86 C 54 90, 52 104, 62 110 C 72 116, 88 112, 92 102 C 94 92, 80 82, 66 86 Z" fill="#b98a62" />
+          {/* nariz */}
+          <ellipse cx="58" cy="98" rx="9" ry="7.5" fill="#3a2418" />
+          <circle cx="55" cy="95" r="2.2" fill="#fff" opacity="0.6" />
+          {/* ojo con parpadeo */}
+          <g className="navidad-reno-ojo">
+            <circle cx="96" cy="80" r="5" fill="#10162f" />
+            <circle cx="94.5" cy="78.5" r="1.6" fill="#fff" />
+          </g>
+          <path d="M90 72 C 94 69, 100 69, 103 72" fill="none" stroke="#5a3722" strokeWidth="2.2" strokeLinecap="round" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 /** Felicitación en el pie de página. */
 export function FelicitacionNavidad() {
   const navidad = useNavidad();
