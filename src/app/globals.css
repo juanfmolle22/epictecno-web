@@ -440,7 +440,7 @@ font[style] {
 .articulo li::marker {
   color: var(--color-cobalto);
 }
-.articulo a {
+.articulo a:not(.boton) {
   color: var(--color-cobalto);
   text-decoration: underline;
   text-underline-offset: 3px;
