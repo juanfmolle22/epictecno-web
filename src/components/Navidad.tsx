@@ -72,9 +72,10 @@ export function NieveHero() {
 }
 
 /**
- * Reno que se asoma por el borde derecho del hero, saluda con la cabeza y se
- * vuelve a esconder (ciclo de 18 s). El hero tiene overflow-hidden, así que
- * entra y sale por su borde.
+ * Reno que se asoma por el borde derecho del hero: entra de perfil mirando
+ * hacia el texto, gira la cabeza hacia el visitante, saluda y se vuelve a
+ * esconder (ciclo de 18 s). El hero tiene overflow-hidden, así que entra y sale
+ * por su borde.
  */
 export function RenoHero() {
   const navidad = useNavidad();
@@ -95,6 +96,11 @@ export function RenoHero() {
           <linearGradient id="reno-asta" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0" stopColor="#5e4630" />
             <stop offset="1" stopColor="#dcc6a0" />
+          </linearGradient>
+          <linearGradient id="reno-frente" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#5a3a25" />
+            <stop offset="0.6" stopColor="#8f6646" />
+            <stop offset="1" stopColor="#b48d66" />
           </linearGradient>
           <radialGradient id="reno-bola" cx="0.35" cy="0.35" r="0.7">
             <stop offset="0" stopColor="#e85a5f" />
@@ -126,7 +132,7 @@ export function RenoHero() {
           </g>
         </g>
 
-        <g className="navidad-reno-cabeza">
+        <g className="navidad-reno-perfil">
           {/* asta del fondo */}
           <g fill="none" stroke="#4e3a28" strokeWidth="4" strokeLinecap="round" transform="translate(132 66) scale(1.35) translate(-132 -66)">
             <path d="M132 66 C 136 46, 144 30, 160 18 M139 44 C 149 42, 157 36, 163 28 M135 54 C 128 46, 126 36, 128 26" />
@@ -167,6 +173,44 @@ export function RenoHero() {
           <path d="M98 28 L 96 42" stroke="#d8c3a5" strokeWidth="0.8" />
           <rect x="93.5" y="41" width="5" height="3.5" rx="1" fill="#c9a96a" />
           <circle cx="96" cy="50" r="6" fill="url(#reno-bola)" />
+          </g>
+        </g>
+        {/* cabeza de frente: mira al visitante y saluda */}
+        <g className="navidad-reno-frente">
+          <g transform="translate(166 150) scale(1.18) translate(-166 -150) translate(-30 0)">
+          <g className="navidad-reno-saludo">
+            <g fill="none" stroke="url(#reno-asta)" strokeLinecap="round">
+              <path d="M154 64 C 144 44, 138 30, 126 16" strokeWidth="6.5" />
+              <path d="M147 48 C 138 46, 130 40, 125 31" strokeWidth="4" />
+              <path d="M142 36 C 136 28, 134 20, 136 11" strokeWidth="3.5" />
+              <path d="M151 59 C 143 58, 137 53, 134 46" strokeWidth="3.5" />
+              <path d="M178 64 C 188 44, 194 30, 206 16" strokeWidth="6.5" />
+              <path d="M185 48 C 194 46, 202 40, 207 31" strokeWidth="4" />
+              <path d="M190 36 C 196 28, 198 20, 196 11" strokeWidth="3.5" />
+              <path d="M181 59 C 189 58, 195 53, 198 46" strokeWidth="3.5" />
+            </g>
+            <path d="M125 32 L 124 44" stroke="#d8c3a5" strokeWidth="0.8" />
+            <rect x="121.5" y="43" width="5" height="3.5" rx="1" fill="#c9a96a" />
+            <circle cx="124" cy="52" r="6" fill="url(#reno-bola)" />
+            <ellipse cx="134" cy="76" rx="16" ry="7" transform="rotate(-28 134 76)" fill="#6a4630" />
+            <ellipse cx="135" cy="76" rx="10" ry="3.6" transform="rotate(-28 135 76)" fill="#c9a27e" opacity="0.55" />
+            <ellipse cx="198" cy="76" rx="16" ry="7" transform="rotate(28 198 76)" fill="#6a4630" />
+            <ellipse cx="197" cy="76" rx="10" ry="3.6" transform="rotate(28 197 76)" fill="#c9a27e" opacity="0.55" />
+            <path d="M166 60 C 186 60, 197 74, 195 93 C 193 111, 184 128, 179 142 C 175 151, 157 151, 153 142 C 148 128, 139 111, 137 93 C 135 74, 146 60, 166 60 Z" fill="url(#reno-frente)" />
+            <path d="M166 64 C 174 72, 176 90, 172 112 L 160 112 C 156 90, 158 72, 166 64 Z" fill="#a47b55" opacity="0.45" />
+            <ellipse cx="166" cy="139" rx="15" ry="11" fill="#c8a37d" />
+            <g className="navidad-reno-ojo-f">
+              <ellipse cx="151" cy="95" rx="4.6" ry="4" fill="#120b08" />
+              <ellipse cx="181" cy="95" rx="4.6" ry="4" fill="#120b08" />
+              <circle cx="149.8" cy="93.8" r="1.3" fill="#fff" />
+              <circle cx="179.8" cy="93.8" r="1.3" fill="#fff" />
+            </g>
+            <path d="M144 88 C 148 85, 154 85, 157 88 M175 88 C 178 85, 184 85, 188 88" fill="none" stroke="#3e281a" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M156 131 C 158 125, 174 125, 176 131 C 178 138, 172 142, 166 142 C 160 142, 154 138, 156 131 Z" fill="#2a1c15" />
+            <ellipse cx="161.5" cy="135" rx="2.4" ry="1.6" fill="#120b08" />
+            <ellipse cx="170.5" cy="135" rx="2.4" ry="1.6" fill="#120b08" />
+            <path d="M160 146 C 163 148, 169 148, 172 146" fill="none" stroke="#3a261a" strokeWidth="1.3" strokeLinecap="round" />
+          </g>
           </g>
         </g>
       </svg>

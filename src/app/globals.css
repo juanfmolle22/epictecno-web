@@ -426,38 +426,75 @@ font[style] {
   from { transform: translate3d(0, -10px, 0); }
   to { transform: translate3d(24px, 900px, 0); }
 }
-/* Reno: entra por la derecha, asiente dos veces y se esconde. */
+/* Reno: entra de perfil, mira a los lados, gira hacia la pantalla, saluda y se va. */
 .navidad-reno {
   transform: translateX(110%);
   animation: navidad-reno-asoma 18s ease-in-out 4s infinite;
 }
-.navidad-reno-cabeza {
+.navidad-reno-perfil,
+.navidad-reno-frente,
+.navidad-reno-saludo,
+.navidad-reno-ojo,
+.navidad-reno-ojo-f {
   transform-box: view-box;
-  transform-origin: 148px 140px;
+}
+.navidad-reno-perfil {
+  transform-origin: 150px 140px;
+  animation: navidad-reno-perfil 18s ease-in-out 4s infinite;
+}
+.navidad-reno-frente {
+  opacity: 0;
+  transform-origin: 136px 140px;
+  animation: navidad-reno-frente 18s ease-in-out 4s infinite;
+}
+.navidad-reno-saludo {
+  transform-origin: 166px 150px;
   animation: navidad-reno-saludo 18s ease-in-out 4s infinite;
 }
 .navidad-reno-ojo {
-  transform-box: view-box;
   transform-origin: 97px 91px;
   animation: navidad-reno-parpadeo 18s linear 4s infinite;
 }
+.navidad-reno-ojo-f {
+  transform-origin: 166px 95px;
+  animation: navidad-reno-parpadeo-f 18s linear 4s infinite;
+}
 @keyframes navidad-reno-asoma {
   0%, 2% { transform: translateX(110%); }
-  8%, 30% { transform: translateX(0); }
-  36%, 100% { transform: translateX(110%); }
+  8%, 34% { transform: translateX(0); }
+  40%, 100% { transform: translateX(110%); }
+}
+/* de perfil: mira de derecha a izquierda y gira (se estrecha) hacia el frente */
+@keyframes navidad-reno-perfil {
+  0%, 8% { opacity: 1; transform: rotate(0deg) scaleX(1); }
+  10% { transform: rotate(-6deg) scaleX(1); }
+  12.5% { transform: rotate(4deg) scaleX(1); }
+  14% { opacity: 1; transform: rotate(0deg) scaleX(1); }
+  15.5% { opacity: 0; transform: rotate(0deg) scaleX(0.6); }
+  38%, 100% { opacity: 0; transform: scaleX(0.6); }
+}
+@keyframes navidad-reno-frente {
+  0%, 14% { opacity: 0; transform: scaleX(0.6); }
+  16% { opacity: 1; transform: scaleX(1); }
+  36% { opacity: 1; transform: scaleX(1); }
+  40%, 100% { opacity: 0; transform: scaleX(1); }
 }
 @keyframes navidad-reno-saludo {
-  0%, 10% { transform: rotate(0deg); }
-  13% { transform: rotate(-12deg); }
-  16% { transform: rotate(3deg); }
-  19% { transform: rotate(-12deg); }
-  22% { transform: rotate(3deg); }
-  25%, 100% { transform: rotate(0deg); }
+  0%, 18% { transform: rotate(0deg) translateY(0); }
+  21% { transform: rotate(-4deg) translateY(5px); }
+  24% { transform: rotate(0deg) translateY(-1px); }
+  27% { transform: rotate(4deg) translateY(5px); }
+  30%, 100% { transform: rotate(0deg) translateY(0); }
 }
 @keyframes navidad-reno-parpadeo {
-  0%, 26% { transform: scaleY(1); }
-  27% { transform: scaleY(0.1); }
-  28%, 100% { transform: scaleY(1); }
+  0%, 11% { transform: scaleY(1); }
+  11.6% { transform: scaleY(0.1); }
+  12.2%, 100% { transform: scaleY(1); }
+}
+@keyframes navidad-reno-parpadeo-f {
+  0%, 31% { transform: scaleY(1); }
+  31.6% { transform: scaleY(0.1); }
+  32.2%, 100% { transform: scaleY(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .navidad-bombilla { animation: none; }
